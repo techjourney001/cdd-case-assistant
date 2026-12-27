@@ -44,7 +44,7 @@ The assistant writes the first draft. The controls for these three mistakes are 
 
 ## Architecture
 
-![Architecture: evidence is calculated by code, a model writes the report, checks reject unsupported sentences and a second person decides](docs/diagrams/architecture.png)
+<img src="docs/diagrams/architecture.png" width="760" alt="Architecture: evidence is calculated by code, a model writes the report, checks reject unsupported sentences and a second person decides">
 
 ## Start
 
@@ -52,9 +52,9 @@ The assistant writes the first draft. The controls for these three mistakes are 
 docker compose up --build
 ```
 
-Open http://localhost:8501, enter a name and open a case. No account is needed: the default model is an offline template.
+Open http://localhost:8501, enter a name and open a case. No account is needed: without a key, an offline template writes the report.
 
-To use a real model, copy `.env.example` to `.env`, set `LLM_PROVIDER` to `openai` or `claude`, and add the key.
+To use a real model, copy `.env.example` to `.env` and add an OpenAI key. For Claude, add its key and set `LLM_PROVIDER=claude`.
 
 <details>
 <summary>Without Docker (Python 3.11)</summary>
@@ -104,7 +104,7 @@ are tested against a local server, not yet with paid calls.
 
 | Layer | Used here | Can switch to | How | Status |
 |---|---|---|---|---|
-| Language model | Offline template | OpenAI, Claude | `LLM_PROVIDER` in `.env` | Tested against a local server |
+| Language model | OpenAI, or the offline template without a key | Claude | `LLM_PROVIDER` in `.env` | Tested against a local server |
 | Another model | – | Any provider with structured output | One class with one method in `llm.py` | Interface ready |
 | Case data | CSV export from Databricks | Any warehouse | Four queries in `export_data.py` | Interface ready |
 | Reports and audit log | SQLite | PostgreSQL | `store.py` holds the tables and connection; `service.py` has a few SQL statements | Design only |
@@ -123,7 +123,7 @@ src/case_assistant/
   store.py         reports, costs and audit log
 streamlit_app.py   entry point; pages in app_pages/
 evals/             evaluation and recorded results
-tests/             55 tests, no account needed
+tests/             58 tests, no account needed
 data/              simulated cases exported from the lakehouse
 ```
 

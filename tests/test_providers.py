@@ -94,6 +94,16 @@ def test_a_refused_request_does_not_show_the_reply(server, make, model):
     assert "secret" not in str(error.value) and "AuthenticationError" in str(error.value)
 
 
+@pytest.mark.parametrize("provider, key, expected", [("", "", "offline"), ("", "a-key", "openai"), ("claude", "a-key", "claude")])
+def test_default_provider(monkeypatch, provider, key, expected):
+    from case_assistant import config
+    monkeypatch.setenv("LLM_PROVIDER", provider)
+    monkeypatch.setenv("OPENAI_API_KEY", key)
+    settings = {"__file__": config.__file__, "__name__": "settings"}
+    exec(open(config.__file__, encoding="utf-8").read(), settings)
+    assert settings["PROVIDER"] == expected
+
+
 def test_unknown_provider():
     with pytest.raises(ValueError, match="LLM_PROVIDER"):
         get_model("other")

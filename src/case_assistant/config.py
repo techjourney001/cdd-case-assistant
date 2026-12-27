@@ -8,9 +8,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(os.getenv("CASE_DATA_DIR", str(ROOT / "data")))
 DATABASE = Path(os.getenv("CASE_DATABASE", str(ROOT / "local" / "cases.db")))
-AS_OF = date(2024, 12, 31)                       # the date of the simulated extract
+AS_OF = date(2024, 12, 31)      # the date of the simulated extract
 
-PROVIDER = os.getenv("LLM_PROVIDER", "offline")  # offline, openai or claude
+# openai, claude or offline. The default is OpenAI, or the free offline template if there is no OpenAI key.
+PROVIDER = os.getenv("LLM_PROVIDER") or ("openai" if os.getenv("OPENAI_API_KEY") else "offline")
 MODELS = {"openai": os.getenv("OPENAI_MODEL", "gpt-6.1-terra"),
           "claude": os.getenv("CLAUDE_MODEL", "claude-opus-5-6"),
           "offline": "offline-template"}

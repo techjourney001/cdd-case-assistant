@@ -26,7 +26,7 @@ flowchart TB
 
     EV --> LLM["Language model writes the report<br/>OpenAI · Claude · offline template"]
     POL --> LLM
-    LLM --> CHK{"Automatic checks<br/>citations · figures · dates<br/>coverage · action"}
+    LLM --> CHK["Automatic checks<br/>citations · figures · dates · coverage · action"]
     CHK -->|rejected: one correction,<br/>then the template| LLM
     CHK -->|passed| HUM["A second person decides<br/>approve · change · return"]
     LET --> HUM
