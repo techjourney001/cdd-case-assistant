@@ -15,7 +15,7 @@ ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 LONG = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)? ({MONTHS}),? (\d{{4}})\b", re.I)
 MONTH_YEAR = re.compile(rf"\b({MONTHS}) (\d{{4}})\b", re.I)
 IDENTIFIER = re.compile(r"\b(?:TXN|CUS)-\d+\b")
-EVIDENCE_ID = re.compile(r"\bE\d+\b")
+EVIDENCE_ID = re.compile(r"\b[ET]\d+\b")
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 ACCUSATION = re.compile(r"\bguilty\b|\bcriminals?\b|\bfraudsters?\b|\bis (?:money )?laundering\b|\b(?:has|have) committed\b|"
                         r"\b(?:is|are|was|were) (?:deliberately|intentionally)\b|\bproves?\b", re.I)

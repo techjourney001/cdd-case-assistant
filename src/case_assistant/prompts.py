@@ -23,8 +23,10 @@ standard_review, request_information, enhanced_review, escalate."""
 
 ANSWER = RULES + """
 
-Answer the analyst's question in one to four sentences. If the evidence does not answer it, set answered to false and
-leave the statements empty. Do not offer a partial guess."""
+Answer the analyst's question in one to four sentences. If the evidence below is not enough, use the tools: they search the
+records of this case and can only read. Each result has an id, such as T1, that you cite like other evidence. Use as few
+calls as you can. If neither the evidence nor the tools give the answer, set answered to false and leave the statements
+empty. Do not offer a partial guess."""
 
 
 def evidence_block(evidence: list[Evidence]) -> str:

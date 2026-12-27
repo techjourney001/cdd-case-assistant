@@ -107,7 +107,7 @@ with question_tab:
     if ask:
         try:
             with st.spinner("Working"):
-                answer, _ = app.ask(key, question, person or "unknown")
+                answer, tools = app.ask(key, question, person)
         except (NotAllowed, ModelError) as error:
             st.error(str(error))
         else:
@@ -115,3 +115,8 @@ with question_tab:
                 show(answer.statements)
             else:
                 st.info("The evidence does not answer this question.")
+            searches = [e for e in tools.evidence if e.id.startswith("T")]
+            if searches:
+                with st.expander(f"Searches made for this answer: {len(searches)}", expanded=True):
+                    st.table(pd.DataFrame([{"Id": e.id, "Result": plain(e.text)} for e in searches]), hide_index=True,
+                             border="horizontal", alt="Results of the searches")

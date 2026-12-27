@@ -4,7 +4,6 @@ import threading
 
 import pytest
 
-from case_assistant.evidence import build_evidence
 from case_assistant.llm import ModelError, OfflineModel, Usage
 from case_assistant.schemas import Action, Answer, Report, Statement
 from case_assistant.service import NotAllowed, Service, hide_names, letter_status
@@ -30,6 +29,10 @@ class FakeModel:
         if isinstance(result, Exception):
             raise result
         return result, Usage(self.model, 1000, 500)
+
+    def investigate(self, system, user, tools, meter, **_):
+        self.prompts.append(user)
+        return self.changes.pop(0)
 
 
 def good(report: Report) -> None:
@@ -150,7 +153,6 @@ def test_two_people_decide_at_the_same_time(cases, tmp_path):
     assert sorted(results) == ["ok", "refused", "refused"] and Store(path).audit_is_intact()
 
 
-def test_the_offline_model_admits_what_it_does_not_know(cases):
-    evidence = build_evidence(cases[CASE])
-    answer, _ = OfflineModel().generate("", "", Answer, evidence=evidence, question="What is the customer's job?")
-    assert not answer.answered
+def test_the_offline_model_admits_what_it_does_not_know(service):
+    answer, tools = service.ask(CASE, "What is the customer's job?", "Ana")
+    assert not answer.answered and not tools.calls

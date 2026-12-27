@@ -55,9 +55,13 @@ def test_a_case_from_report_to_decision(app):
 def test_ask(app):
     app.switch_page("app_pages/case.py").run()
     app.selectbox(key="customer").select(CASE).run()
+    app.text_input(key="person").set_value("Ana").run()
     app.text_input(key="question_text").set_value("Which information is missing?")
     click(app, "Ask")
     assert any("date of birth" in m.value for m in app.markdown)
+    app.text_input(key="question_text").set_value("What was received between £9,000 and £9,999.99?")
+    click(app, "Ask")
+    assert any("£67,010" in m.value for m in app.markdown) and app.expander
 
 
 def test_model_text_is_shown_as_text():

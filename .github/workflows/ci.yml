@@ -29,13 +29,15 @@ jobs:
   docker:
     name: Docker image starts
     runs-on: ubuntu-latest
+    env:
+      API_KEYS: CI:not-a-secret
     steps:
       - uses: actions/checkout@v7
       - run: docker compose up --build --detach --wait --wait-timeout 120
       - run: curl --fail --silent http://127.0.0.1:8501/_stcore/health
-      - name: The container can prepare a report
-        run: >
-          docker compose exec -T app python -c "from case_assistant.ui import service;
-          print(service().prepare('CUS-000664', 'CI'))"
+      - name: The API prepares a report, and refuses a request without a key
+        run: |
+          curl --fail --silent -X POST -H "Authorization: Bearer not-a-secret" http://127.0.0.1:8000/cases/CUS-000664/reports
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8000/cases)" = 401
       - if: failure()
         run: docker compose logs

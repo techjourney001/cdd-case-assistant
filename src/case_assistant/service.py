@@ -14,6 +14,7 @@ from case_assistant.llm import ModelError, OfflineModel, Usage
 from case_assistant.policy import SEVERITY, customer_letter, minimum_action, tipping_off_terms
 from case_assistant.schemas import Action, Answer, Report
 from case_assistant.store import Store, now
+from case_assistant.tools import Toolbox
 
 
 class NotAllowed(ValueError):
@@ -36,23 +37,16 @@ class Service:
     # ---------- Model calls ----------
 
     def _generate(self, purpose: str, system: str, user: str, schema: type, **context):
-        price_in, price_out = PRICES[self.model.model]
-        # A token is rarely shorter than two characters of English, so this is an upper estimate
-        most = (len(system + user) / 2 * price_in + MAX_OUTPUT_TOKENS * price_out) / 1_000_000
-        if self.store.spent_today() + most > self.daily_limit and most > 0:
-            raise ModelError(f"the daily limit of ${self.daily_limit:.2f} would be exceeded")
+        meter = SpendingMeter(self, purpose)
+        meter.check(len(system + user))
         try:
             result, usage = self.model.generate(system, user, schema, **context)
         except ModelError as error:
             if error.usage:                              # an unusable answer is still billed
-                self._record(purpose, error.usage)
+                meter.add(error.usage)
             raise
-        self._record(purpose, usage)
+        meter.add(usage)
         return result, usage
-
-    def _record(self, purpose: str, usage: Usage) -> None:
-        self.store.db.execute("INSERT INTO usage VALUES (?, ?, ?, ?, ?, ?)", [
-            now(), usage.model, purpose, usage.input_tokens, usage.output_tokens, usage.cost_usd])
 
     def write_report(self, case: Case) -> Draft:
         evidence, minimum = build_evidence(case), minimum_action(case)
@@ -71,20 +65,24 @@ class Service:
             raise ModelError(f"the template failed the checks: {problems}")
         return Draft(report, evidence, True, first_problems, usage)
 
-    def ask(self, customer_id: str, question: str, person: str) -> tuple[Answer, list[Evidence]]:
-        case = self.cases[customer_id]
+    def ask(self, customer_id: str, question: str, person: str) -> tuple[Answer, Toolbox]:
+        """Let the model investigate with read-only tools. The toolbox holds the evidence and the calls it made."""
+        case, person = self.cases[customer_id], _person(person)
         question = hide_names(question.strip()[:500], case)
         if not question:
             raise NotAllowed("Enter a question")
-        evidence = build_evidence(case)
-        answer, _ = self._generate("question", prompts.ANSWER, prompts.question_prompt(evidence, question), Answer,
-                                   evidence=evidence, question=question)
-        problems = check_answer(answer, evidence)
-        if problems:                                     # an unsupported answer is never shown
-            answer = Answer(answered=False, statements=[])
-        with self.store.transaction():
-            self.store.audit(person, "question", customer_id, question=question, answered=answer.answered, problems=problems)
-        return answer, evidence
+        tools, problems, answer = Toolbox(case, self.cases), [], None
+        try:
+            answer = self.model.investigate(prompts.ANSWER, prompts.question_prompt(tools.evidence, question), tools,
+                                            SpendingMeter(self, "question"), question=question)
+            problems = check_answer(answer, tools.evidence)
+            if problems:                                 # an unsupported answer is never shown
+                answer = Answer(answered=False, statements=[])
+        finally:                                         # the searches are recorded even if the model fails
+            with self.store.transaction():
+                self.store.audit(person, "question", customer_id, question=question, tools=tools.calls,
+                                 answered=bool(answer and answer.answered), problems=problems)
+        return answer, tools
 
     # ---------- Workflow ----------
 
@@ -133,6 +131,22 @@ class Service:
                 "WHERE id = ?", [status, person, now(), action if approve else None, note, letter, report_id])
             self.store.audit(person, f"report_{status}", row["customer_id"], report=report_id, recommended=recommended,
                              final=action if approve else None, note=note, letter=letter_status(status, action, letter))
+
+
+class SpendingMeter:
+    def __init__(self, service: Service, purpose: str):
+        self.service, self.purpose = service, purpose
+
+    def check(self, characters: int) -> None:
+        price_in, price_out = PRICES[self.service.model.model]
+        # A token is rarely shorter than two characters of English, so this is an upper estimate
+        most = (characters / 2 * price_in + MAX_OUTPUT_TOKENS * price_out) / 1_000_000
+        if most > 0 and self.service.store.spent_today() + most > self.service.daily_limit:
+            raise ModelError(f"the daily limit of ${self.service.daily_limit:.2f} would be exceeded")
+
+    def add(self, usage: Usage) -> None:
+        self.service.store.db.execute("INSERT INTO usage VALUES (?, ?, ?, ?, ?, ?)", [
+            now(), usage.model, self.purpose, usage.input_tokens, usage.output_tokens, usage.cost_usd])
 
 
 def letter_status(status: str, action: str | None, letter: str | None) -> str:

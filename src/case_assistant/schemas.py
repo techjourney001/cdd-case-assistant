@@ -19,7 +19,7 @@ class Strict(BaseModel):
 
 class Statement(Strict):
     text: str = Field(description="One sentence. Every number and date in it comes from the cited evidence.")
-    evidence: list[str] = Field(description="The ids of the evidence that supports the sentence, such as E3.")
+    evidence: list[str] = Field(description="The ids of the evidence that supports the sentence, such as E3 or T1.")
 
 
 class Report(Strict):

@@ -24,6 +24,9 @@ flowchart TB
     CASE --> POL["Policy<br/>lowest action allowed"]
     CASE --> LET["Customer letter<br/>template: missing items only<br/>never sees the risk evidence"]
 
+    ASK["Analyst's question<br/>page · API"] --> AGT["Investigation agent<br/>chooses read-only searches<br/>T1, T2 … at most 5 turns"]
+    CASE --> AGT
+    AGT -->|same citation and<br/>figure checks| ANS["Cited answer,<br/>or no answer"]
     EV --> LLM["Language model writes the report<br/>OpenAI · Claude · offline template"]
     POL --> LLM
     LLM --> CHK["Automatic checks<br/>citations · figures · dates · coverage · action"]

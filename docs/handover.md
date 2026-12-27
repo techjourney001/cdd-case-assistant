@@ -10,6 +10,7 @@ For the team that will run and own the case assistant.
 | Stop | `docker compose down`. Reports and the audit log stay in the `cases` volume. |
 | Back up | `docker compose exec app python -c "import sqlite3; sqlite3.connect('local/cases.db').execute(\"VACUUM INTO 'local/backup.db'\")"`, then `docker compose cp app:/app/local/backup.db .` |
 | Load a new extract | Run `python -m case_assistant.export_data --profile … --warehouse …`, change `AS_OF` in `config.py` to its date, run `pytest`, then build again |
+| Give a system access to the API | Add `name:key` to `API_KEYS` in `.env` and restart. Remove it to withdraw access |
 | Change the model | Set `LLM_PROVIDER` and the model in `.env`. Add its price to `PRICES` in `config.py`, then run the evaluation |
 
 ## Where each decision lives
@@ -19,6 +20,7 @@ For the team that will run and own the case assistant.
 | Lowest action for a case, words not allowed in a letter, letter text | `src/case_assistant/policy.py` | Compliance |
 | What counts as evidence | `src/case_assistant/evidence.py` | Data team. It repeats the rules of the lakehouse, and stops if the two disagree |
 | What makes a report unacceptable | `src/case_assistant/checks.py` | Compliance and engineering |
+| What the agent may search | `src/case_assistant/tools.py` | Data protection and engineering |
 | Instructions for the model | `src/case_assistant/prompts.py` | Engineering |
 
 ## If something goes wrong
@@ -36,7 +38,7 @@ For the team that will run and own the case assistant.
 
 This version works on simulated data. A real deployment also needs:
 
-1. **Sign-in and roles.** A name is typed today, so "a second person decides" relies on honesty. Use the company's single
+1. **Sign-in and roles.** On the pages a name is typed, so "a second person decides" relies on honesty. The API uses keys. Use the company's single
    sign-on and give the right to decide to named reviewers.
 2. **A shared database** such as PostgreSQL, with backups. SQLite suits one server.
 3. **Audit storage that administrators cannot rewrite.** The hash chain shows that a line was edited. It cannot show that the
