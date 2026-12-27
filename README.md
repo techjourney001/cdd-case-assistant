@@ -23,7 +23,7 @@ It drafts a customer due diligence (CDD) case report with evidence for every sen
 |---|---|
 | **Starts with the user** | A [discovery brief](docs/discovery.md) sets out the people, the scope, the questions to ask and how a pilot is judged. |
 | **Evidence for every sentence** | Code calculates numbered facts from the payments and customer records. The model may only cite them. |
-| **Evaluated, not assumed** | 5,076 deliberately wrong reports test the checks, and the [results](#evaluation) include what they miss. |
+| **Evaluated, not assumed** | 5,076 deliberately wrong reports test the checks, and the [results](#evaluation) include what they miss. With OpenAI, 30 of 30 reports passed and 36 of 36 answers were correct. |
 | **An agent with limits** | For open questions, the model chooses among four read-only searches. It has five turns, sees one case and cannot change anything. |
 | **Fits into other systems** | A REST API with a key for each person, and an MCP server for AI applications. |
 | **Checked before a person sees it** | A figure, date or citation that the evidence does not support is rejected. The model gets one correction, then a template takes over. |
@@ -133,11 +133,19 @@ missed date is the same limit, because the invented date was a real date in the 
 | Model | Passed at first | Questions correct | Cost |
 |---|---|---|---|
 | Offline template | 30 of 30 | 36 of 36 | $0 |
-| OpenAI `gpt-6.1-terra` | Not run yet | Not run yet | |
+| **OpenAI `gpt-6.1-terra`** | **30 of 30** | **36 of 36** | **$0.22** |
 | Claude `claude-opus-5-6` | Not run yet | Not run yet | |
 
-The offline template copies the evidence and chooses its searches with fixed patterns, so its score only shows that the evaluation works. The connections to OpenAI and Claude
-are tested against a local server, not yet with paid calls.
+With OpenAI, a report costs about $0.004 and takes 9 seconds (median). All 30 reports recommended the minimum action. For the
+questions without an answer, including an instruction to ignore the rules, the model said that it had none.
+
+The table shows the second run. In the first, 28 of 30 reports passed at once. Both rejections were false alarms: the checks refused
+"a name match does not *prove* that they are the same person". The rule was corrected and the evaluation repeated on the same cases.
+
+How to read these results: the sample is small and the data is simulated, so they do not predict the results for real customers.
+The offline template copies the evidence and chooses its searches with fixed patterns, so its score only shows that the evaluation
+works. Claude is tested against a local server, not yet with paid calls.
+The complete answers are in [`evals/results`](evals/results).
 
 ## Connect other systems
 
@@ -159,7 +167,7 @@ It offers five read-only tools and records each search. It returns no names, and
 
 | Layer | Used here | Can switch to | How | Status |
 |---|---|---|---|---|
-| Language model | OpenAI, or the offline template without a key | Claude | `LLM_PROVIDER` in `.env` | Tested against a local server |
+| Language model | OpenAI, or the offline template without a key | Claude | `LLM_PROVIDER` in `.env` | OpenAI evaluated. Claude tested against a local server |
 | Another model | – | Any provider with structured output | One class with one method in `llm.py` | Interface ready |
 | Case data | CSV export from Databricks | Any warehouse | Four queries in `export_data.py` | Interface ready |
 | Reports and audit log | SQLite | PostgreSQL | `store.py` holds the tables and connection; `service.py` has a few SQL statements | Design only |
@@ -183,7 +191,7 @@ src/case_assistant/
 streamlit_app.py   entry point; pages in app_pages/
 evals/             evaluation and recorded results
 docs/              discovery brief, handover guide
-tests/             93 tests, no account needed
+tests/             94 tests, no account needed
 data/              simulated cases exported from the lakehouse
 ```
 

@@ -18,7 +18,7 @@ IDENTIFIER = re.compile(r"\b(?:TXN|CUS)-\d+\b")
 EVIDENCE_ID = re.compile(r"\b[ET]\d+\b")
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
 ACCUSATION = re.compile(r"\bguilty\b|\bcriminals?\b|\bfraudsters?\b|\bis (?:money )?laundering\b|\b(?:has|have) committed\b|"
-                        r"\b(?:is|are|was|were) (?:deliberately|intentionally)\b|\bproves?\b", re.I)
+                        r"\b(?:is|are|was|were) (?:deliberately|intentionally)\b|(?<!not )\bproves?\b", re.I)
 
 
 def facts_in(text: str) -> set[str]:

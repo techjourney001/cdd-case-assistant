@@ -59,3 +59,8 @@ def test_no_letter_mentions_the_risk(cases):
 @pytest.mark.parametrize("text", ["we are investigating", "suspicious activity", "payments with Country A", "a SAR was filed"])
 def test_tipping_off_words(text):
     assert tipping_off_terms(text)
+
+
+def test_a_denial_of_proof_is_allowed(case):
+    text = "A name match does not prove that they are the same person."
+    assert problems(case, lambda r: r.findings.append(Statement(text=text, evidence=["E1"]))) == []
