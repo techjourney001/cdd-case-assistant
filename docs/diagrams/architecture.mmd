@@ -1,0 +1,34 @@
+---
+config:
+  look: classic
+  theme: base
+  themeVariables:
+    fontFamily: Arial
+    primaryColor: "#eaf2fb"
+    primaryBorderColor: "#1f4e79"
+    primaryTextColor: "#1f2937"
+    lineColor: "#475569"
+    clusterBkg: "#f8fafc"
+    clusterBorder: "#94a3b8"
+    fontSize: 20px
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    useMaxWidth: false
+    wrappingWidth: 400
+    nodeSpacing: 22
+    rankSpacing: 30
+---
+flowchart TB
+    LAKE[("CDD lakehouse<br/>gold and silver tables")] -->|read-only export| CASE["Case file<br/>564 customers"]
+    CASE --> EV["Evidence E1, E2, E3 …<br/>calculated by code<br/>no names or addresses"]
+    CASE --> POL["Policy<br/>lowest action allowed"]
+    CASE --> LET["Customer letter<br/>template: missing items only<br/>never sees the risk evidence"]
+
+    EV --> LLM["Language model writes the report<br/>OpenAI · Claude · offline template"]
+    POL --> LLM
+    LLM --> CHK{"Automatic checks<br/>citations · figures · dates<br/>coverage · action"}
+    CHK -->|rejected: one correction,<br/>then the template| LLM
+    CHK -->|passed| HUM["A second person decides<br/>approve · change · return"]
+    LET --> HUM
+    HUM --> OUT["Final action<br/>letter ready, or on hold<br/>if the case is escalated"]
+    HUM --> AUD[("Audit log<br/>append-only, hash chain")]

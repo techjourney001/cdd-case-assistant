@@ -1,0 +1,42 @@
+{
+  "correct_reports": 564,
+  "correct_reports_accepted": 564,
+  "wrong_reports": {
+    "invented amount": {
+      "reports": 564,
+      "caught": 564
+    },
+    "invented date": {
+      "reports": 564,
+      "caught": 563
+    },
+    "evidence that does not exist": {
+      "reports": 564,
+      "caught": 564
+    },
+    "no citation": {
+      "reports": 564,
+      "caught": 564
+    },
+    "statement of guilt": {
+      "reports": 564,
+      "caught": 564
+    },
+    "finding left out": {
+      "reports": 564,
+      "caught": 564
+    },
+    "true figure, wrong citation": {
+      "reports": 564,
+      "caught": 564
+    },
+    "action too weak": {
+      "reports": 564,
+      "caught": 564
+    },
+    "false claim without a figure": {
+      "reports": 564,
+      "caught": 0
+    }
+  }
+}

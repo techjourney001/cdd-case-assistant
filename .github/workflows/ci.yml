@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Lint, tests and evaluation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest
+      - name: Evaluation with the offline model (no cost)
+        run: python evals/run.py
+      - name: The recorded result of the checks is up to date
+        run: git diff --exit-code evals/results/checks.json
+
+  docker:
+    name: Docker image starts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach --wait --wait-timeout 120
+      - run: curl --fail --silent http://127.0.0.1:8501/_stcore/health
+      - name: The container can prepare a report
+        run: >
+          docker compose exec -T app python -c "from case_assistant.ui import service;
+          print(service().prepare('CUS-000664', 'CI'))"
+      - if: failure()
+        run: docker compose logs

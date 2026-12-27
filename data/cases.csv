@@ -1,0 +1,565 @@
+customer_id,customer_type,name,address_line1,town,postcode,risk_rating,last_review_date,review_overdue,mdr_gap_count,mdr_gaps,flag_structuring,high_risk_country_txns,large_txns,priority_score,priority_tier
+CUS-000001,Individual,Charlie Walker,190 Park Avenue,London,EC1A 4JF,Medium,2019-11-26,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-000005,Company,Riverside Energy Ltd,42 Queens Road,Leeds,LS1 7LX,Medium,2019-09-23,true,0,,1,0,0,7,1 - Urgent
+CUS-000014,Individual,George Khan,64 VICTORIA RD,Manchester,M1 4XT,Low,2024-04-25,false,0,,1,1,0,6,2 - High
+CUS-000026,Company,Oak Logistics Ltd,46 Green Lane,Bristol,BS1 5BE,Medium,2021-11-10,true,0,,0,0,1,4,2 - High
+CUS-000030,Company,Summit Energy Ltd,157 Station Road,Edinburgh,EH1 8SY,Low,2020-10-12,true,0,,1,0,0,6,2 - High
+CUS-000037,Individual,Ava Wright,120 Park Avenue,Leeds,LS1 6GZ,Low,2024-01-03,false,0,,1,0,0,4,2 - High
+CUS-000046,Individual,Sophia Jones,199 London Road,Leeds,LS1 7TT,Low,2022-08-08,false,0,,1,0,0,4,2 - High
+CUS-000053,Individual,Isla Williams,80 LONDON RD,Birmingham,B1 1XS,Medium,2022-01-01,true,0,,0,0,1,4,2 - High
+CUS-000062,Company,Oak Engineering Ltd,71 High Street,Liverpool,L1 1ZU,Medium,2020-09-14,true,0,,0,1,1,6,2 - High
+CUS-000068,Company,Oak Services Ltd,243 Queens Road,Manchester,,Low,2020-02-13,true,2,"postcode, company_reg_no",0,2,0,6,2 - High
+CUS-000070,Company,Beacon Holdings Ltd,122 QUEENS RD,Manchester,M1 6WY,High,2019-08-28,true,1,beneficial_owner,0,0,1,7,1 - Urgent
+CUS-000077,Individual,George Jones,108 Queens Road,Liverpool,L1 6GQ,High,2022-10-04,true,0,,0,0,0,5,2 - High
+CUS-000080,Company,Oak Supplies Ltd,19 King Street,Glasgow,G1 1SA,Low,2021-10-27,true,0,,0,1,0,4,2 - High
+CUS-000090,Individual,Noah Thompson,249 Queens Road,Leeds,LS1 5TJ,Medium,2022-01-16,true,0,,1,1,0,9,1 - Urgent
+CUS-000103,Individual,Harry Taylor,68 Park Avenue,Manchester,M1 8HZ,Low,2020-02-07,true,0,,0,1,0,4,2 - High
+CUS-000105,Individual,Sophia Taylor,61 Queens Road,Birmingham,B1 1QX,High,2020-02-21,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-000111,Individual,Lily Wright,64 Church Lane,Liverpool,L1 6YP,High,2022-01-12,true,0,,0,0,0,5,2 - High
+CUS-000117,Individual,Priya Davies,185 High Street,Leeds,LS1 8GW,Medium,2020-03-29,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-000120,Company,Beacon Holdings Ltd,58 Park Avenue,Bristol,BS1 5HU,High,2023-11-15,true,0,,0,0,0,5,2 - High
+CUS-000124,Individual,Noah Brown,73 Queens Road,Glasgow,G1 9WU,Low,2020-12-10,true,0,,0,1,0,4,2 - High
+CUS-000129,Company,Northern Partners Ltd,219 London Road,Glasgow,G1 8EH,Medium,2021-11-29,true,0,,0,0,1,4,2 - High
+CUS-000135,Company,Harbour Engineering Ltd,143 Green Lane,London,EC1A 3SX,High,2023-03-06,true,0,,0,0,0,5,2 - High
+CUS-000136,Individual,Mia Patel,77 Church Lane,Leeds,LS1 8BX,Low,2021-08-04,true,0,,0,1,0,4,2 - High
+CUS-000139,Company,Beacon Trading Ltd,120 Station Road,Edinburgh,EH1 8PH,Low,2020-08-27,true,1,company_reg_no,0,1,1,6,2 - High
+CUS-000142,Individual,Emily Wright,169 Queens Road,Edinburgh,,Low,2020-12-14,true,2,"postcode, date_of_birth",0,1,0,6,2 - High
+CUS-000143,Individual,Arthur Taylor,28 Station Road,Birmingham,B1 9FJ,Medium,2020-11-29,true,0,,0,0,1,4,2 - High
+CUS-000144,Company,Beacon Trading Ltd,77 Station Road,Leeds,LS1 1DR,Low,2019-06-20,true,0,,0,1,0,4,2 - High
+CUS-000145,Individual,Oliver Johnson,70 High Street,Edinburgh,,High,2021-03-06,true,1,postcode,0,0,0,6,2 - High
+CUS-000146,Company,Atlas Engineering Ltd,146 King Street,Leeds,LS1 9PR,High,2023-06-23,true,1,company_reg_no,0,0,0,6,2 - High
+CUS-000159,Individual,Leo Johnson,181 Victoria Road,London,EC1A 4LD,Low,2021-06-19,true,0,,0,1,0,4,2 - High
+CUS-000162,Company,Granite Partners Ltd,159 HIGH ST,Edinburgh,EH1 6AU,High,2022-04-01,true,0,,0,0,0,5,2 - High
+CUS-000171,Company,Apex Logistics Ltd,133 Queens Road,Leeds,LS1 1AP,Low,2020-02-26,true,1,beneficial_owner,1,0,0,7,1 - Urgent
+CUS-000172,Individual,Grace Johnson,36 King Street,Bristol,,Low,2021-11-18,true,1,postcode,0,0,1,4,2 - High
+CUS-000177,Individual,Amelia Davies,138 Mill Lane,Birmingham,B1 7YD,High,2020-10-01,true,0,,0,0,0,5,2 - High
+CUS-000178,Individual,Oscar Patel,80 Church Lane,London,EC1A 2AF,High,2022-05-07,true,0,,0,0,0,5,2 - High
+CUS-000179,Individual,George Chen,198 High Street,Manchester,M1 6SL,High,2022-12-07,true,0,,0,0,0,5,2 - High
+CUS-000184,Individual,Jack Taylor,27 Victoria Road,Bristol,,High,2023-05-28,true,2,"postcode, date_of_birth",0,0,0,7,1 - Urgent
+CUS-000185,Individual,Charlie Green,180 MILL LANE,Liverpool,L1 8DY,Medium,2019-11-01,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-000186,Company,Oak Logistics Ltd,67 Mill Lane,Bristol,BS1 7PP,High,2020-03-05,true,0,,0,0,0,5,2 - High
+CUS-000189,Company,Northern Partners Ltd,6 STATION RD,Manchester,M1 4TF,Medium,2020-02-06,true,1,company_reg_no,0,0,0,4,2 - High
+CUS-000200,Company,Atlas Engineering Ltd,82 Park Avenue,London,EC1A 2DP,Medium,2022-06-25,true,0,,0,0,1,4,2 - High
+CUS-000208,Company,Crown Holdings Ltd,10 King Street,Liverpool,L1 6JB,Medium,2019-07-12,true,1,beneficial_owner,0,0,1,5,2 - High
+CUS-000213,Individual,Aisha Patel,122 Church Lane,London,EC1A 3ZA,High,2023-05-30,true,0,,0,0,0,5,2 - High
+CUS-000214,Individual,Grace Hughes,120 Park Avenue,Leeds,,High,2024-02-22,false,1,postcode,0,0,0,4,2 - High
+CUS-000220,Individual,Lily Taylor,81 High Street,Birmingham,B1 1TL,Low,2020-04-20,true,0,,1,0,0,6,2 - High
+CUS-000222,Individual,Amelia Wright,178 Mill Lane,Leeds,LS1 5FE,Low,2024-01-13,false,0,,1,0,0,4,2 - High
+CUS-000229,Company,Beacon Logistics Ltd,25 High Street,Manchester,M1 1FG,High,2020-12-01,true,0,,0,0,0,5,2 - High
+CUS-000234,Company,Northern Services Ltd,212 Station Road,London,EC1A 5WX,High,2021-06-14,true,0,,0,0,0,5,2 - High
+CUS-000239,Individual,Emily Robinson,52 Victoria Road,Leeds,LS1 5QF,High,2022-03-28,true,0,,0,0,0,5,2 - High
+CUS-000244,Company,Crown Partners Ltd,97 High Street,Manchester,M1 7LX,Medium,2019-06-12,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-000245,Company,Riverside Trading Ltd,199 Green Lane,London,EC1A 5UY,Medium,2022-05-12,true,0,,0,0,1,4,2 - High
+CUS-000247,Individual,Leo Wang,7 London Road,Bristol,,Medium,2020-06-29,true,1,postcode,0,0,0,4,2 - High
+CUS-000250,Individual,Arthur Smith,92 London Road,Manchester,M1 2NN,High,2021-07-21,true,0,,0,0,0,5,2 - High
+CUS-000258,Company,Northern Services Ltd,189 Queens Road,Birmingham,B1 6BJ,Low,2020-09-22,true,0,,1,0,0,6,2 - High
+CUS-000262,Company,Oak Energy Ltd,229 Green Lane,London,EC1A 3BG,High,2022-10-10,true,0,,0,0,0,5,2 - High
+CUS-000267,Company,Oak Engineering Ltd,105 Mill Lane,Glasgow,G1 2FS,Medium,2021-10-15,true,0,,0,1,0,5,2 - High
+CUS-000272,Individual,Oscar Patel,45 KING ST,Bristol,BS1 9EX,High,2023-12-01,true,0,,0,0,0,5,2 - High
+CUS-000273,Individual,Isla Patel,145 Queens Road,Liverpool,L1 4PT,Medium,2022-02-12,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-000274,Individual,George Evans,205 Mill Lane,Leeds,LS1 7QW,Low,2021-01-09,true,0,,0,1,1,5,2 - High
+CUS-000275,Individual,Lily Johnson,81 Mill Lane,Edinburgh,EH1 4YL,High,2020-06-24,true,0,,0,0,0,5,2 - High
+CUS-000276,Company,Oak Energy Ltd,214 VICTORIA RD,Leeds,LS1 6FE,High,2022-03-05,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-000281,Company,Northern Services Ltd,202 Queens Road,Glasgow,,Low,2020-04-30,true,2,"postcode, beneficial_owner",0,0,0,4,2 - High
+CUS-000283,Company,Crown Services Ltd,223 Church Lane,Birmingham,B1 6SZ,Low,2020-04-27,true,0,,0,1,0,4,2 - High
+CUS-000285,Individual,Jack Hall,17 Queens Road,Manchester,M1 9BA,High,2019-12-30,true,0,,0,0,0,5,2 - High
+CUS-000292,Company,Riverside Partners Ltd,210 King Street,Bristol,BS1 1EJ,Low,2019-08-08,true,0,,0,1,1,5,2 - High
+CUS-000294,Company,Beacon Trading Ltd,204 PARK AVENUE,Birmingham,,Medium,2022-01-29,true,1,postcode,0,1,0,6,2 - High
+CUS-000295,Company,Granite Engineering Ltd,16 MILL LANE,London,EC1A 3XE,High,2023-11-01,true,0,,0,0,0,5,2 - High
+CUS-000298,Company,Granite Logistics Ltd,197 London Road,Edinburgh,EH1 3ZN,Low,2022-05-07,false,1,company_reg_no,1,0,1,6,2 - High
+CUS-000310,Company,Oak Trading Ltd,89 Green Lane,Glasgow,G1 1NG,High,2021-11-22,true,0,,0,0,0,5,2 - High
+CUS-000311,Individual,Isla Wright,190 High Street,Manchester,M1 4ZF,Low,2023-04-21,false,0,,1,0,0,4,2 - High
+CUS-000317,Company,Oak Trading Ltd,221 Church Lane,Leeds,LS1 5WF,Medium,2023-02-03,false,1,beneficial_owner,1,0,0,6,2 - High
+CUS-000320,Individual,Sophia Chen,237 Park Avenue,London,EC1A 7JH,High,2021-11-16,true,0,,0,0,0,5,2 - High
+CUS-000322,Individual,Ivy Khan,133 London Road,Leeds,LS1 7BX,High,2020-06-23,true,0,,0,0,0,5,2 - High
+CUS-000326,Company,Northern Partners Ltd,246 VICTORIA RD,Birmingham,B1 1ZL,Low,2023-12-10,false,0,,1,0,0,4,2 - High
+CUS-000330,Individual,Charlie Chen,110 Green Lane,Bristol,BS1 6LW,High,2022-11-10,true,0,,0,0,0,5,2 - High
+CUS-000331,Company,Riverside Supplies Ltd,182 PARK AVENUE,Leeds,LS1 4AE,Low,2024-03-02,false,0,,1,1,0,6,2 - High
+CUS-000336,Company,Apex Holdings Ltd,234 Station Road,Leeds,LS1 8WA,Low,2021-04-27,true,1,beneficial_owner,1,1,0,9,1 - Urgent
+CUS-000339,Company,Riverside Trading Ltd,53 London Road,Manchester,M1 6XP,Medium,2022-08-19,true,1,company_reg_no,0,0,0,4,2 - High
+CUS-000342,Individual,Grace Hall,125 High Street,Edinburgh,EH1 2UE,Low,2023-09-20,false,0,,1,1,0,6,2 - High
+CUS-000351,Individual,Oscar Taylor,149 Queens Road,Manchester,M1 2FW,Medium,2022-01-08,true,0,,0,2,0,5,2 - High
+CUS-000367,Individual,Tom Williams,31 VICTORIA RD,Liverpool,L1 9TX,High,2019-08-15,true,0,,0,0,0,5,2 - High
+CUS-000376,Individual,Jack Johnson,38 Victoria Road,Liverpool,L1 8GR,Low,2021-06-04,true,0,,0,1,0,4,2 - High
+CUS-000377,Company,Granite Trading Ltd,29 Queens Road,Birmingham,B1 8SG,Low,2020-04-17,true,0,,0,1,1,5,2 - High
+CUS-000382,Company,Harbour Engineering Ltd,202 Station Road,Leeds,LS1 6BW,Medium,2020-01-14,true,0,,0,0,1,4,2 - High
+CUS-000387,Individual,Emily Wright,198 High Street,Bristol,BS1 3QN,High,2023-05-28,true,0,,0,0,0,5,2 - High
+CUS-000389,Individual,Leo Williams,137 Park Avenue,Birmingham,B1 2AR,High,2024-08-13,false,1,date_of_birth,0,0,0,4,2 - High
+CUS-000394,Individual,Arthur Taylor,37 Victoria Road,Manchester,M1 5UW,High,2023-08-27,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-000406,Individual,Isla Khan,47 Mill Lane,Manchester,M1 7SH,Medium,2021-03-05,true,0,,0,0,1,4,2 - High
+CUS-000408,Individual,Muhammad Wang,220 STATION RD,Leeds,LS1 8QG,Low,2021-08-20,true,0,,0,1,0,4,2 - High
+CUS-000409,Individual,Mia Walker,190 Church Lane,Manchester,M1 2QH,High,2020-02-07,true,0,,0,0,0,5,2 - High
+CUS-000416,Company,Meridian Supplies Ltd,30 Mill Lane,Bristol,BS1 3AX,Medium,2022-08-07,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-000418,Individual,Mia Hall,163 Station Road,Edinburgh,EH1 9HN,Low,2023-12-04,false,0,,1,0,0,4,2 - High
+CUS-000435,Individual,Tom Johnson,74 Queens Road,Bristol,BS1 7FS,High,2020-12-31,true,0,,0,0,0,5,2 - High
+CUS-000440,Individual,Priya Khan,133 Mill Lane,Bristol,BS1 7GP,High,2022-07-13,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-000447,Individual,George Chen,174 Victoria Road,Edinburgh,EH1 3UW,Low,2021-11-12,true,0,,0,1,0,4,2 - High
+CUS-000468,Individual,Ava Williams,224 Park Avenue,Liverpool,L1 8ST,Medium,2021-10-01,true,0,,0,1,0,5,2 - High
+CUS-000470,Company,Summit Partners Ltd,8 CHURCH LANE,Edinburgh,EH1 3YS,Medium,2020-08-15,true,1,company_reg_no,0,0,0,4,2 - High
+CUS-000473,Company,Summit Energy Ltd,246 Green Lane,London,,Low,2022-05-25,false,1,postcode,1,0,1,6,2 - High
+CUS-000487,Individual,Aisha Walker,2 King Street,Glasgow,G1 4PD,High,2020-09-05,true,0,,0,0,0,5,2 - High
+CUS-000493,Company,Crown Services Ltd,133 Green Lane,London,EC1A 3BJ,Medium,2021-10-12,true,0,,0,0,1,4,2 - High
+CUS-000496,Individual,Mia Patel,75 QUEENS RD,Birmingham,,Low,2020-05-22,true,1,postcode,0,1,0,5,2 - High
+CUS-000507,Company,Harbour Supplies Ltd,146 High Street,London,EC1A 3FP,Medium,2022-08-19,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-000511,Individual,George Wright,155 Victoria Road,Liverpool,L1 9PY,Low,2023-07-19,false,0,,1,0,0,4,2 - High
+CUS-000518,Company,Granite Trading Ltd,108 High Street,London,EC1A 1PH,High,2019-12-15,true,0,,0,0,1,6,2 - High
+CUS-000520,Company,Meridian Trading Ltd,12 Station Road,Glasgow,G1 4SN,High,2023-05-30,true,0,,0,0,0,5,2 - High
+CUS-000534,Company,Atlas Holdings Ltd,208 Victoria Road,Birmingham,B1 5ST,Medium,2020-05-06,true,0,,0,1,0,5,2 - High
+CUS-000545,Individual,Arthur Evans,209 Church Lane,Bristol,BS1 1XR,High,2023-08-30,true,0,,0,0,0,5,2 - High
+CUS-000547,Company,Harbour Trading Ltd,206 VICTORIA RD,Leeds,LS1 1QY,Medium,2021-07-11,true,0,,0,1,0,5,2 - High
+CUS-000553,Company,Pioneer Partners Ltd,94 London Road,Bristol,,High,2024-06-26,false,1,postcode,0,0,0,4,2 - High
+CUS-000556,Individual,Arthur Smith,183 Mill Lane,Leeds,LS1 9ZG,High,2021-11-05,true,0,,0,0,0,5,2 - High
+CUS-000560,Individual,Jack Walker,182 Victoria Road,Glasgow,G1 7TG,Low,2021-01-08,true,0,,1,0,0,6,2 - High
+CUS-000562,Company,Atlas Supplies Ltd,174 London Road,Liverpool,L1 3UU,Medium,2023-04-30,false,1,company_reg_no,0,3,0,4,2 - High
+CUS-000565,Company,Oak Partners Ltd,56 Park Avenue,Liverpool,L1 9BT,Low,2019-06-13,true,1,beneficial_owner,0,0,1,4,2 - High
+CUS-000567,Individual,Muhammad Khan,121 King Street,Leeds,LS1 6NQ,Medium,2020-01-09,true,0,,1,0,0,7,1 - Urgent
+CUS-000571,Individual,Harry Walker,49 GREEN LANE,Birmingham,,High,2024-08-15,false,2,"postcode, date_of_birth",1,0,0,9,1 - Urgent
+CUS-000573,Individual,Lily Patel,64 MILL LANE,Liverpool,L1 1GB,Low,2021-01-05,true,0,,0,1,0,4,2 - High
+CUS-000574,Company,Crown Engineering Ltd,94 Mill Lane,Edinburgh,EH1 5EE,Medium,2020-02-22,true,0,,0,0,1,4,2 - High
+CUS-000576,Individual,Oliver Wilson,230 MILL LANE,Glasgow,G1 8ES,High,2022-03-28,true,0,,0,0,0,5,2 - High
+CUS-000579,Company,Riverside Logistics Ltd,164 Church Lane,London,,High,2024-01-12,false,2,"postcode, company_reg_no",0,0,1,6,2 - High
+CUS-000580,Company,Pioneer Trading Ltd,105 Green Lane,Birmingham,,Low,2023-07-06,false,2,"postcode, beneficial_owner",1,0,1,7,1 - Urgent
+CUS-000584,Individual,Oliver Smith,29 High Street,London,EC1A 1FJ,High,2022-10-11,true,0,,0,0,0,5,2 - High
+CUS-000587,Individual,Sophia Robinson,176 Station Road,Liverpool,L1 8GE,Low,2019-11-04,true,0,,0,1,0,4,2 - High
+CUS-000594,Individual,Mia Taylor,180 Station Road,London,,Low,2019-11-09,true,2,"postcode, date_of_birth",0,1,0,6,2 - High
+CUS-000598,Company,Northern Services Ltd,166 KING ST,Glasgow,G1 4LE,Medium,2021-04-18,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-000599,Individual,Lily Jones,49 London Road,Bristol,BS1 4BJ,Low,2022-07-29,false,1,date_of_birth,1,0,0,5,2 - High
+CUS-000607,Individual,Muhammad Hughes,97 Church Lane,Bristol,BS1 7DJ,Low,2022-01-10,false,0,,1,1,0,6,2 - High
+CUS-000608,Company,Riverside Partners Ltd,235 King Street,Manchester,M1 7HR,High,2022-02-20,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-000612,Individual,Jack Wang,4 Church Lane,Glasgow,G1 8FU,High,2021-09-10,true,0,,0,0,0,5,2 - High
+CUS-000617,Individual,Priya Patel,248 Queens Road,Glasgow,G1 7RA,Low,2020-11-30,true,0,,0,2,0,4,2 - High
+CUS-000618,Company,Crown Trading Ltd,9 High Street,Liverpool,L1 1FQ,Medium,2021-03-12,true,0,,0,1,1,6,2 - High
+CUS-000629,Company,Riverside Energy Ltd,184 Green Lane,Bristol,BS1 2YS,Medium,2020-07-10,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-000639,Company,Summit Holdings Ltd,70 Mill Lane,Edinburgh,EH1 2BR,Low,2021-09-02,true,0,,0,1,0,4,2 - High
+CUS-000644,Company,Crown Services Ltd,38 King Street,London,EC1A 4FQ,Medium,2021-10-30,true,0,,0,0,1,4,2 - High
+CUS-000664,Individual,Aisha Thompson,154 London Road,London,EC1A 6AJ,Medium,2021-08-08,true,1,date_of_birth,1,1,0,10,1 - Urgent
+CUS-000669,Company,Northern Energy Ltd,24 Green Lane,Leeds,LS1 1JS,Medium,2022-08-07,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-000672,Individual,Ivy Hughes,89 King Street,London,EC1A 8LD,High,2020-09-15,true,0,,0,0,0,5,2 - High
+CUS-000673,Individual,Ivy Taylor,61 Queens Road,London,,Low,2021-07-26,true,2,"postcode, date_of_birth",0,0,0,4,2 - High
+CUS-000678,Company,Apex Services Ltd,215 PARK AVENUE,Glasgow,,Low,2021-06-04,true,2,"postcode, beneficial_owner",0,0,1,5,2 - High
+CUS-000679,Individual,Mia Wilson,245 Station Road,Glasgow,G1 8GL,Medium,2020-02-16,true,0,,0,1,0,5,2 - High
+CUS-000684,Company,Beacon Logistics Ltd,245 Station Road,Manchester,M1 4YW,Medium,2022-06-08,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-000689,Individual,George Thompson,183 Park Avenue,Leeds,LS1 2PP,High,2019-09-01,true,0,,0,0,0,5,2 - High
+CUS-000693,Individual,Grace Johnson,8 Green Lane,Birmingham,,Medium,2019-07-23,true,1,postcode,0,0,0,4,2 - High
+CUS-000697,Individual,Amelia Walker,244 LONDON RD,Manchester,M1 4AS,Low,2020-05-30,true,0,,0,1,0,4,2 - High
+CUS-000710,Individual,Ava Wang,134 Station Road,Birmingham,B1 3HT,Medium,2022-03-11,true,0,,0,0,1,4,2 - High
+CUS-000712,Individual,Noah Brown,82 KING ST,London,EC1A 3FU,Low,2020-06-19,true,0,,0,1,0,4,2 - High
+CUS-000726,Individual,Grace Wright,213 Church Lane,Edinburgh,EH1 1YR,High,2021-11-05,true,0,,0,0,0,5,2 - High
+CUS-000738,Individual,Grace Jones,51 London Road,Bristol,,Medium,2021-12-29,true,1,postcode,0,0,0,4,2 - High
+CUS-000739,Company,Granite Energy Ltd,197 High Street,Bristol,BS1 9LG,Low,2021-01-30,true,1,beneficial_owner,1,0,0,7,1 - Urgent
+CUS-000745,Company,Granite Logistics Ltd,39 Queens Road,Edinburgh,EH1 8HX,Low,2019-08-06,true,0,,1,0,1,7,1 - Urgent
+CUS-000750,Individual,Tom Hall,84 Green Lane,London,EC1A 4GY,High,2019-07-17,true,0,,0,0,0,5,2 - High
+CUS-000753,Company,Atlas Energy Ltd,222 London Road,Liverpool,L1 8RD,Medium,2022-06-05,true,0,,1,0,0,7,1 - Urgent
+CUS-000768,Individual,Zara Patel,196 King Street,Liverpool,L1 1RB,Medium,2021-12-22,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-000770,Company,Oak Supplies Ltd,242 Green Lane,Edinburgh,EH1 8BR,Low,2020-12-25,true,2,"company_reg_no, beneficial_owner",0,0,0,4,2 - High
+CUS-000771,Company,Harbour Trading Ltd,113 Park Avenue,Glasgow,G1 2UF,High,2023-07-10,true,0,,0,0,0,5,2 - High
+CUS-000773,Individual,Jack Hall,48 Mill Lane,Leeds,LS1 8JT,High,2020-11-12,true,0,,0,0,0,5,2 - High
+CUS-000785,Individual,Isla Smith,189 Church Lane,London,EC1A 7BX,Low,2020-04-19,true,0,,1,0,0,6,2 - High
+CUS-000788,Company,Crown Partners Ltd,184 King Street,Manchester,M1 5ZE,Medium,2021-02-06,true,0,,0,1,0,5,2 - High
+CUS-000792,Company,Summit Supplies Ltd,33 Mill Lane,Bristol,BS1 5TS,High,2022-03-30,true,0,,0,0,0,5,2 - High
+CUS-000793,Individual,Ava Thompson,145 London Road,Birmingham,B1 9BX,High,2022-05-23,true,0,,0,0,0,5,2 - High
+CUS-000802,Individual,Ivy Walker,241 King Street,London,,High,2019-12-20,true,1,postcode,0,0,0,6,2 - High
+CUS-000810,Company,Granite Engineering Ltd,6 London Road,Birmingham,B1 8XB,Medium,2019-10-09,true,1,company_reg_no,0,0,0,4,2 - High
+CUS-000812,Individual,Freya Wilson,249 GREEN LANE,London,EC1A 1QY,Low,2022-05-20,false,0,,1,0,0,4,2 - High
+CUS-000815,Individual,Oliver Smith,6 Green Lane,Bristol,BS1 1XB,Low,2022-05-19,false,0,,1,0,0,4,2 - High
+CUS-000816,Individual,Priya Williams,220 Station Road,Glasgow,G1 3HZ,High,2019-12-16,true,0,,0,0,0,5,2 - High
+CUS-000819,Individual,Priya Green,246 Queens Road,Leeds,LS1 4RB,High,2023-12-17,true,0,,0,1,0,7,1 - Urgent
+CUS-000825,Individual,Jack Hall,105 High Street,Bristol,BS1 7SR,Medium,2022-02-24,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-000828,Individual,Noah Robinson,190 Church Lane,Edinburgh,EH1 8ZB,High,2023-09-21,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-000833,Individual,Ava Thompson,138 Mill Lane,Edinburgh,EH1 4FN,High,2020-11-08,true,0,,0,0,0,5,2 - High
+CUS-000834,Company,Harbour Partners Ltd,106 London Road,Edinburgh,EH1 4RF,High,2021-10-10,true,0,,0,0,0,5,2 - High
+CUS-000835,Individual,Noah Evans,243 Green Lane,Leeds,LS1 6TX,Low,2021-02-18,true,0,,0,1,0,4,2 - High
+CUS-000836,Individual,Ava Khan,14 Victoria Road,Liverpool,L1 4PX,High,2021-11-01,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-000840,Individual,Harry Khan,41 London Road,Liverpool,L1 9UL,High,2023-02-19,true,0,,0,0,0,5,2 - High
+CUS-000844,Individual,Oliver Green,11 Park Avenue,Glasgow,G1 8DP,High,2022-11-30,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-000845,Individual,Freya Robinson,100 High Street,Liverpool,L1 5RP,High,2021-10-17,true,0,,0,0,0,5,2 - High
+CUS-000849,Individual,Harry Hughes,121 Park Avenue,Birmingham,B1 1TG,High,2020-11-21,true,0,,0,0,0,5,2 - High
+CUS-000851,Individual,Sophia Walker,168 PARK AVENUE,London,EC1A 5GD,Medium,2019-10-02,true,0,,0,0,1,4,2 - High
+CUS-000862,Individual,Jack Khan,95 Queens Road,Manchester,M1 3TR,Medium,2020-01-07,true,0,,0,1,0,5,2 - High
+CUS-000880,Individual,Emily Jones,218 GREEN LANE,Birmingham,B1 3HR,Low,2022-03-23,false,0,,1,0,0,4,2 - High
+CUS-000883,Company,Granite Logistics Ltd,78 VICTORIA RD,Liverpool,,Low,2020-06-15,true,2,"postcode, company_reg_no",0,1,1,7,1 - Urgent
+CUS-000895,Individual,Muhammad Hall,16 KING ST,Liverpool,L1 1PR,High,2021-08-09,true,0,,0,0,0,5,2 - High
+CUS-000897,Individual,Lily Evans,167 Mill Lane,Edinburgh,EH1 5XZ,High,2022-04-13,true,0,,0,0,0,5,2 - High
+CUS-000902,Individual,Lily Hall,117 London Road,Edinburgh,EH1 5WY,High,2022-12-08,true,0,,0,0,0,5,2 - High
+CUS-000911,Company,Riverside Logistics Ltd,159 High Street,Manchester,M1 3NX,Low,2019-07-06,true,2,"company_reg_no, beneficial_owner",0,0,0,4,2 - High
+CUS-000913,Individual,Grace Green,101 Church Lane,London,EC1A 3BU,Medium,2024-02-03,false,0,,1,0,0,5,2 - High
+CUS-000914,Company,Meridian Partners Ltd,183 VICTORIA RD,Manchester,M1 3ZB,Low,2021-12-30,true,0,,0,1,0,4,2 - High
+CUS-000920,Individual,Tom Patel,171 London Road,London,EC1A 9DF,Low,2021-11-17,true,0,,0,1,0,4,2 - High
+CUS-000931,Individual,Isla Khan,54 VICTORIA RD,Glasgow,,Medium,2020-03-29,true,1,postcode,0,1,0,6,2 - High
+CUS-000932,Company,Beacon Holdings Ltd,149 VICTORIA RD,Glasgow,G1 8SS,High,2022-07-05,true,0,,0,0,0,5,2 - High
+CUS-000934,Company,Riverside Partners Ltd,245 Park Avenue,Birmingham,B1 7DU,Low,2020-03-14,true,0,,0,1,0,4,2 - High
+CUS-000942,Individual,Sophia Taylor,92 Station Road,Manchester,M1 6GR,Low,2019-07-08,true,0,,0,1,0,4,2 - High
+CUS-000951,Individual,Mia Walker,162 High Street,Manchester,M1 8HF,Medium,2022-04-09,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-000956,Company,Meridian Holdings Ltd,65 HIGH ST,London,EC1A 7TG,Low,2021-12-26,true,0,,0,1,0,4,2 - High
+CUS-000959,Company,Beacon Supplies Ltd,194 London Road,Leeds,,High,2021-04-01,true,1,postcode,0,0,1,7,1 - Urgent
+CUS-000961,Individual,Emily Khan,60 King Street,Birmingham,B1 1HT,Low,2023-03-26,false,0,,1,0,0,4,2 - High
+CUS-000969,Individual,Emily Chen,224 Green Lane,Manchester,M1 2FB,High,2020-01-18,true,0,,0,0,0,5,2 - High
+CUS-000970,Individual,George Davies,133 Church Lane,London,,Medium,2022-06-18,true,1,postcode,0,1,0,6,2 - High
+CUS-000977,Company,Riverside Supplies Ltd,211 Church Lane,Bristol,BS1 7BX,Low,2020-07-30,true,0,,0,1,0,4,2 - High
+CUS-000980,Company,Granite Supplies Ltd,55 Station Road,Liverpool,,Low,2024-09-18,false,1,postcode,0,1,1,4,2 - High
+CUS-000982,Company,Riverside Services Ltd,120 Green Lane,Birmingham,B1 1PB,High,2021-01-17,true,0,,0,0,1,6,2 - High
+CUS-000983,Individual,Emily Jones,207 Station Road,Birmingham,B1 2EZ,Medium,2020-02-09,true,0,,0,1,0,5,2 - High
+CUS-000995,Company,Pioneer Services Ltd,149 King Street,Glasgow,G1 4FP,Medium,2024-05-22,false,1,beneficial_owner,0,1,1,5,2 - High
+CUS-000999,Individual,Charlie Evans,104 Green Lane,Birmingham,B1 6XF,Medium,2021-07-23,true,0,,0,0,1,4,2 - High
+CUS-001003,Individual,Mia Patel,221 London Road,Birmingham,B1 4YT,Low,2021-06-24,true,0,,0,1,0,4,2 - High
+CUS-001004,Individual,Grace Smith,42 High Street,Liverpool,L1 8FR,Low,2020-03-07,true,0,,0,1,0,4,2 - High
+CUS-001012,Individual,Emily Walker,8 Mill Lane,Liverpool,,Medium,2022-09-18,true,1,postcode,0,0,0,4,2 - High
+CUS-001018,Company,Northern Partners Ltd,61 London Road,Birmingham,B1 7TR,High,2020-06-17,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-001028,Company,Beacon Partners Ltd,73 Station Road,Manchester,M1 1QG,High,2020-02-05,true,0,,0,0,0,5,2 - High
+CUS-001031,Individual,Charlie Davies,86 HIGH ST,Liverpool,L1 3AB,Low,2020-09-13,true,0,,0,1,0,4,2 - High
+CUS-001038,Company,Oak Services Ltd,238 Green Lane,Leeds,LS1 3AP,High,2024-07-06,false,1,beneficial_owner,0,0,0,4,2 - High
+CUS-001044,Individual,Zara Jones,90 Victoria Road,Edinburgh,EH1 6WQ,Low,2019-10-03,true,0,,1,0,0,6,2 - High
+CUS-001055,Company,Crown Partners Ltd,233 King Street,Glasgow,G1 8YT,Low,2019-10-11,true,0,,0,1,0,4,2 - High
+CUS-001061,Individual,Charlie Smith,5 High Street,Edinburgh,EH1 1LR,High,2022-12-05,true,0,,0,0,0,5,2 - High
+CUS-001062,Individual,Aisha Green,32 Park Avenue,Edinburgh,EH1 1AL,High,2019-10-18,true,0,,0,0,0,5,2 - High
+CUS-001066,Individual,George Walker,7 Victoria Road,Birmingham,B1 8BW,Medium,2020-01-03,true,1,date_of_birth,0,1,0,6,2 - High
+CUS-001068,Company,Northern Logistics Ltd,22 Queens Road,Manchester,M1 1XW,High,2022-04-06,true,0,,0,0,0,5,2 - High
+CUS-001069,Individual,Jack Hughes,147 Queens Road,Leeds,LS1 9QT,Low,2019-07-23,true,1,date_of_birth,0,2,0,5,2 - High
+CUS-001076,Individual,Sophia Green,226 King Street,London,EC1A 3LR,Medium,2021-11-28,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-001078,Individual,Jack Robinson,28 Victoria Road,Liverpool,L1 4US,High,2019-08-29,true,0,,0,0,0,5,2 - High
+CUS-001096,Individual,Leo Johnson,168 London Road,London,EC1A 1DZ,Medium,2020-11-04,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-001106,Individual,Priya Brown,71 King Street,Edinburgh,EH1 9FH,High,2021-03-09,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-001109,Individual,Jack Hall,73 HIGH ST,Leeds,LS1 8XP,High,2022-09-24,true,0,,0,0,0,5,2 - High
+CUS-001124,Individual,Ivy Hughes,140 King Street,Bristol,BS1 1ST,High,2020-10-27,true,0,,0,0,0,5,2 - High
+CUS-001132,Individual,Sophia Hall,17 Station Road,Bristol,BS1 9NZ,High,2021-04-20,true,0,,0,0,0,5,2 - High
+CUS-001135,Individual,Arthur Wilson,146 Park Avenue,Leeds,,Low,2021-12-25,true,1,postcode,1,0,0,7,1 - Urgent
+CUS-001141,Company,Granite Trading Ltd,216 Church Lane,Glasgow,G1 4XA,High,2019-12-20,true,2,"company_reg_no, beneficial_owner",0,0,0,7,1 - Urgent
+CUS-001157,Individual,Arthur Evans,185 Mill Lane,Bristol,BS1 4QJ,High,2020-12-06,true,0,,0,0,0,5,2 - High
+CUS-001159,Individual,Isla Davies,195 King Street,Birmingham,B1 3PQ,Medium,2020-06-07,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-001171,Individual,Emily Green,244 Church Lane,Birmingham,B1 9AE,High,2021-05-09,true,0,,0,0,1,6,2 - High
+CUS-001173,Individual,Emily Wright,70 King Street,London,,Low,2020-09-12,true,1,postcode,1,0,0,7,1 - Urgent
+CUS-001178,Company,Oak Partners Ltd,147 Victoria Road,Leeds,LS1 7ZR,Low,2019-08-14,true,0,,0,1,1,5,2 - High
+CUS-001192,Individual,George Davies,67 Mill Lane,Manchester,M1 9NH,Low,2019-11-21,true,0,,0,1,1,5,2 - High
+CUS-001198,Individual,Noah Patel,21 Church Lane,London,EC1A 4YX,Low,2019-07-30,true,0,,0,1,0,4,2 - High
+CUS-001210,Company,Harbour Services Ltd,8 Mill Lane,Birmingham,B1 3FY,High,2024-08-15,false,1,company_reg_no,0,0,0,4,2 - High
+CUS-001220,Individual,Mia Wilson,16 Queens Road,London,EC1A 7XS,Low,2020-10-12,true,0,,0,1,0,4,2 - High
+CUS-001223,Individual,Aisha Smith,90 Church Lane,Leeds,LS1 8ZD,High,2023-07-17,true,0,,0,0,0,5,2 - High
+CUS-001231,Company,Pioneer Holdings Ltd,11 King Street,Edinburgh,EH1 7NX,Medium,2020-06-01,true,0,,0,2,0,5,2 - High
+CUS-001244,Company,Atlas Services Ltd,131 LONDON RD,Edinburgh,EH1 1JH,Low,2023-10-30,false,0,,1,0,1,5,2 - High
+CUS-001253,Company,Meridian Logistics Ltd,193 King Street,Glasgow,G1 9ED,High,2024-02-03,false,1,beneficial_owner,0,0,1,5,2 - High
+CUS-001254,Company,Harbour Services Ltd,214 STATION RD,Birmingham,B1 8TY,Low,2021-10-18,true,1,beneficial_owner,0,0,1,4,2 - High
+CUS-001261,Company,Meridian Holdings Ltd,20 High Street,Liverpool,L1 2ZT,Medium,2021-04-16,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-001265,Individual,Emily Hughes,217 Queens Road,Birmingham,,High,2023-12-07,true,1,postcode,0,1,0,8,1 - Urgent
+CUS-001275,Company,Pioneer Engineering Ltd,145 High Street,Liverpool,L1 9UD,Low,2019-07-22,true,0,,0,1,1,5,2 - High
+CUS-001283,Company,Riverside Partners Ltd,82 Park Avenue,Liverpool,,Low,2020-05-06,true,2,"postcode, beneficial_owner",0,0,0,4,2 - High
+CUS-001284,Company,Beacon Supplies Ltd,195 VICTORIA RD,Leeds,LS1 1BA,Low,2021-01-18,true,1,beneficial_owner,0,1,0,5,2 - High
+CUS-001290,Individual,Harry Evans,177 London Road,Manchester,M1 3FJ,Medium,2019-06-03,true,0,,0,1,0,5,2 - High
+CUS-001291,Individual,Ivy Wilson,68 Mill Lane,Edinburgh,EH1 3TJ,High,2021-09-20,true,0,,0,0,0,5,2 - High
+CUS-001294,Company,Summit Supplies Ltd,134 CHURCH LANE,Leeds,LS1 8DA,Medium,2020-07-15,true,2,"company_reg_no, beneficial_owner",0,0,0,5,2 - High
+CUS-001296,Company,Atlas Logistics Ltd,229 Church Lane,Birmingham,B1 8SJ,Medium,2019-07-22,true,0,,1,1,0,9,1 - Urgent
+CUS-001302,Company,Harbour Supplies Ltd,129 London Road,Bristol,BS1 3DW,Low,2019-07-18,true,0,,0,1,0,4,2 - High
+CUS-001311,Company,Harbour Partners Ltd,203 King Street,London,EC1A 7XQ,Low,2019-07-11,true,1,beneficial_owner,0,0,1,4,2 - High
+CUS-001323,Individual,Priya Davies,156 High Street,Edinburgh,EH1 7AL,High,2022-09-24,true,0,,0,0,0,5,2 - High
+CUS-001334,Individual,Oliver Walker,160 Green Lane,Bristol,BS1 6AT,Low,2021-02-07,true,0,,0,1,0,4,2 - High
+CUS-001343,Company,Beacon Logistics Ltd,147 Green Lane,London,EC1A 3XL,Low,2020-05-06,true,1,company_reg_no,0,0,1,4,2 - High
+CUS-001344,Company,Oak Partners Ltd,26 Green Lane,Birmingham,,Medium,2022-02-18,true,1,postcode,0,0,0,4,2 - High
+CUS-001347,Individual,Tom Hughes,71 High Street,Liverpool,L1 9PW,Low,2020-06-28,true,0,,1,0,0,6,2 - High
+CUS-001352,Individual,Mia Thompson,166 HIGH ST,Bristol,BS1 1JZ,Low,2020-08-23,true,0,,0,1,0,4,2 - High
+CUS-001358,Individual,Jack Thompson,144 Victoria Road,Bristol,BS1 8NL,Low,2020-08-22,true,0,,0,1,0,4,2 - High
+CUS-001362,Company,Pioneer Holdings Ltd,13 Park Avenue,Liverpool,L1 8SE,High,2022-05-06,true,0,,0,0,0,5,2 - High
+CUS-001368,Individual,Isla Khan,103 High Street,Edinburgh,EH1 6PA,Low,2020-03-11,true,1,date_of_birth,0,0,1,4,2 - High
+CUS-001372,Individual,Ava Taylor,29 Park Avenue,London,EC1A 6YZ,High,2022-10-09,true,0,,0,0,0,5,2 - High
+CUS-001374,Individual,Arthur Patel,174 Station Road,Leeds,LS1 6WY,High,2019-12-28,true,0,,0,0,0,5,2 - High
+CUS-001375,Individual,Freya Wright,85 HIGH ST,Manchester,,Low,2020-04-15,true,2,"postcode, date_of_birth",0,0,0,4,2 - High
+CUS-001376,Company,Summit Holdings Ltd,133 Station Road,London,EC1A 8GR,High,2022-07-01,true,0,,0,0,0,5,2 - High
+CUS-001388,Company,Oak Supplies Ltd,133 Green Lane,Leeds,LS1 8PF,Low,2019-08-07,true,0,,0,1,0,4,2 - High
+CUS-001389,Individual,Sophia Brown,133 CHURCH LANE,London,EC1A 4PJ,High,2021-10-24,true,0,,0,0,0,5,2 - High
+CUS-001395,Individual,Oliver Chen,127 King Street,Bristol,BS1 1TX,Low,2019-10-13,true,0,,0,1,0,4,2 - High
+CUS-001396,Individual,Emily Green,162 High Street,Edinburgh,EH1 9QD,Low,2024-04-04,false,0,,1,0,0,4,2 - High
+CUS-001405,Individual,Emily Williams,122 Queens Road,London,EC1A 5QL,High,2019-09-25,true,0,,0,0,0,5,2 - High
+CUS-001408,Company,Northern Engineering Ltd,133 King Street,Liverpool,,Low,2021-11-05,true,3,"postcode, company_reg_no, beneficial_owner",0,0,0,5,2 - High
+CUS-001409,Individual,Tom Davies,160 London Road,London,EC1A 2AH,High,2019-09-29,true,0,,0,0,0,5,2 - High
+CUS-001418,Company,Beacon Supplies Ltd,32 Green Lane,Edinburgh,EH1 2WY,Medium,2021-02-05,true,0,,0,1,0,5,2 - High
+CUS-001425,Company,Beacon Energy Ltd,161 Church Lane,Liverpool,L1 3UT,High,2021-09-26,true,0,,0,0,1,6,2 - High
+CUS-001432,Individual,Ivy Chen,176 Queens Road,Birmingham,B1 7GF,High,2023-05-11,true,0,,0,0,0,5,2 - High
+CUS-001436,Company,Atlas Supplies Ltd,40 Victoria Road,Edinburgh,,Medium,2021-10-02,true,2,"postcode, beneficial_owner",0,0,0,5,2 - High
+CUS-001442,Individual,George Hall,156 Park Avenue,London,,Medium,2022-12-28,true,1,postcode,0,0,0,4,2 - High
+CUS-001450,Company,Atlas Partners Ltd,47 GREEN LANE,Liverpool,L1 4DQ,High,2023-11-21,true,0,,0,0,0,5,2 - High
+CUS-001452,Company,Granite Partners Ltd,59 Queens Road,Birmingham,B1 1BS,Medium,2022-06-15,true,1,company_reg_no,0,0,1,5,2 - High
+CUS-001461,Company,Atlas Trading Ltd,27 Station Road,Leeds,LS1 5DN,Low,2023-05-07,false,0,,1,0,0,4,2 - High
+CUS-001462,Individual,Wei Wright,191 High Street,Manchester,,Medium,2020-09-18,true,1,postcode,0,0,0,4,2 - High
+CUS-001467,Company,Atlas Partners Ltd,140 Park Avenue,Glasgow,G1 2UL,Low,2021-10-17,true,2,"company_reg_no, beneficial_owner",0,0,0,4,2 - High
+CUS-001493,Individual,Amelia Chen,178 QUEENS RD,Leeds,LS1 2AJ,Low,2021-07-17,true,0,,1,0,0,6,2 - High
+CUS-001495,Company,Beacon Holdings Ltd,100 Park Avenue,Birmingham,B1 6RH,Low,2020-03-11,true,1,company_reg_no,0,0,1,4,2 - High
+CUS-001498,Company,Beacon Holdings Ltd,214 Queens Road,Liverpool,L1 4LX,Medium,2022-06-22,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-001504,Individual,Amelia Chen,126 King Street,Glasgow,G1 5SH,Medium,2019-11-11,true,0,,0,1,0,5,2 - High
+CUS-001505,Individual,Leo Johnson,44 Victoria Road,Bristol,,Medium,2019-11-16,true,1,postcode,0,0,0,4,2 - High
+CUS-001506,Individual,Zara Chen,100 Station Road,Birmingham,B1 7XL,High,2020-05-25,true,0,,0,0,0,5,2 - High
+CUS-001508,Individual,Grace Evans,15 High Street,Leeds,LS1 6EY,Low,2021-12-11,true,0,,1,0,0,6,2 - High
+CUS-001509,Company,Harbour Engineering Ltd,219 Church Lane,Birmingham,B1 8DT,Medium,2021-06-10,true,1,company_reg_no,0,0,0,4,2 - High
+CUS-001513,Individual,Zara Wang,171 High Street,Glasgow,G1 6HP,High,2020-05-03,true,0,,0,0,0,5,2 - High
+CUS-001516,Company,Meridian Energy Ltd,45 Station Road,London,EC1A 9XZ,Medium,2022-03-16,true,0,,1,0,0,7,1 - Urgent
+CUS-001529,Individual,Wei Khan,59 HIGH ST,Birmingham,B1 5QH,High,2023-01-24,true,0,,0,0,0,5,2 - High
+CUS-001543,Individual,Oscar Walker,125 King Street,Liverpool,L1 8AR,Low,2024-03-04,false,0,,1,0,0,4,2 - High
+CUS-001548,Individual,Oscar Robinson,74 PARK AVENUE,London,EC1A 2BN,Low,2021-07-28,true,0,,0,1,0,4,2 - High
+CUS-001549,Company,Oak Energy Ltd,71 London Road,Manchester,M1 4UN,Low,2019-08-26,true,0,,0,1,0,4,2 - High
+CUS-001550,Company,Beacon Logistics Ltd,40 Queens Road,London,EC1A 2RZ,Medium,2022-02-15,true,0,,0,0,1,4,2 - High
+CUS-001559,Individual,Arthur Thompson,5 Green Lane,London,EC1A 6FG,High,2023-03-13,true,0,,0,0,0,5,2 - High
+CUS-001568,Individual,Mia Khan,86 London Road,Manchester,M1 3ZB,High,2023-05-17,true,0,,0,0,0,5,2 - High
+CUS-001569,Individual,Grace Green,137 High Street,Birmingham,B1 9DF,Low,2019-10-15,true,0,,0,1,0,4,2 - High
+CUS-001580,Company,Granite Engineering Ltd,17 London Road,London,EC1A 7BU,High,2021-08-31,true,0,,0,0,0,5,2 - High
+CUS-001586,Individual,Tom Walker,63 Church Lane,Bristol,BS1 7ZX,Low,2020-10-12,true,0,,1,0,0,6,2 - High
+CUS-001587,Company,Harbour Partners Ltd,196 Park Avenue,London,,Low,2020-12-03,true,2,"postcode, beneficial_owner",0,1,1,7,1 - Urgent
+CUS-001594,Company,Beacon Trading Ltd,65 King Street,Edinburgh,EH1 2FD,Low,2021-10-14,true,1,beneficial_owner,0,0,1,4,2 - High
+CUS-001595,Individual,Charlie Davies,135 Station Road,Bristol,BS1 9TR,High,2021-10-16,true,0,,0,0,0,5,2 - High
+CUS-001598,Company,Crown Energy Ltd,218 STATION RD,Glasgow,G1 5FB,Low,2021-01-30,true,0,,0,1,0,4,2 - High
+CUS-001601,Individual,Freya Williams,155 Church Lane,Edinburgh,EH1 7PD,Low,2020-01-15,true,0,,0,2,0,4,2 - High
+CUS-001604,Company,Meridian Services Ltd,71 MILL LANE,Bristol,BS1 1AG,Low,2023-12-09,false,1,beneficial_owner,0,1,1,4,2 - High
+CUS-001607,Individual,Emily Wright,115 CHURCH LANE,Birmingham,B1 2BP,Low,2019-12-23,true,0,,0,1,0,4,2 - High
+CUS-001619,Individual,Jack Hughes,160 Green Lane,Edinburgh,EH1 1PG,Low,2020-01-13,true,0,,1,0,0,6,2 - High
+CUS-001623,Company,Harbour Logistics Ltd,110 QUEENS RD,Manchester,M1 6HG,High,2020-07-03,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-001626,Company,Atlas Holdings Ltd,28 Queens Road,Glasgow,G1 5DZ,Low,2024-05-03,false,0,,1,0,1,5,2 - High
+CUS-001634,Individual,Lily Thompson,169 STATION RD,Liverpool,L1 6SL,Low,2021-02-22,true,0,,0,1,0,4,2 - High
+CUS-001640,Individual,Grace Wilson,142 Mill Lane,Birmingham,B1 6AT,Medium,2022-08-26,true,0,,0,1,0,5,2 - High
+CUS-001656,Individual,Noah Johnson,21 Park Avenue,Glasgow,G1 8QH,Medium,2023-09-17,false,1,date_of_birth,0,1,0,4,2 - High
+CUS-001659,Company,Atlas Supplies Ltd,18 High Street,Manchester,M1 4NY,Medium,2019-11-07,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-001668,Company,Northern Services Ltd,151 VICTORIA RD,Manchester,M1 5XY,Medium,2023-07-09,false,0,,0,1,1,4,2 - High
+CUS-001674,Individual,Wei Evans,138 Church Lane,Liverpool,L1 7WF,Medium,2021-05-29,true,0,,0,1,0,5,2 - High
+CUS-001675,Individual,George Smith,245 Church Lane,Liverpool,L1 1WH,Medium,2023-05-21,false,1,date_of_birth,0,1,0,4,2 - High
+CUS-001678,Individual,Oliver Walker,5 KING ST,Liverpool,L1 1NX,Medium,2020-11-18,true,0,,0,1,0,5,2 - High
+CUS-001683,Individual,Ivy Khan,79 Station Road,Bristol,BS1 2LT,High,2020-09-20,true,0,,0,0,0,5,2 - High
+CUS-001684,Individual,Oliver Hughes,122 Victoria Road,Liverpool,L1 1YP,Medium,2022-03-07,true,0,,1,0,0,7,1 - Urgent
+CUS-001688,Company,Granite Logistics Ltd,154 Church Lane,Glasgow,G1 9ZU,High,2019-11-26,true,0,,0,1,0,7,1 - Urgent
+CUS-001705,Company,Atlas Energy Ltd,128 PARK AVENUE,Leeds,,Low,2021-08-04,true,2,"postcode, company_reg_no",0,0,0,4,2 - High
+CUS-001706,Individual,Leo Brown,147 Park Avenue,Edinburgh,EH1 1UX,High,2021-03-02,true,0,,0,0,0,5,2 - High
+CUS-001719,Individual,Wei Robinson,129 King Street,Manchester,M1 4BJ,Low,2021-01-30,true,0,,0,1,0,4,2 - High
+CUS-001726,Company,Beacon Partners Ltd,39 London Road,Manchester,M1 4HD,High,2022-09-06,true,0,,0,0,0,5,2 - High
+CUS-001730,Company,Northern Holdings Ltd,149 King Street,Bristol,BS1 8PU,Medium,2020-01-25,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-001736,Individual,Zara Khan,194 Victoria Road,London,EC1A 7FR,Low,2023-08-05,false,1,date_of_birth,1,0,0,5,2 - High
+CUS-001741,Individual,Harry Thompson,232 Church Lane,Bristol,BS1 9AP,Medium,2021-02-09,true,0,,0,1,0,5,2 - High
+CUS-001744,Individual,Priya Green,206 Church Lane,Bristol,BS1 5YQ,Medium,2022-01-26,true,0,,0,2,0,5,2 - High
+CUS-001750,Individual,Priya Williams,2 Station Road,Edinburgh,EH1 6BE,High,2022-02-14,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-001754,Individual,Muhammad Davies,178 Station Road,Leeds,LS1 3NY,Medium,2023-06-30,false,0,,1,0,0,5,2 - High
+CUS-001766,Individual,Oscar Brown,203 Mill Lane,Birmingham,B1 3WU,Low,2020-10-21,true,0,,0,1,0,4,2 - High
+CUS-001768,Individual,Amelia Williams,49 Queens Road,Glasgow,,Medium,2021-08-27,true,1,postcode,0,0,0,4,2 - High
+CUS-001774,Company,Atlas Holdings Ltd,156 London Road,Glasgow,G1 7WQ,Low,2024-05-01,false,0,,1,0,0,4,2 - High
+CUS-001800,Individual,Jack Wang,119 Green Lane,Liverpool,L1 5XR,Medium,2022-09-23,true,0,,0,1,0,5,2 - High
+CUS-001804,Company,Pioneer Trading Ltd,123 High Street,Manchester,,High,2019-09-22,true,1,postcode,0,0,0,6,2 - High
+CUS-001811,Individual,Mia Smith,50 London Road,Edinburgh,EH1 5LZ,High,2024-03-17,false,1,date_of_birth,0,0,0,4,2 - High
+CUS-001813,Individual,Wei Davies,19 HIGH ST,Leeds,LS1 5LW,High,2022-01-10,true,0,,0,0,0,5,2 - High
+CUS-001814,Individual,Harry Williams,186 KING ST,Glasgow,G1 2ZF,High,2022-06-25,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-001815,Company,Northern Trading Ltd,211 PARK AVENUE,Liverpool,L1 2UR,High,2020-08-31,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-001818,Individual,Priya Wang,217 Church Lane,Glasgow,G1 3PG,Low,2021-02-07,true,0,,0,1,0,4,2 - High
+CUS-001825,Individual,Oliver Hughes,27 Station Road,Liverpool,L1 3QX,Low,2019-08-02,true,1,date_of_birth,0,1,0,5,2 - High
+CUS-001832,Individual,Isla Walker,64 Victoria Road,London,EC1A 1LQ,High,2021-08-06,true,0,,0,0,0,5,2 - High
+CUS-001835,Company,Meridian Services Ltd,96 Church Lane,Glasgow,G1 4GF,High,2021-03-26,true,0,,0,0,0,5,2 - High
+CUS-001841,Individual,Isla Johnson,248 London Road,Glasgow,G1 8BE,High,2020-06-06,true,0,,0,0,0,5,2 - High
+CUS-001855,Company,Crown Energy Ltd,143 Mill Lane,Liverpool,L1 4AL,High,2022-09-02,true,0,,0,0,1,6,2 - High
+CUS-001869,Individual,Oliver Taylor,35 London Road,Bristol,BS1 6JQ,Medium,2023-11-08,false,0,,1,0,0,5,2 - High
+CUS-001872,Company,Crown Energy Ltd,14 Queens Road,London,EC1A 1EU,Medium,2019-06-25,true,0,,0,1,0,5,2 - High
+CUS-001874,Individual,Muhammad Wright,172 Church Lane,Bristol,BS1 1ND,Medium,2020-08-06,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-001879,Company,Beacon Engineering Ltd,205 Station Road,Glasgow,G1 9LS,Low,2023-02-28,false,1,beneficial_owner,1,0,0,5,2 - High
+CUS-001881,Company,Pioneer Trading Ltd,68 Church Lane,Liverpool,L1 6ZU,Low,2021-04-10,true,0,,0,1,0,4,2 - High
+CUS-001884,Individual,Charlie Johnson,248 STATION RD,Bristol,BS1 4LA,High,2023-06-18,true,0,,0,0,0,5,2 - High
+CUS-001892,Company,Meridian Trading Ltd,214 Green Lane,Glasgow,G1 5RY,Medium,2020-05-25,true,0,,0,0,1,4,2 - High
+CUS-001894,Individual,Oliver Wang,48 Queens Road,Glasgow,G1 3WT,Medium,2020-04-02,true,0,,0,1,0,5,2 - High
+CUS-001896,Company,Riverside Energy Ltd,128 High Street,Edinburgh,EH1 1LP,Medium,2022-01-18,true,0,,0,0,1,4,2 - High
+CUS-001897,Individual,Leo Wright,237 HIGH ST,Edinburgh,EH1 5GL,Low,2021-05-01,true,0,,0,1,0,4,2 - High
+CUS-001898,Individual,George Thompson,149 QUEENS RD,Leeds,LS1 8BN,High,2022-06-05,true,0,,0,1,0,7,1 - Urgent
+CUS-001912,Individual,George Davies,197 Station Road,Manchester,M1 3AG,Medium,2022-03-26,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-001916,Company,Harbour Engineering Ltd,70 Park Avenue,Leeds,LS1 6SA,Medium,2022-01-28,true,1,company_reg_no,0,0,0,4,2 - High
+CUS-001932,Company,Crown Holdings Ltd,238 Green Lane,Edinburgh,EH1 6YP,Medium,2022-09-29,true,0,,0,0,1,4,2 - High
+CUS-001941,Individual,Ava Robinson,118 High Street,Edinburgh,EH1 1UX,Low,2020-10-09,true,0,,0,1,0,4,2 - High
+CUS-001947,Individual,Noah Wright,115 Green Lane,Manchester,,Medium,2019-08-22,true,1,postcode,0,0,0,4,2 - High
+CUS-001954,Individual,Noah Hall,159 Church Lane,Edinburgh,EH1 7NA,Low,2021-12-09,true,0,,0,1,0,4,2 - High
+CUS-001960,Individual,Priya Evans,14 Church Lane,London,EC1A 2AF,High,2021-07-18,true,0,,0,0,0,5,2 - High
+CUS-001963,Company,Apex Supplies Ltd,199 London Road,Edinburgh,EH1 4UW,High,2019-12-05,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-001972,Individual,Charlie Robinson,1 Station Road,Liverpool,,Medium,2020-05-08,true,1,postcode,0,0,0,4,2 - High
+CUS-001977,Company,Apex Logistics Ltd,42 CHURCH LANE,Glasgow,,High,2020-08-10,true,1,postcode,0,0,0,6,2 - High
+CUS-001978,Individual,Grace Taylor,18 Church Lane,Manchester,M1 7FB,High,2022-09-25,true,0,,0,0,0,5,2 - High
+CUS-001984,Individual,Leo Evans,3 Green Lane,Liverpool,L1 6WB,High,2020-11-19,true,0,,0,0,0,5,2 - High
+CUS-001986,Individual,Zara Evans,233 King Street,Edinburgh,EH1 3PH,Low,2021-09-09,true,0,,0,1,0,4,2 - High
+CUS-001992,Individual,Oliver Hall,85 Green Lane,London,EC1A 4NF,Medium,2020-02-09,true,0,,0,1,0,5,2 - High
+CUS-002003,Company,Meridian Engineering Ltd,192 Victoria Road,London,EC1A 5JN,Low,2023-05-28,false,1,beneficial_owner,0,1,1,4,2 - High
+CUS-002013,Company,Beacon Supplies Ltd,160 Victoria Road,Manchester,M1 8YH,Medium,2020-07-01,true,0,,0,1,0,5,2 - High
+CUS-002017,Company,Harbour Partners Ltd,58 London Road,Edinburgh,EH1 1RT,Low,2020-09-16,true,0,,0,1,0,4,2 - High
+CUS-002023,Company,Northern Partners Ltd,81 Victoria Road,Liverpool,L1 5PA,Low,2022-07-09,false,0,,1,0,1,5,2 - High
+CUS-002028,Company,Northern Partners Ltd,182 Green Lane,London,,Low,2021-11-10,true,1,postcode,0,0,1,4,2 - High
+CUS-002031,Individual,Noah Chen,242 Church Lane,Manchester,M1 3JR,Low,2020-02-16,true,0,,1,0,0,6,2 - High
+CUS-002033,Company,Meridian Services Ltd,161 King Street,London,EC1A 6EA,Low,2021-12-18,true,0,,0,1,1,5,2 - High
+CUS-002034,Company,Oak Trading Ltd,119 Victoria Road,Glasgow,,Low,2020-11-19,true,2,"postcode, beneficial_owner",0,1,0,6,2 - High
+CUS-002039,Company,Summit Services Ltd,222 Green Lane,Birmingham,B1 6HD,Low,2021-01-19,true,1,company_reg_no,0,1,1,6,2 - High
+CUS-002049,Individual,Muhammad Walker,31 Church Lane,Edinburgh,EH1 6QY,High,2023-10-08,true,0,,0,0,0,5,2 - High
+CUS-002060,Individual,Ivy Evans,133 Station Road,Glasgow,G1 9UT,Low,2020-05-11,true,0,,0,1,0,4,2 - High
+CUS-002062,Company,Harbour Supplies Ltd,161 King Street,Birmingham,B1 1XY,High,2021-08-04,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-002065,Individual,George Williams,167 Mill Lane,Liverpool,,Medium,2021-04-21,true,1,postcode,0,0,0,4,2 - High
+CUS-002074,Individual,Oscar Smith,102 High Street,Glasgow,G1 3JH,High,2021-04-26,true,0,,0,0,0,5,2 - High
+CUS-002083,Company,Meridian Services Ltd,8 Station Road,Leeds,LS1 1QQ,Medium,2022-10-25,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-002086,Individual,Tom Brown,106 HIGH ST,Birmingham,B1 3RD,Medium,2019-07-11,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-002091,Individual,Lily Thompson,220 Green Lane,Leeds,LS1 8NW,Low,2019-09-08,true,0,,0,2,0,4,2 - High
+CUS-002094,Individual,Lily Brown,157 Victoria Road,Manchester,M1 1RL,Low,2023-12-15,false,0,,1,0,0,4,2 - High
+CUS-002097,Individual,Isla Khan,48 London Road,Manchester,M1 3RY,Low,2021-06-24,true,0,,0,1,0,4,2 - High
+CUS-002101,Individual,Zara Green,250 High Street,Edinburgh,EH1 9XP,Medium,2020-09-09,true,0,,1,0,0,7,1 - Urgent
+CUS-002105,Individual,Isla Davies,99 Church Lane,Birmingham,B1 5PP,Low,2020-05-30,true,0,,0,1,0,4,2 - High
+CUS-002110,Individual,Freya Robinson,188 High Street,Glasgow,G1 3WP,High,2021-04-04,true,0,,0,0,0,5,2 - High
+CUS-002111,Company,Oak Trading Ltd,187 QUEENS RD,Glasgow,G1 9GY,Medium,2021-02-12,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-002114,Individual,Sophia Brown,104 Mill Lane,Liverpool,L1 5XD,Low,2023-11-23,false,0,,1,0,0,4,2 - High
+CUS-002128,Individual,Tom Robinson,91 Park Avenue,Leeds,LS1 8PF,Medium,2021-11-20,true,0,,0,1,0,5,2 - High
+CUS-002133,Individual,Noah Wright,171 Church Lane,Leeds,LS1 1LH,Low,2023-06-23,false,0,,1,1,0,6,2 - High
+CUS-002145,Company,Apex Partners Ltd,16 PARK AVENUE,Edinburgh,EH1 9SU,High,2022-03-25,true,0,,0,0,0,5,2 - High
+CUS-002148,Individual,George Wang,73 QUEENS RD,Birmingham,B1 1NW,Low,2019-09-30,true,0,,0,1,0,4,2 - High
+CUS-002156,Individual,Noah Thompson,81 High Street,Edinburgh,EH1 8WD,Low,2021-12-10,true,0,,0,1,0,4,2 - High
+CUS-002162,Individual,Oscar Patel,34 Mill Lane,Leeds,LS1 1JY,Low,2024-08-26,false,0,,1,0,0,4,2 - High
+CUS-002166,Company,Summit Trading Ltd,142 King Street,Birmingham,B1 4WD,Low,2024-09-02,false,0,,1,0,0,4,2 - High
+CUS-002175,Company,Oak Engineering Ltd,127 Mill Lane,Liverpool,L1 9UP,High,2019-06-11,true,0,,0,0,0,5,2 - High
+CUS-002177,Individual,Isla Chen,167 London Road,Leeds,LS1 5PB,Medium,2020-03-26,true,0,,0,1,0,5,2 - High
+CUS-002179,Individual,Amelia Evans,145 London Road,Liverpool,L1 6XP,High,2019-11-24,true,0,,0,0,0,5,2 - High
+CUS-002181,Company,Pioneer Services Ltd,225 Station Road,Leeds,LS1 7LQ,High,2024-08-10,false,1,beneficial_owner,0,0,1,5,2 - High
+CUS-002187,Individual,Jack Davies,209 HIGH ST,Edinburgh,EH1 8BS,High,2019-12-21,true,0,,0,0,0,5,2 - High
+CUS-002201,Individual,Noah Evans,34 Park Avenue,Liverpool,L1 7ZN,High,2022-09-25,true,0,,0,0,0,5,2 - High
+CUS-002204,Individual,Ava Wright,199 Mill Lane,Manchester,M1 2YB,Medium,2021-07-23,true,0,,0,1,0,5,2 - High
+CUS-002206,Company,Meridian Holdings Ltd,245 Park Avenue,Manchester,M1 1JB,High,2022-10-02,true,1,company_reg_no,0,0,0,6,2 - High
+CUS-002207,Individual,Amelia Green,125 Park Avenue,London,EC1A 6AZ,High,2022-04-21,true,0,,0,0,0,5,2 - High
+CUS-002209,Company,Apex Trading Ltd,194 Queens Road,Birmingham,B1 8JU,Low,2019-10-11,true,0,,0,1,0,4,2 - High
+CUS-002225,Individual,Oscar Williams,169 Park Avenue,Leeds,,High,2021-11-14,true,1,postcode,0,0,0,6,2 - High
+CUS-002232,Company,Northern Energy Ltd,24 Church Lane,London,EC1A 3AD,Medium,2020-06-04,true,1,beneficial_owner,0,0,1,5,2 - High
+CUS-002236,Individual,Muhammad Smith,112 Green Lane,Bristol,,Medium,2022-07-06,true,1,postcode,0,0,0,4,2 - High
+CUS-002237,Company,Meridian Services Ltd,217 Park Avenue,London,EC1A 1BZ,Medium,2019-06-20,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-002254,Company,Riverside Services Ltd,213 Victoria Road,Leeds,,Low,2021-10-16,true,2,"postcode, beneficial_owner",0,0,0,4,2 - High
+CUS-002256,Individual,Jack Wright,71 Park Avenue,Bristol,BS1 6QE,High,2020-07-21,true,0,,0,0,0,5,2 - High
+CUS-002262,Individual,George Patel,191 Queens Road,Leeds,LS1 9RG,High,2022-12-23,true,0,,0,0,0,5,2 - High
+CUS-002265,Company,Meridian Supplies Ltd,21 King Street,Leeds,LS1 1AL,High,2020-05-04,true,0,,0,0,0,5,2 - High
+CUS-002266,Company,Harbour Supplies Ltd,228 Station Road,Liverpool,L1 5ZX,Medium,2022-11-18,true,0,,1,0,0,7,1 - Urgent
+CUS-002271,Company,Meridian Holdings Ltd,233 King Street,Edinburgh,EH1 1UP,Low,2019-11-29,true,0,,0,1,0,4,2 - High
+CUS-002272,Company,Granite Services Ltd,225 Church Lane,London,EC1A 5QY,High,2022-10-25,true,0,,0,0,0,5,2 - High
+CUS-002276,Individual,Zara Taylor,37 High Street,London,EC1A 4WP,Low,2020-11-19,true,0,,0,1,0,4,2 - High
+CUS-002284,Individual,Noah Taylor,96 Victoria Road,Glasgow,G1 4BX,Low,2020-10-23,true,0,,1,0,0,6,2 - High
+CUS-002286,Company,Pioneer Services Ltd,192 Park Avenue,Manchester,M1 5WU,High,2021-10-08,true,0,,0,0,0,5,2 - High
+CUS-002294,Individual,Grace Thompson,236 Station Road,Glasgow,G1 6BS,High,2019-10-22,true,0,,0,0,0,5,2 - High
+CUS-002300,Individual,Oliver Wang,193 Green Lane,Manchester,M1 2YW,High,2023-01-25,true,0,,0,0,0,5,2 - High
+CUS-002314,Individual,Oliver Williams,172 Victoria Road,Glasgow,,High,2020-03-05,true,2,"postcode, date_of_birth",0,0,0,7,1 - Urgent
+CUS-002318,Company,Crown Holdings Ltd,85 Victoria Road,Birmingham,B1 2FY,Medium,2020-02-17,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-002340,Individual,Arthur Davies,82 London Road,Birmingham,,Medium,2021-05-11,true,2,"postcode, date_of_birth",0,0,0,5,2 - High
+CUS-002341,Company,Meridian Supplies Ltd,111 Queens Road,Birmingham,,High,2022-08-30,true,1,postcode,0,0,0,6,2 - High
+CUS-002344,Company,Oak Energy Ltd,41 King Street,Edinburgh,EH1 3WA,Medium,2021-02-28,true,0,,0,0,1,4,2 - High
+CUS-002364,Individual,Ava Hall,62 GREEN LANE,Glasgow,G1 6FR,High,2020-06-20,true,0,,0,0,0,5,2 - High
+CUS-002373,Individual,Tom Walker,10 QUEENS RD,Bristol,BS1 6SB,High,2019-09-13,true,0,,0,0,0,5,2 - High
+CUS-002382,Individual,Priya Johnson,108 High Street,Glasgow,G1 5RT,High,2019-08-31,true,0,,0,0,0,5,2 - High
+CUS-002388,Individual,Charlie Hughes,137 QUEENS RD,Liverpool,L1 5ND,High,2022-09-14,true,0,,0,0,0,5,2 - High
+CUS-002389,Company,Granite Engineering Ltd,153 Church Lane,Liverpool,,Low,2021-04-16,true,3,"postcode, company_reg_no, beneficial_owner",0,0,0,5,2 - High
+CUS-002398,Individual,Charlie Robinson,199 Church Lane,Liverpool,L1 1TL,Medium,2020-11-21,true,0,,0,0,1,4,2 - High
+CUS-002399,Individual,Lily Brown,1 Victoria Road,Birmingham,B1 4DL,High,2021-05-25,true,0,,0,0,0,5,2 - High
+CUS-002404,Individual,Lily Robinson,244 Queens Road,Birmingham,B1 7GF,Low,2020-05-22,true,0,,0,1,0,4,2 - High
+CUS-002405,Company,Summit Energy Ltd,248 Mill Lane,Glasgow,G1 8XB,High,2024-03-07,false,0,,0,1,0,5,2 - High
+CUS-002414,Company,Granite Energy Ltd,181 Station Road,Birmingham,B1 2XP,High,2021-04-11,true,0,,0,0,0,5,2 - High
+CUS-002426,Company,Harbour Trading Ltd,17 Green Lane,Glasgow,,Low,2020-07-16,true,2,"postcode, beneficial_owner",0,0,0,4,2 - High
+CUS-002429,Individual,Oliver Jones,156 Green Lane,Liverpool,L1 2PN,Medium,2022-02-04,true,0,,0,1,0,5,2 - High
+CUS-002434,Company,Granite Trading Ltd,106 London Road,Birmingham,B1 5UL,Low,2021-12-18,true,1,beneficial_owner,0,1,1,6,2 - High
+CUS-002444,Company,Atlas Partners Ltd,132 Queens Road,Bristol,BS1 8QR,Medium,2022-11-23,true,0,,0,1,0,5,2 - High
+CUS-002446,Company,Summit Services Ltd,71 PARK AVENUE,Leeds,LS1 3NS,Medium,2019-12-29,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-002447,Individual,Charlie Hughes,61 Victoria Road,Glasgow,G1 6HQ,High,2024-01-07,false,1,date_of_birth,0,0,0,4,2 - High
+CUS-002450,Individual,Amelia Khan,129 Mill Lane,Edinburgh,EH1 6AB,High,2023-02-15,true,0,,0,0,0,5,2 - High
+CUS-002451,Individual,Grace Williams,176 Station Road,London,EC1A 1TZ,High,2021-09-06,true,0,,0,0,0,5,2 - High
+CUS-002454,Individual,Zara Khan,87 Green Lane,Liverpool,L1 8FS,High,2019-08-08,true,0,,0,1,0,7,1 - Urgent
+CUS-002455,Individual,Emily Davies,105 GREEN LANE,London,EC1A 7TG,Low,2021-08-03,true,0,,1,0,0,6,2 - High
+CUS-002460,Individual,Lily Williams,207 Mill Lane,Glasgow,G1 9TF,Low,2021-06-06,true,1,date_of_birth,1,0,0,7,1 - Urgent
+CUS-002461,Company,Oak Services Ltd,5 Park Avenue,Manchester,M1 2QB,High,2021-02-10,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-002462,Company,Apex Engineering Ltd,23 MILL LANE,Manchester,M1 6RS,Low,2020-12-16,true,2,"company_reg_no, beneficial_owner",0,0,0,4,2 - High
+CUS-002467,Individual,Emily Hughes,54 Station Road,Edinburgh,EH1 8AY,Low,2021-09-10,true,0,,0,1,0,4,2 - High
+CUS-002470,Company,Northern Holdings Ltd,31 Queens Road,Edinburgh,EH1 4JD,Low,2021-10-16,true,0,,0,1,0,4,2 - High
+CUS-002483,Company,Pioneer Supplies Ltd,199 King Street,Liverpool,L1 1WS,Low,2019-10-01,true,1,company_reg_no,1,0,0,7,1 - Urgent
+CUS-002484,Individual,Zara Davies,38 Mill Lane,Birmingham,B1 2XF,High,2019-12-21,true,0,,0,0,0,5,2 - High
+CUS-002485,Company,Summit Logistics Ltd,9 Station Road,Bristol,BS1 6UZ,Low,2021-08-17,true,1,company_reg_no,0,0,1,4,2 - High
+CUS-002487,Individual,Wei Wright,7 High Street,Birmingham,,Low,2020-05-29,true,1,postcode,0,1,0,5,2 - High
+CUS-002495,Individual,Sophia Green,14 LONDON RD,Bristol,BS1 3HE,Low,2020-02-03,true,0,,0,1,0,4,2 - High
+CUS-002500,Individual,George Patel,103 London Road,Manchester,M1 4EU,High,2019-12-09,true,0,,0,0,0,5,2 - High
+CUS-002504,Company,Pioneer Energy Ltd,117 Church Lane,Manchester,M1 1JP,High,2021-10-12,true,2,"company_reg_no, beneficial_owner",0,0,1,8,1 - Urgent
+CUS-002508,Individual,Freya Patel,38 Station Road,Glasgow,G1 8NS,High,2019-12-19,true,0,,0,1,0,7,1 - Urgent
+CUS-002510,Company,Beacon Supplies Ltd,140 Green Lane,Edinburgh,EH1 1UX,Medium,2021-12-14,true,1,company_reg_no,0,1,0,6,2 - High
+CUS-002513,Individual,Amelia Hall,165 HIGH ST,Bristol,BS1 6GY,Low,2021-05-26,true,0,,0,1,0,4,2 - High
+CUS-002514,Company,Oak Trading Ltd,115 CHURCH LANE,Bristol,BS1 7RW,Medium,2022-10-24,true,1,beneficial_owner,1,0,1,9,1 - Urgent
+CUS-002519,Company,Oak Holdings Ltd,153 Victoria Road,Edinburgh,EH1 8LE,Low,2023-05-22,false,0,,1,0,0,4,2 - High
+CUS-002521,Individual,Mia Johnson,33 Green Lane,Manchester,M1 3DJ,Medium,2019-10-29,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-002528,Company,Summit Engineering Ltd,133 Mill Lane,Leeds,LS1 1FX,High,2023-09-12,true,0,,0,0,0,5,2 - High
+CUS-002530,Company,Granite Energy Ltd,87 Victoria Road,Glasgow,G1 1ZJ,Medium,2020-11-05,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-002535,Individual,Amelia Thompson,191 London Road,Edinburgh,EH1 2TL,High,2020-11-15,true,0,,0,0,0,5,2 - High
+CUS-002538,Company,Northern Holdings Ltd,92 Park Avenue,Liverpool,,Medium,2019-08-16,true,1,postcode,0,0,0,4,2 - High
+CUS-002550,Individual,Sophia Wright,242 High Street,Edinburgh,EH1 3QA,High,2020-11-06,true,1,date_of_birth,0,1,0,8,1 - Urgent
+CUS-002556,Company,Summit Engineering Ltd,151 Station Road,Manchester,,Medium,2022-01-20,true,2,"postcode, beneficial_owner",0,0,0,5,2 - High
+CUS-002563,Individual,Noah Wilson,117 Green Lane,Manchester,,Medium,2021-05-22,true,1,postcode,0,0,0,4,2 - High
+CUS-002564,Individual,Lily Green,173 London Road,Bristol,BS1 4TF,Low,2023-05-19,false,0,,1,0,0,4,2 - High
+CUS-002573,Company,Granite Supplies Ltd,229 Mill Lane,Manchester,M1 4DE,High,2024-06-05,false,1,company_reg_no,0,1,0,6,2 - High
+CUS-002584,Company,Crown Partners Ltd,67 VICTORIA RD,Manchester,M1 1YF,High,2023-08-05,true,0,,0,0,0,5,2 - High
+CUS-002588,Individual,Oscar Chen,139 KING ST,Glasgow,G1 4RB,High,2021-07-09,true,0,,0,0,0,5,2 - High
+CUS-002590,Individual,Oliver Walker,234 Station Road,Edinburgh,EH1 9HN,High,2023-01-01,true,0,,0,0,0,5,2 - High
+CUS-002591,Company,Granite Supplies Ltd,219 Green Lane,Leeds,LS1 4AA,Medium,2021-03-03,true,1,company_reg_no,0,0,0,4,2 - High
+CUS-002597,Individual,Zara Williams,71 Mill Lane,London,EC1A 2PS,Low,2023-11-29,false,0,,1,0,0,4,2 - High
+CUS-002607,Individual,Grace Wilson,219 London Road,Liverpool,,Medium,2020-04-30,true,1,postcode,0,1,0,6,2 - High
+CUS-002613,Company,Apex Engineering Ltd,125 London Road,Glasgow,G1 2JT,Medium,2020-01-31,true,0,,0,0,1,4,2 - High
+CUS-002617,Company,Harbour Services Ltd,199 Park Avenue,Glasgow,G1 2JW,High,2022-07-15,true,0,,0,0,0,5,2 - High
+CUS-002619,Company,Summit Partners Ltd,144 Park Avenue,London,EC1A 4UD,Low,2021-09-18,true,1,beneficial_owner,0,1,0,5,2 - High
+CUS-002620,Company,Pioneer Energy Ltd,39 King Street,Manchester,,Medium,2019-11-02,true,2,"postcode, beneficial_owner",0,0,1,6,2 - High
+CUS-002623,Individual,Jack Davies,164 Church Lane,London,EC1A 6BA,High,2021-10-09,true,0,,0,1,0,7,1 - Urgent
+CUS-002626,Individual,Jack Davies,226 Mill Lane,Glasgow,,Medium,2021-08-26,true,2,"postcode, date_of_birth",0,0,0,5,2 - High
+CUS-002637,Individual,Sophia Green,113 Green Lane,Leeds,LS1 9UU,High,2020-06-25,true,0,,0,0,0,5,2 - High
+CUS-002644,Company,Granite Holdings Ltd,138 Queens Road,Leeds,LS1 3AT,Medium,2021-02-25,true,0,,0,1,0,5,2 - High
+CUS-002657,Company,Summit Logistics Ltd,152 Mill Lane,Glasgow,G1 1EH,Low,2021-12-13,true,1,company_reg_no,0,1,0,5,2 - High
+CUS-002661,Company,Atlas Trading Ltd,158 Park Avenue,Leeds,LS1 3UX,Medium,2022-12-03,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-002667,Company,Harbour Trading Ltd,38 Queens Road,Birmingham,B1 8UB,Medium,2020-05-04,true,0,,0,2,0,5,2 - High
+CUS-002668,Company,Atlas Engineering Ltd,134 High Street,Leeds,LS1 2EP,Low,2020-12-18,true,0,,0,1,1,5,2 - High
+CUS-002671,Company,Crown Energy Ltd,126 VICTORIA RD,London,EC1A 4QA,Medium,2021-03-29,true,0,,0,0,1,4,2 - High
+CUS-002677,Individual,Ivy Robinson,206 Mill Lane,Liverpool,L1 8QH,Medium,2020-12-04,true,0,,0,1,0,5,2 - High
+CUS-002679,Individual,Oscar Johnson,12 King Street,Liverpool,L1 4ZZ,High,2023-02-07,true,0,,0,0,0,5,2 - High
+CUS-002680,Company,Apex Logistics Ltd,250 Green Lane,Birmingham,B1 9RA,Low,2023-05-06,false,0,,1,0,1,5,2 - High
+CUS-002689,Individual,Muhammad Hall,3 Green Lane,Manchester,,Medium,2019-10-21,true,1,postcode,0,0,0,4,2 - High
+CUS-002691,Company,Apex Partners Ltd,222 PARK AVENUE,Manchester,M1 7ZR,Medium,2019-08-13,true,0,,0,0,1,4,2 - High
+CUS-002692,Individual,Aisha Wilson,112 Victoria Road,London,EC1A 6JJ,Low,2021-09-01,true,0,,0,1,0,4,2 - High
+CUS-002698,Individual,Lily Thompson,27 GREEN LANE,Glasgow,G1 9XZ,Medium,2020-01-16,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-002701,Company,Beacon Partners Ltd,125 King Street,Bristol,BS1 5DL,High,2024-03-28,false,0,,0,0,1,4,2 - High
+CUS-002702,Individual,Jack Williams,13 Church Lane,London,EC1A 1SY,High,2021-10-17,true,0,,0,1,0,7,1 - Urgent
+CUS-002704,Company,Granite Logistics Ltd,201 King Street,London,EC1A 1GG,Medium,2020-07-19,true,0,,0,0,1,4,2 - High
+CUS-002711,Company,Granite Logistics Ltd,189 King Street,Manchester,M1 8TR,Medium,2022-09-04,true,1,beneficial_owner,0,0,0,4,2 - High
+CUS-002722,Company,Northern Partners Ltd,207 Church Lane,Liverpool,L1 9WG,Low,2021-07-13,true,0,,0,1,1,5,2 - High
+CUS-002723,Company,Crown Energy Ltd,49 Queens Road,Manchester,M1 3FY,High,2021-02-15,true,0,,0,0,0,5,2 - High
+CUS-002726,Individual,Tom Chen,52 KING ST,Manchester,M1 8DS,Low,2019-10-27,true,0,,0,1,0,4,2 - High
+CUS-002736,Company,Meridian Trading Ltd,2 Church Lane,Glasgow,G1 6RU,High,2023-12-20,true,1,beneficial_owner,0,0,0,6,2 - High
+CUS-002742,Individual,Arthur Smith,238 King Street,Liverpool,L1 2SD,Low,2021-07-15,true,0,,0,1,0,4,2 - High
+CUS-002748,Company,Apex Services Ltd,201 LONDON RD,Liverpool,L1 8FJ,High,2021-05-14,true,0,,0,0,1,6,2 - High
+CUS-002752,Individual,Ivy Hall,245 Park Avenue,Manchester,,Medium,2022-11-28,true,2,"postcode, date_of_birth",0,0,0,5,2 - High
+CUS-002753,Company,Apex Supplies Ltd,72 CHURCH LANE,Edinburgh,EH1 8BT,Low,2020-04-04,true,1,company_reg_no,0,0,1,4,2 - High
+CUS-002756,Individual,Mia Taylor,83 King Street,Birmingham,B1 8ZU,Low,2021-08-16,true,0,,0,1,0,4,2 - High
+CUS-002759,Individual,Isla Williams,58 King Street,Glasgow,G1 5LJ,Low,2021-01-09,true,0,,0,2,0,4,2 - High
+CUS-002761,Company,Oak Trading Ltd,163 Mill Lane,Bristol,BS1 7WS,Low,2019-11-11,true,1,beneficial_owner,0,0,1,4,2 - High
+CUS-002765,Individual,Tom Taylor,95 Church Lane,Liverpool,L1 4LS,Low,2021-10-27,true,0,,0,1,0,4,2 - High
+CUS-002781,Individual,Mia Thompson,164 King Street,Manchester,M1 7SL,Low,2022-08-17,false,0,,1,0,0,4,2 - High
+CUS-002787,Company,Apex Logistics Ltd,207 Victoria Road,Leeds,LS1 7TP,High,2023-09-21,true,0,,0,0,0,5,2 - High
+CUS-002792,Individual,Leo Khan,28 Church Lane,Manchester,M1 6WA,Low,2021-08-23,true,0,,0,1,0,4,2 - High
+CUS-002804,Individual,Muhammad Evans,58 STATION RD,Leeds,LS1 3PW,High,2022-07-22,true,0,,0,0,0,5,2 - High
+CUS-002812,Individual,Emily Wright,43 Green Lane,Birmingham,B1 1RL,Medium,2021-03-29,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-002815,Individual,George Walker,162 CHURCH LANE,Edinburgh,EH1 3BH,High,2022-06-15,true,0,,0,0,0,5,2 - High
+CUS-002816,Company,Oak Energy Ltd,97 King Street,Edinburgh,EH1 3EQ,High,2019-10-17,true,0,,0,0,0,5,2 - High
+CUS-002824,Individual,Aisha Hughes,129 High Street,Liverpool,L1 9LS,Low,2021-04-26,true,0,,0,1,0,4,2 - High
+CUS-002826,Individual,Priya Hughes,137 Queens Road,Bristol,BS1 8NT,High,2024-09-15,false,0,,0,1,0,5,2 - High
+CUS-002841,Individual,Ava Khan,247 Church Lane,London,EC1A 5QP,Low,2021-07-24,true,0,,0,1,0,4,2 - High
+CUS-002845,Company,Granite Supplies Ltd,185 Station Road,Glasgow,G1 5JQ,Low,2020-07-10,true,1,beneficial_owner,0,1,0,5,2 - High
+CUS-002847,Company,Northern Energy Ltd,238 Mill Lane,Glasgow,G1 4BR,High,2022-11-07,true,0,,0,0,0,5,2 - High
+CUS-002857,Individual,Sophia Khan,105 Queens Road,Bristol,BS1 7NB,High,2024-03-28,false,0,,1,1,0,9,1 - Urgent
+CUS-002861,Company,Northern Logistics Ltd,99 Church Lane,London,EC1A 8AY,High,2024-03-09,false,1,beneficial_owner,1,1,0,10,1 - Urgent
+CUS-002876,Individual,Wei Brown,141 MILL LANE,Edinburgh,EH1 1RS,High,2021-06-02,true,0,,0,0,0,5,2 - High
+CUS-002877,Company,Northern Trading Ltd,86 KING ST,Manchester,M1 1YQ,High,2022-01-27,true,1,company_reg_no,0,0,0,6,2 - High
+CUS-002878,Company,Atlas Energy Ltd,21 King Street,Manchester,M1 3UE,Low,2020-11-21,true,0,,0,1,0,4,2 - High
+CUS-002883,Company,Oak Supplies Ltd,39 King Street,London,EC1A 7LG,Medium,2022-12-02,true,1,beneficial_owner,0,0,1,5,2 - High
+CUS-002887,Individual,Emily Patel,226 London Road,London,EC1A 7YS,Medium,2019-07-11,true,1,date_of_birth,0,0,0,4,2 - High
+CUS-002891,Company,Beacon Holdings Ltd,179 CHURCH LANE,London,EC1A 1TR,Low,2020-01-11,true,0,,0,1,1,5,2 - High
+CUS-002896,Individual,Oscar Williams,127 LONDON RD,Leeds,LS1 2AE,Medium,2019-06-12,true,0,,0,1,0,5,2 - High
+CUS-002899,Individual,Tom Evans,111 Station Road,Birmingham,B1 1PL,High,2020-05-12,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-002904,Individual,Leo Wang,189 HIGH ST,Liverpool,,High,2021-10-22,true,1,postcode,0,0,0,6,2 - High
+CUS-002906,Company,Oak Supplies Ltd,192 Park Avenue,Leeds,LS1 7RZ,High,2021-01-23,true,0,,0,0,0,5,2 - High
+CUS-002907,Company,Harbour Energy Ltd,5 Queens Road,Edinburgh,EH1 2ZB,Low,2022-04-23,false,2,"company_reg_no, beneficial_owner",0,1,0,4,2 - High
+CUS-002911,Individual,Jack Chen,183 High Street,Liverpool,L1 4RT,Low,2020-06-05,true,0,,0,1,0,4,2 - High
+CUS-002926,Individual,Sophia Wang,157 Church Lane,Edinburgh,EH1 6TX,High,2020-04-05,true,1,date_of_birth,0,0,0,6,2 - High
+CUS-002927,Individual,Zara Brown,75 Station Road,Leeds,LS1 4TJ,High,2022-02-04,true,0,,0,0,0,5,2 - High
+CUS-002930,Company,Beacon Logistics Ltd,83 High Street,Glasgow,G1 4QJ,Medium,2020-05-24,true,1,company_reg_no,0,0,0,4,2 - High
+CUS-002941,Company,Northern Logistics Ltd,94 Victoria Road,Bristol,,Medium,2021-09-25,true,1,postcode,0,0,0,4,2 - High
+CUS-002944,Company,Riverside Logistics Ltd,194 Park Avenue,Edinburgh,EH1 2DY,Low,2019-06-04,true,0,,1,0,0,6,2 - High
+CUS-002949,Individual,Ivy Robinson,78 Station Road,Glasgow,G1 3HL,Medium,2022-09-06,true,0,,0,0,1,4,2 - High
+CUS-002953,Company,Harbour Partners Ltd,57 High Street,Leeds,LS1 2ST,High,2022-12-03,true,0,,0,0,0,5,2 - High
+CUS-002963,Company,Northern Logistics Ltd,158 Park Avenue,Manchester,M1 8PB,Low,2020-02-18,true,1,company_reg_no,0,1,0,5,2 - High
+CUS-002964,Individual,Freya Evans,196 London Road,Leeds,LS1 2NJ,High,2019-10-31,true,0,,0,0,0,5,2 - High
+CUS-002970,Individual,Wei Brown,113 London Road,Liverpool,L1 5QF,High,2023-01-06,true,0,,0,0,0,5,2 - High
+CUS-002971,Individual,Priya Khan,219 Park Avenue,Glasgow,G1 2HP,Low,2021-05-04,true,0,,0,1,0,4,2 - High
+CUS-002972,Individual,Lily Johnson,122 Queens Road,London,EC1A 1NQ,High,2019-10-24,true,0,,0,0,0,5,2 - High
+CUS-002975,Individual,George Smith,113 Park Avenue,Leeds,,Low,2020-12-15,true,1,postcode,0,1,0,5,2 - High
+CUS-002978,Company,Granite Trading Ltd,65 Green Lane,Liverpool,,Low,2024-05-24,false,2,"postcode, company_reg_no",0,1,1,5,2 - High
+CUS-002985,Company,Apex Partners Ltd,170 Mill Lane,Liverpool,,Medium,2020-07-11,true,1,postcode,0,0,0,4,2 - High
+CUS-002988,Individual,Emily Patel,153 Park Avenue,Liverpool,L1 3FF,High,2020-10-18,true,0,,0,0,0,5,2 - High

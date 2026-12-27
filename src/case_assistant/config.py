@@ -1,0 +1,22 @@
+"""Settings. Everything that differs between environments comes from environment variables (see .env.example)."""
+from __future__ import annotations
+
+import os
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = Path(os.getenv("CASE_DATA_DIR", str(ROOT / "data")))
+DATABASE = Path(os.getenv("CASE_DATABASE", str(ROOT / "local" / "cases.db")))
+AS_OF = date(2024, 12, 31)                       # the date of the simulated extract
+
+PROVIDER = os.getenv("LLM_PROVIDER", "offline")  # offline, openai or claude
+MODELS = {"openai": os.getenv("OPENAI_MODEL", "gpt-6.1-terra"),
+          "claude": os.getenv("CLAUDE_MODEL", "claude-opus-5-6"),
+          "offline": "offline-template"}
+# US dollars per million tokens (input, output), from the providers' price lists on 27 December 2026
+PRICES = {"gpt-6.1-terra": (1.00, 5.00), "gpt-6-luna": (0.10, 0.50), "gpt-6.2-sol": (2.00, 10.00),
+          "claude-opus-5-6": (4.00, 20.00), "claude-sonnet-5-6": (2.00, 10.00), "claude-haiku-5-5": (0.10, 0.50),
+          "offline-template": (0.0, 0.0)}
+DAILY_LIMIT_USD = float(os.getenv("DAILY_LIMIT_USD", "1.00"))
+MAX_OUTPUT_TOKENS = 8000
