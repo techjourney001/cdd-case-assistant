@@ -23,6 +23,9 @@ def test_facts_have_one_format():
     assert facts_in("£9,212.90 on 25 April 2024") == facts_in("9212.9 on 2024-04-25")
     assert facts_in("seven payments (E4)") == {"7"}
     assert "2024-04" in facts_in("in April 2024")
+    assert facts_in("from 25 April to 1 May 2024") == {"2024-04-25", "2024-05-01"}
+    assert facts_in("from 25 to 30 April 2024") == {"2024-04-25", "2024-04-30"}
+    assert facts_in("between 7 and 1 May 2024") == {"7", "2024-05-01"}
 
 
 def test_a_correct_report_passes(case):

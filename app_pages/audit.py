@@ -1,8 +1,9 @@
 import pandas as pd
 import streamlit as st
 
-from case_assistant.ui import service
+from case_assistant.ui import allowed, service
 
+allowed("audit")
 app = service()
 rows = app.store.rows("SELECT id, at, person, event, customer_id, detail FROM audit ORDER BY id DESC LIMIT 1000")
 with st.container(horizontal=True):

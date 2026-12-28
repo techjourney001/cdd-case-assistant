@@ -14,6 +14,7 @@ WORDS = {w: str(n) for n, w in enumerate(
 ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 LONG = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)? ({MONTHS}),? (\d{{4}})\b", re.I)
 MONTH_YEAR = re.compile(rf"\b({MONTHS}) (\d{{4}})\b", re.I)
+RANGE = re.compile(rf"\b(\d{{1,2}})(?: ({MONTHS}))? (to|until|and) (?=\d{{1,2}} ({MONTHS}),? (\d{{4}})\b)", re.I)
 IDENTIFIER = re.compile(r"\b(?:TXN|CUS)-\d+\b")
 EVIDENCE_ID = re.compile(r"\b[ETR]\d+\b")
 REGULATION = re.compile(r"\bregulations? (\d+[A-Z]*)(\(\w+\))?", re.I)
@@ -28,6 +29,7 @@ def facts_in(text: str) -> set[str]:
     """Every date, month, identifier and number in a text, in one format."""
     found = set()
     text = EVIDENCE_ID.sub(" ", text)
+    text = RANGE.sub(whole_date, text)
 
     def take(pattern: re.Pattern, convert) -> None:
         nonlocal text
@@ -43,6 +45,14 @@ def facts_in(text: str) -> set[str]:
         found.add(number(match.group(0)))
     found.update(WORDS[w] for w in re.findall(r"[a-z]+", text.lower()) if w in WORDS)
     return found
+
+
+def whole_date(match: re.Match) -> str:
+    """The first date of "25 April to 1 May 2024" and "25 to 30 April 2024" takes what it lacks from the second one."""
+    day, month, word, next_month, year = match.groups()
+    if word.lower() == "and" and not month:              # "7 and 1 May 2024" may be a number and a date
+        return match.group(0)
+    return f"{day} {month or next_month} {year} {word} "
 
 
 def number(text: str) -> str:

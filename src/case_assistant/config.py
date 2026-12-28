@@ -31,5 +31,5 @@ PRICES = {"gpt-6.1-terra": (1.00, 5.00), "gpt-6-luna": (0.10, 0.50), "gpt-6.2-so
 DAILY_LIMIT_USD = float(os.getenv("DAILY_LIMIT_USD", "1.00"))
 MAX_OUTPUT_TOKENS = 8000
 MAX_AGENT_TURNS = 5              # how often the model may be called for one question; the last turn has no tools
-# name:key,name:key for the API. The name goes into the audit log. Without keys the API refuses every request.
-API_KEYS = os.getenv("API_KEYS", "")
+# Signs the tokens of the API, at least 32 characters. Empty: a random one, so everybody signs in again after a restart
+JWT_SECRET = os.getenv("JWT_SECRET", "")

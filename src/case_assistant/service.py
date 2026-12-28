@@ -6,6 +6,7 @@ import re
 from dataclasses import asdict, dataclass
 
 from case_assistant import prompts
+from case_assistant.auth import NotAllowed, User, require
 from case_assistant.checks import check_answer, check_report
 from case_assistant.config import DAILY_LIMIT_USD, MAX_OUTPUT_TOKENS, PRICES
 from case_assistant.data import Case
@@ -16,10 +17,6 @@ from case_assistant.schemas import Action, Answer, Report
 from case_assistant.store import Store, now
 from case_assistant.telemetry import span
 from case_assistant.tools import Toolbox
-
-
-class NotAllowed(ValueError):
-    """A rule of the workflow forbids the request."""
 
 
 @dataclass
@@ -84,9 +81,10 @@ class Service:
             raise ModelError(f"the template failed the checks: {problems}")
         return Draft(report, evidence, True, first_problems, usage)
 
-    def ask(self, customer_id: str, question: str, person: str) -> tuple[Answer, Toolbox]:
+    def ask(self, customer_id: str, question: str, user: User) -> tuple[Answer, Toolbox]:
         """Let the model investigate with read-only tools. The toolbox holds the evidence and the calls it made."""
-        case, person = self.cases[customer_id], _person(person)
+        require(user, "ask")
+        case = self.cases[customer_id]
         question = hide_names(question.strip()[:500], case)
         if not question:
             raise NotAllowed("Enter a question")
@@ -102,17 +100,18 @@ class Service:
                 problems = check_answer(answer, tools.evidence)
                 current.set_attributes({"case_assistant.problems": len(problems), "case_assistant.answered": answer.answered})
             if problems:                                 # an unsupported answer is never shown
-                answer = Answer(answered=False, statements=[])
+                answer, tools.withheld = Answer(answered=False, statements=[]), True
         finally:                                         # the searches are recorded even if the model fails
             with self.store.transaction():
-                self.store.audit(person, "question", customer_id, question=question, tools=tools.calls, models=used,
+                self.store.audit(user.name, "question", customer_id, question=question, tools=tools.calls, models=used,
                                  answered=bool(answer and answer.answered), problems=problems)
         return answer, tools
 
     # ---------- Workflow ----------
 
-    def prepare(self, customer_id: str, person: str) -> int:
-        case, person = self.cases[customer_id], _person(person)
+    def prepare(self, customer_id: str, user: User) -> int:
+        require(user, "prepare")
+        case = self.cases[customer_id]
         draft = self.write_report(case)
         with self.store.transaction():
             if self.store.rows("SELECT id FROM reports WHERE customer_id = ? AND status = 'waiting'", customer_id):
@@ -120,23 +119,24 @@ class Service:
             report_id = self.store.db.execute(
                 "INSERT INTO reports (customer_id, prepared_by, created_at, report, evidence, letter, model, fallback, "
                 "first_problems) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                [customer_id, person, now(), draft.report.model_dump_json(),
+                [customer_id, user.name, now(), draft.report.model_dump_json(),
                  json.dumps([asdict(e) for e in draft.evidence], ensure_ascii=False), customer_letter(case),
                  draft.usage[-1].model, draft.fallback, json.dumps(draft.first_problems, ensure_ascii=False)]).lastrowid
-            self.store.audit(person, "report_prepared", customer_id, report=report_id, model=draft.usage[-1].model,
+            self.store.audit(user.name, "report_prepared", customer_id, report=report_id, model=draft.usage[-1].model,
                              fallback=draft.fallback, action=draft.report.recommended_action)
         return report_id
 
-    def decide(self, report_id: int, person: str, approve: bool, action: Action, note: str = "",
+    def decide(self, report_id: int, user: User, approve: bool, action: Action, note: str = "",
                letter: str | None = None) -> None:
         """Approve a report with a final action, or return it. The person who prepared it cannot decide."""
-        person, note = _person(person), note.strip()
+        require(user, "decide")
+        note = note.strip()
         with self.store.transaction():
             found = self.store.rows("SELECT * FROM reports WHERE id = ?", report_id)
             if not found or found[0]["status"] != "waiting":
                 raise NotAllowed("This report is not waiting for a decision")
             row = found[0]
-            if person.casefold() == row["prepared_by"].casefold():
+            if user.name.casefold() == row["prepared_by"].casefold():          # also if the role has changed since
                 raise NotAllowed("Another person must decide: you prepared this report")
             recommended = json.loads(row["report"])["recommended_action"]
             letter = row["letter"] if letter is None or row["letter"] is None else letter.strip()
@@ -153,8 +153,8 @@ class Service:
             status = "approved" if approve else "returned"
             self.store.db.execute(
                 "UPDATE reports SET status = ?, reviewed_by = ?, reviewed_at = ?, final_action = ?, note = ?, letter = ? "
-                "WHERE id = ?", [status, person, now(), action if approve else None, note, letter, report_id])
-            self.store.audit(person, f"report_{status}", row["customer_id"], report=report_id, recommended=recommended,
+                "WHERE id = ?", [status, user.name, now(), action if approve else None, note, letter, report_id])
+            self.store.audit(user.name, f"report_{status}", row["customer_id"], report=report_id, recommended=recommended,
                              final=action if approve else None, note=note, letter=letter_status(status, action, letter))
 
 
@@ -192,10 +192,3 @@ def hide_names(text: str, case: Case) -> str:
         for part in filter(None, [name, *(name.split() if is_person else [])]):
             text = re.sub(rf"\b{re.escape(part)}\b", label, text, flags=re.I)
     return text
-
-
-def _person(name: str) -> str:
-    name = " ".join(name.split())
-    if not name:
-        raise NotAllowed("Enter your name")
-    return name

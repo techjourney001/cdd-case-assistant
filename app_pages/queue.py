@@ -2,8 +2,9 @@ import pandas as pd
 import streamlit as st
 
 from case_assistant.policy import ACTION_NAMES, minimum_action
-from case_assistant.ui import service
+from case_assistant.ui import allowed, service
 
+allowed("read")
 app = service()
 status = {r["customer_id"]: r["status"] for r in app.store.rows("SELECT customer_id, status FROM reports ORDER BY id")}
 rows = pd.DataFrame([{

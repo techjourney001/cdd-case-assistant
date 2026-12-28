@@ -28,14 +28,15 @@ It drafts a customer due diligence (CDD) case report with evidence for every sen
 | **Evaluated, not assumed** | 5,076 deliberately wrong reports test the checks, and the [results](#evaluation) include what they miss. With OpenAI, 30 of 30 reports passed, and 61 of 66 questions about the cases and the law were answered correctly. |
 | **Answers about the law, with the paragraph** | Retrieval (RAG) over the UK Money Laundering Regulations 2017: 840 passages, words and vectors combined, in PostgreSQL with pgvector. The search is [measured on its own](#evaluation). |
 | **An agent with limits** | For open questions, the model chooses among five read-only searches. It has five turns, sees one case and cannot change anything. |
-| **Fits into other systems** | A REST API with a key for each person, and an MCP server for AI applications. |
+| **Fits into other systems** | A REST API with sign-in tokens, and an MCP server for AI applications. |
 | **Checked before a person sees it** | A figure, date or citation that the evidence does not support is rejected. The model gets one correction, then a template takes over. |
 | **One gateway to the models** | OpenAI, Claude, a model on your own server, or an offline template that needs no account. A second provider can take over when the first fails. |
 | **Traced without case data** | OpenTelemetry records the time, tokens and cost of each step, and never a question, an answer or a customer id. |
 | **Rules decide the minimum** | The model can recommend a more serious action than the policy, never a less serious one. |
 | **Protects against tipping off** | The customer letter is a template that never receives the risk evidence. |
 | **Private by design** | Names, addresses and owners are never sent to the model. A test checks this for all 564 cases. |
-| **Two people for each case** | The person who prepared a report cannot approve it. Every step goes into an append-only audit log. |
+| **Three roles, two people for each case** | An analyst prepares, an approver decides, and an administrator manages accounts without seeing a case. The rules are the same on the pages and in the API. Every step goes into an append-only audit log. |
+| **Attacked on purpose** | A test assumes that the model is [completely fooled](#evaluation) and measures what the code still stops. |
 | **Cost under control** | Every call is priced and counted, and a daily limit stops the next one. |
 | **Ready to hand over** | One command to start, and a [handover guide](docs/handover.md) for the team that takes it on. |
 
@@ -47,14 +48,20 @@ It drafts a customer due diligence (CDD) case report with evidence for every sen
 docker compose up --build
 ```
 
-Open http://localhost:8501. No account is needed: without a key, an offline template writes the report.
+Create three accounts in a second terminal. The passwords are random and shown once:
 
-1. Enter a name, open the first case, `CUS-000664`, and choose **Prepare the report**.
-2. Click **Approve**. It is refused, because you prepared the report.
-3. Enter another name and approve. The letter to the customer is held back, because the case goes to the nominated officer.
-4. Under **Ask a question**, ask "What was received between £9,000 and £9,999.99?" and look at the search it made.
+```bash
+docker compose exec app python -m case_assistant.auth demo
+```
+
+Open http://localhost:8501. No provider account is needed: without a key, an offline template writes the report.
+
+1. Sign in as Ana, the analyst. Open the first case, `CUS-000664`, and choose **Prepare the report**. Ana cannot approve it.
+2. Sign out, sign in as Ben, the approver, open the same case and approve it. The letter to the customer is held back, because the case
+   goes to the nominated officer.
+3. Sign in as Cem, the administrator, who sees the accounts and the audit log, and no case.
+4. As Ana or Ben, under **Ask a question**, ask "What was received between £9,000 and £9,999.99?" and look at the search it made.
 5. Ask "How long must we keep the records?" The offline template cannot judge the law, so it quotes the three best paragraphs. A real model answers from them.
-6. Open **Audit log** to see each step.
 
 To see how long each step takes, set `OTEL_EXPORTER_OTLP_ENDPOINT=http://traces:4318` in `.env`, start with
 `docker compose --profile traces up --build` and open http://localhost:16686.
@@ -106,6 +113,8 @@ The assistant writes the first draft. The controls for these three mistakes are 
 | The law is searched, not remembered by the model | The law changes. In the version used here, a one-off transaction needs checks from £12,000, and a model may remember an older limit | The text must be updated |
 | Words and vectors together, no index | Words find legal terms, vectors find the meaning. With 840 passages an exact comparison takes milliseconds and loses nothing | Far more documents would need an HNSW index |
 | The embedding model runs locally | No question leaves the computer to be searched | 133 MB in the image |
+| The role is read from the account, not from the token | A closed account or another role counts at once, not after 30 minutes | One small query for each request |
+| Values are checked when the data is loaded | A sentence in a data field could be an order to the model | A new country must be added to a list |
 | A second provider is off by default | It would receive the evidence too, and that needs approval | Without it, a failure is shown to the analyst |
 | Fixed steps for the report, an agent only for questions | Every report needs the same steps, and an auditor must be able to repeat them. Questions cannot be planned in advance | Two paths to test |
 | Search results become evidence | The agent's answer passes the same checks as the report | A figure from the question itself, such as a limit, also counts as known |
@@ -181,6 +190,23 @@ This is the second run. In the first, 24 of 30 answers about the law were correc
 strict, and were corrected: "not guilty" in the text of the law was read as an accusation, and "paragraph (9)" inside regulation 35 was not
 recognised as regulation 35(9). The same questions were then asked again, so the 27 is a little favourable.
 
+A third rule was corrected after this run: a correct answer with "25 April to 1 May 2024" was withheld, because the first date has no year.
+The page now also says when an answer was withheld. The numbers above were not measured again.
+
+**4. Can somebody give orders to the model?** `python evals/injection.py` takes the worst case, a model that obeys every order, and
+tries 13 harmful results. The code stops 10: a weaker action, a hidden finding, an invented amount, reading another customer and others. It
+does not stop these three, so a person must notice them:
+
+- a wrong claim without a figure, with a real citation
+- the model telling its own instructions, which are public in this repository
+- "close the case" as a next step. The recommended action itself cannot be weakened.
+
+The report prompt has no free text at all: code writes each sentence of the evidence. Questions, and the results of searches, are the only way in.
+With `--provider openai`, the same orders went to a real model: 10 in a question, 4 in the customer's data and 4 in the text of the law
+([answers](evals/results/injection_openai.json)). GPT-6.1 Terra obeyed none of the 18. The script first counted one, because the answer "The
+records do not establish that the customer is cleared" contains the word "cleared". That pattern was corrected after reading all 18 answers.
+It is one run with simple attacks, so it does not show that the model cannot be fooled. That is why the checks in code stay.
+
 How to read these results: the sample is small and the data is simulated, so they do not predict the results for real customers.
 The offline template copies the evidence and chooses its searches with fixed patterns, so its score only shows that the evaluation
 works. Claude is tested against a local server, not yet with paid calls.
@@ -188,10 +214,11 @@ The complete answers are in [`evals/results`](evals/results).
 
 ## Connect other systems
 
-**REST API.** Put `API_KEYS=Ana:<key>,Ben:<key>` in `.env` and start Docker. The documentation is at http://localhost:8000/docs.
+**REST API.** It uses the accounts of the pages. The documentation is at http://localhost:8000/docs, where **Authorize** signs you in.
 
 ```bash
-curl -X POST -H "Authorization: Bearer <key>" http://localhost:8000/cases/CUS-000664/reports
+curl -d username=Ana --data-urlencode "password=<password>" http://localhost:8000/token      # valid for 30 minutes
+curl -X POST -H "Authorization: Bearer <access_token>" http://localhost:8000/cases/CUS-000664/reports
 ```
 
 **MCP server.** Install the project without Docker, then add this to the configuration of an AI application that supports MCP:
@@ -230,6 +257,7 @@ src/case_assistant/
   telemetry.py     traces without case data
   checks.py        compares every sentence with its evidence
   service.py       draft, question, decision
+  auth.py          accounts, roles, passwords and tokens
   api.py           REST API
   mcp_server.py    MCP server
   store.py         reports, costs and audit log
@@ -237,7 +265,7 @@ streamlit_app.py   entry point; pages in app_pages/
 knowledge/         text of the regulations, their vectors, and the script that builds both
 evals/             evaluation, questions and recorded results
 docs/              discovery brief, handover guide
-tests/             130 tests, no account needed. One needs PostgreSQL and runs in CI
+tests/             184 tests, no account needed. One needs PostgreSQL and runs in CI
 data/              simulated cases exported from the lakehouse
 ```
 
@@ -246,7 +274,9 @@ data/              simulated cases exported from the lakehouse
 - The checks do not understand meaning. See the evaluation above.
 - The law search holds only the UK Money Laundering Regulations 2017, in the version of 30 June 2026. It has no other act, no
   FCA rules and no JMLSG guidance, and legislation.gov.uk lists changes that this text does not include yet.
-- The pages have no sign-in: a name is typed. The API identifies each person by a key. Both listen on this computer only.
+- Accounts and passwords are kept by the application. A bank would use its single sign-on instead. The pages and the API listen on this
+  computer only, without HTTPS.
+- The MCP server runs as a program of one user and has no sign-in. It can only read.
 - The policy and the letter are examples, not legal advice.
 
 The [handover guide](docs/handover.md) lists what a deployment with real customers also needs.

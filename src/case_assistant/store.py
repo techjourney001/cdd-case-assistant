@@ -1,4 +1,4 @@
-"""Reports, decisions, costs and the audit log, in SQLite."""
+"""Accounts, reports, decisions, costs and the audit log, in SQLite."""
 from __future__ import annotations
 
 import hashlib
@@ -18,6 +18,10 @@ CREATE TABLE IF NOT EXISTS usage (at TEXT NOT NULL, model TEXT NOT NULL, purpose
 CREATE TABLE IF NOT EXISTS audit (
     id INTEGER PRIMARY KEY, at TEXT NOT NULL, person TEXT NOT NULL, event TEXT NOT NULL, customer_id TEXT NOT NULL,
     detail TEXT NOT NULL, previous_hash TEXT NOT NULL, hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS accounts (
+    id INTEGER PRIMARY KEY, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE, role TEXT NOT NULL, password TEXT NOT NULL,
+    active INTEGER NOT NULL DEFAULT 1, must_change INTEGER NOT NULL DEFAULT 0, session INTEGER NOT NULL DEFAULT 1,
+    failures INTEGER NOT NULL DEFAULT 0, locked_until TEXT);
 CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit
     BEGIN SELECT RAISE(ABORT, 'the audit log cannot be changed'); END;
 CREATE TRIGGER IF NOT EXISTS audit_no_delete BEFORE DELETE ON audit

@@ -73,6 +73,7 @@ class Toolbox:
         self.case, self.cases = case, cases
         self.evidence = build_evidence(case)
         self.calls: list[dict] = []
+        self.withheld = False                            # True if the checks rejected the answer
 
     def call(self, name: str, arguments: dict | str) -> str:
         with span(f"tool {name if name in TOOLS else 'unknown'}") as current:

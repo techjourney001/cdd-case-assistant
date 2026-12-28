@@ -4,11 +4,13 @@ import threading
 
 import pytest
 
+from case_assistant.auth import Forbidden, Role, User
 from case_assistant.llm import ModelError, OfflineModel, Usage
 from case_assistant.schemas import Action, Answer, Report, Statement
 from case_assistant.service import NotAllowed, Service, hide_names, letter_status
 from case_assistant.store import Store
 
+ANA, BEN = User("Ana", Role.ANALYST), User("Ben", Role.APPROVER)
 CASE = "CUS-000664"          # structuring and a missing date of birth
 
 
@@ -67,15 +69,15 @@ def test_an_unusable_answer_is_still_counted(cases):
     store = Store(":memory:")
     model = FakeModel(ModelError("refusal", Usage("gpt-6.1-terra", 1000, 0)))
     with pytest.raises(ModelError):
-        Service(cases, store, model).prepare(CASE, "Ana")
+        Service(cases, store, model).prepare(CASE, ANA)
     assert store.spent_today() == pytest.approx(0.001) and not store.rows("SELECT * FROM reports")
 
 
 def test_an_unsupported_answer_is_not_shown(cases):
     wrong = Answer(answered=True, statements=[Statement(text="The balance is £5,555.", evidence=["E1"])])
     store = Store(":memory:")
-    answer, _ = Service(cases, store, FakeModel(wrong)).ask(CASE, "What is the balance?", "Ana")
-    assert not answer.answered
+    answer, tools = Service(cases, store, FakeModel(wrong)).ask(CASE, "What is the balance?", ANA)
+    assert not answer.answered and tools.withheld
     assert "5555" in json.loads(store.rows("SELECT detail FROM audit")[0]["detail"])["problems"][0]
 
 
@@ -87,34 +89,50 @@ def test_names_are_removed_from_a_question(cases):
 
 
 def test_the_preparer_cannot_decide(service):
-    report = service.prepare(CASE, "Ana Silva")
+    report = service.prepare(CASE, ANA)
     with pytest.raises(NotAllowed, match="Another person"):
-        service.decide(report, " ana  silva ", True, Action.ESCALATE)
-    service.decide(report, "Ben", True, Action.ESCALATE)
+        service.decide(report, User("ana", Role.APPROVER), True, Action.ESCALATE)
+    service.decide(report, BEN, True, Action.ESCALATE)
     with pytest.raises(NotAllowed, match="not waiting"):
-        service.decide(report, "Ben", True, Action.ESCALATE)
+        service.decide(report, BEN, True, Action.ESCALATE)
+
+
+@pytest.mark.parametrize("role, steps", [
+    (Role.ANALYST, {"ask", "prepare"}), (Role.APPROVER, {"ask", "decide"}), (Role.ADMIN, set())])
+def test_each_role_can_do_only_its_steps(service, role, steps):
+    report, user = service.prepare(CASE, ANA), User("Dee", role)
+    other = next(c for c in service.cases if c != CASE)
+    calls = {"ask": lambda: service.ask(CASE, "Which information is missing?", user),
+             "prepare": lambda: service.prepare(other, user),
+             "decide": lambda: service.decide(report, user, True, Action.ESCALATE)}
+    for step, call in calls.items():
+        if step in steps:
+            call()
+        else:
+            with pytest.raises(Forbidden):
+                call()
 
 
 def test_rules_of_a_decision(service, cases):
     other = next(c for c in cases.values() if c.gaps and not c.flag_structuring and c.risk_rating == "High")
-    report = service.prepare(other.customer_id, "Ana")
+    report = service.prepare(other.customer_id, ANA)
     with pytest.raises(NotAllowed, match="lowest action"):
-        service.decide(report, "Ben", True, Action.STANDARD_REVIEW, "not needed")
+        service.decide(report, BEN, True, Action.STANDARD_REVIEW, "not needed")
     with pytest.raises(NotAllowed, match="why you changed"):
-        service.decide(report, "Ben", True, Action.ESCALATE)
+        service.decide(report, BEN, True, Action.ESCALATE)
     with pytest.raises(NotAllowed, match="must not mention"):
-        service.decide(report, "Ben", True, Action.ENHANCED_REVIEW, letter="Your account is under investigation.")
+        service.decide(report, BEN, True, Action.ENHANCED_REVIEW, letter="Your account is under investigation.")
     with pytest.raises(NotAllowed, match="why you return"):
-        service.decide(report, "Ben", False, Action.ENHANCED_REVIEW)
+        service.decide(report, BEN, False, Action.ENHANCED_REVIEW)
     assert len(service.store.rows("SELECT * FROM audit")) == 1          # a refused decision leaves no trace of a change
-    service.decide(report, "Ben", False, Action.ENHANCED_REVIEW, "Add the source of funds")
-    assert service.prepare(other.customer_id, "Ana") != report          # a returned case can be prepared again
+    service.decide(report, BEN, False, Action.ENHANCED_REVIEW, "Add the source of funds")
+    assert service.prepare(other.customer_id, ANA) != report          # a returned case can be prepared again
 
 
 def test_one_waiting_report_for_each_case(service):
-    service.prepare(CASE, "Ana")
+    service.prepare(CASE, ANA)
     with pytest.raises(NotAllowed, match="already waiting"):
-        service.prepare(CASE, "Cem")
+        service.prepare(CASE, User("Cem", Role.ANALYST))
 
 
 def test_a_letter_of_an_escalated_case_is_held():
@@ -124,7 +142,7 @@ def test_a_letter_of_an_escalated_case_is_held():
 
 
 def test_the_audit_log_cannot_be_changed(service):
-    service.prepare(CASE, "Ana")
+    service.prepare(CASE, ANA)
     db = service.store.db
     for statement in ("UPDATE audit SET person = 'Eve'", "DELETE FROM audit"):
         with pytest.raises(sqlite3.IntegrityError, match="cannot be changed"):
@@ -137,12 +155,12 @@ def test_the_audit_log_cannot_be_changed(service):
 
 def test_two_people_decide_at_the_same_time(cases, tmp_path):
     path = tmp_path / "cases.db"
-    report = Service(cases, Store(path), OfflineModel()).prepare(CASE, "Ana")
+    report = Service(cases, Store(path), OfflineModel()).prepare(CASE, ANA)
     results = []
 
     def decide(person):
         try:
-            Service(cases, Store(path), OfflineModel()).decide(report, person, True, Action.ESCALATE)
+            Service(cases, Store(path), OfflineModel()).decide(report, User(person, Role.APPROVER), True, Action.ESCALATE)
             results.append("ok")
         except NotAllowed:
             results.append("refused")
@@ -154,7 +172,7 @@ def test_two_people_decide_at_the_same_time(cases, tmp_path):
 
 
 def test_the_offline_model_admits_what_it_does_not_know(service):
-    answer, tools = service.ask(CASE, "What is the customer's job?", "Ana")
+    answer, tools = service.ask(CASE, "What is the customer's job?", ANA)
     assert not answer.answered and not tools.calls
 
 
@@ -164,7 +182,7 @@ def test_the_second_provider_takes_over_and_both_are_billed(cases):
     store = Store(":memory:")
     broken = FakeModel(ModelError("no usable answer", Usage("gpt-6.1-terra", 1000, 0)))
     service = Service(cases, store, broken, fallback=FakeModel(good, model="claude-opus-5-6"))
-    service.prepare(CASE, "Ana")
+    service.prepare(CASE, ANA)
     assert store.rows("SELECT model FROM reports")[0]["model"] == "claude-opus-5-6"
     assert store.spent_today() == pytest.approx(0.001 + 0.014)
 
@@ -177,7 +195,7 @@ def test_a_question_records_every_provider_that_saw_it(cases):
             raise ModelError("down")
 
     store = Store(":memory:")
-    answer, _ = Service(cases, store, Down(), fallback=OfflineModel()).ask(CASE, "What was sent to Country C?", "Ana")
+    answer, _ = Service(cases, store, Down(), fallback=OfflineModel()).ask(CASE, "What was sent to Country C?", ANA)
     assert answer.answered
     assert json.loads(store.rows("SELECT detail FROM audit")[0]["detail"])["models"] == ["gpt-6.1-terra", "offline-template"]
 

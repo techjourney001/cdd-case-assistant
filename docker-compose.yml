@@ -32,7 +32,7 @@ services:
     volumes: ["cases:/app/local"]
     environment:
       <<: *settings
-      API_KEYS: ${API_KEYS:-}           # name:key,name:key. Without keys every request is refused
+      JWT_SECRET: ${JWT_SECRET:-}
     healthcheck:
       test: python -c "import urllib.request as u; u.urlopen('http://localhost:8000/health')"
       interval: 10s

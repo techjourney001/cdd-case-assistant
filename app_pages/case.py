@@ -3,15 +3,16 @@ import json
 import pandas as pd
 import streamlit as st
 
+from case_assistant.auth import MAY
 from case_assistant.evidence import Evidence, build_evidence
 from case_assistant.llm import ModelError
 from case_assistant.policy import ACTION_NAMES, minimum_action
 from case_assistant.schemas import Action, Report
 from case_assistant.service import NotAllowed, letter_status
-from case_assistant.ui import plain, service, show
+from case_assistant.ui import allowed, plain, service, show
 
+person = allowed("read")
 app = service()
-person = st.session_state.get("person", "")
 queue = sorted(app.cases, key=lambda k: (-app.cases[k].score, k))
 if st.session_state.get("customer") not in app.cases:
     st.session_state.customer = queue[0]
@@ -24,8 +25,9 @@ st.table({"Name": plain(case.name or "(missing)"), "Address": plain(case.address
           "Priority": f"{case.tier.split(' - ')[1]}, score {case.score}",
           "Minimum action": ACTION_NAMES[minimum_action(case)],
           "Status": (row["status"] if row else "new").capitalize()}, border="horizontal", width="content")
+notice = st.container()  # always there: without it the tabs move when the message goes, and the first tab opens
 if message := st.session_state.pop("message", None):
-    st.success(message)
+    notice.success(message)
 
 
 def attempt(action, message: str) -> None:
@@ -44,8 +46,10 @@ with report_tab:
     if row is None or row["status"] == "returned":
         if row:
             st.warning(plain(row["note"]), title=f"Returned by {plain(row['reviewed_by'])}")
-        if st.button("Prepare the report", type="primary", icon=":material/edit_note:"):
-            attempt(lambda: app.prepare(key, person), "The report is ready. Another person must decide.")
+        if person.role not in MAY["prepare"]:
+            st.info("An analyst prepares the report.")
+        elif st.button("Prepare the report", type="primary", icon=":material/edit_note:"):
+            attempt(lambda: app.prepare(key, person), "The report is ready. An approver must decide.")
     if row:
         report = Report.model_validate_json(row["report"])
         st.caption(f"Prepared by {plain(row['prepared_by'])} on {row['created_at'][:16].replace('T', ' ')} UTC with "
@@ -61,11 +65,13 @@ with report_tab:
         st.subheader("Next steps")
         st.markdown("\n".join(f"- {plain(step)}" for step in report.next_steps))
 
-        if row["status"] == "waiting":
+        if row["status"] == "waiting" and person.role not in MAY["decide"]:
+            st.info("This report is waiting for an approver.")
+        elif row["status"] == "waiting":
             with st.form("decision"):
                 st.subheader("Decision")
-                allowed = list(Action)[list(Action).index(minimum_action(case)):]
-                action = st.selectbox("Final action", allowed, index=allowed.index(report.recommended_action),
+                actions = list(Action)[list(Action).index(minimum_action(case)):]
+                action = st.selectbox("Final action", actions, index=actions.index(report.recommended_action),
                                       format_func=ACTION_NAMES.get, key=f"action_{row['id']}")
                 note = st.text_area("Note", key=f"note_{row['id']}",
                                     help="Required if you change the action or return the report")
@@ -113,6 +119,9 @@ with question_tab:
         else:
             if answer.answered:
                 show(answer.statements)
+            elif tools.withheld:
+                st.warning("An answer was written, but it is not shown: a part of it did not pass the checks. "
+                           "Ask in other words, or use the evidence and the search results.")
             else:
                 st.info("The evidence does not answer this question.")
             searches = [e for e in tools.evidence if e.id[0] in "TR"]

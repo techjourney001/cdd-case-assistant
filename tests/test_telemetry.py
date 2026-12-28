@@ -4,8 +4,10 @@ from fastapi.testclient import TestClient
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-from case_assistant import api, config, telemetry
+from case_assistant import api, auth, config, telemetry
+from case_assistant.auth import Role, User
 from case_assistant.evidence import build_evidence
+from case_assistant.store import Store
 
 
 @pytest.fixture
@@ -18,8 +20,8 @@ def spans(monkeypatch):
 
 def test_a_question_is_traced_without_its_content(service, cases, spans):
     question = "What was sent to Country C?"
-    answer, _ = service.ask("CUS-000664", question, "Ana")
-    service.prepare("CUS-000664", "Ana")
+    answer, _ = service.ask("CUS-000664", question, User("Ana", Role.ANALYST))
+    service.prepare("CUS-000664", User("Ana", Role.ANALYST))
     names = [s.name for s in spans()]
     assert {"tool search_payments", "question", "report"} <= set(names)
     recorded = " ".join(s.to_json() for s in spans())
@@ -30,8 +32,10 @@ def test_a_question_is_traced_without_its_content(service, cases, spans):
 def test_the_api_adds_no_address_to_a_trace(spans, tmp_path, monkeypatch):
     monkeypatch.setattr(config, "DATABASE", tmp_path / "cases.db")
     monkeypatch.setattr(config, "PROVIDER", "offline")
-    monkeypatch.setattr(config, "API_KEYS", "Ana:key-a")
-    client, headers = TestClient(api.app), {"Authorization": "Bearer key-a"}
+    auth.Accounts(Store(config.DATABASE)).add("Ana", Role.ANALYST, "a long password")
+    client = TestClient(api.app)
+    token = client.post("/token", data={"username": "Ana", "password": "a long password"}).json()["access_token"]
+    headers = {"Authorization": f"Bearer {token}"}
     assert client.get("/regulations?query=zebra%20stripes%2040(3)", headers=headers).status_code == 200
     assert client.post("/cases/CUS-000664/reports", headers=headers).status_code == 201
     recorded = " ".join(s.to_json() for s in spans())

@@ -39,21 +39,23 @@ jobs:
         run: python evals/retrieval.py
       - name: Evaluation with the offline model (no cost)
         run: python evals/run.py
-      - name: The recorded results of the checks and the retrieval are up to date
-        run: git diff --exit-code evals/results/checks.json evals/results/retrieval.json
+      - name: Prompt injection, the part without a model (no cost)
+        run: python evals/injection.py
+      - name: The recorded results are up to date
+        run: git diff --exit-code evals/results/checks.json evals/results/retrieval.json evals/results/injection.json
 
   docker:
     name: Docker image starts
     runs-on: ubuntu-latest
-    env:
-      API_KEYS: CI:not-a-secret
     steps:
       - uses: actions/checkout@v7
       - run: docker compose up --build --detach --wait --wait-timeout 120
       - run: curl --fail --silent http://127.0.0.1:8501/_stcore/health
-      - name: The API prepares a report, and refuses a request without a key
+      - name: An analyst signs in and prepares a report, and a request without a token is refused
         run: |
-          curl --fail --silent -X POST -H "Authorization: Bearer not-a-secret" http://127.0.0.1:8000/cases/CUS-000664/reports
+          password=$(docker compose exec -T app python -m case_assistant.auth demo | awk '$1 == "Ana" {print $3}')
+          token=$(curl --fail --silent -d username=Ana --data-urlencode "password=$password" http://127.0.0.1:8000/token | jq -r .access_token)
+          curl --fail --silent -X POST -H "Authorization: Bearer $token" http://127.0.0.1:8000/cases/CUS-000664/reports
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8000/cases)" = 401
       - if: failure()
         run: docker compose logs

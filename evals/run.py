@@ -15,6 +15,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from case_assistant import prompts
+from case_assistant.auth import Role, User
 from case_assistant.checks import check_report, facts_in, number
 from case_assistant.config import MODELS, PRICES
 from case_assistant.data import load_cases
@@ -27,6 +28,7 @@ from case_assistant.store import Store
 from case_assistant.tools import law_name
 
 RESULTS = Path(__file__).parent / "results"
+ANALYST = User("evaluation", Role.ANALYST)
 
 
 def questions(case) -> list[tuple[str, set[str] | None]]:
@@ -140,7 +142,7 @@ def measure_model(provider: str, cases: list, everything: dict, budget: float) -
         row = {"customer_id": case.customer_id, "question": text, **({"expected": sorted(paragraphs)} if paragraphs else {})}
         try:
             within_budget()
-            answer, tools = Service(everything, store, model, daily_limit=budget).ask(case.customer_id, text, "evaluation")
+            answer, tools = Service(everything, store, model, daily_limit=budget).ask(case.customer_id, text, ANALYST)
         except ModelError as error:
             return {**row, "error": str(error), "correct": False, "cost_usd": store.spent_today()}
         finally:
