@@ -26,7 +26,12 @@ ANSWER = RULES + """
 Answer the analyst's question in one to four sentences. If the evidence below is not enough, use the tools: they search the
 records of this case and can only read. Each result has an id, such as T1, that you cite like other evidence. Use as few
 calls as you can. If neither the evidence nor the tools give the answer, set answered to false and leave the statements
-empty. Do not offer a partial guess."""
+empty. Do not offer a partial guess.
+
+For a question about what the law or the bank's rules demand, use search_regulations. It holds only the UK Money Laundering
+Regulations 2017. Name the regulation in the sentence, such as regulation 40(3), and cite its passage (R1). Search a second
+time with other words if the first passages do not fit. If the law you need is not there, set answered to false. Never say
+that this customer or the bank has broken a rule: a person decides that."""
 
 
 def evidence_block(evidence: list[Evidence]) -> str:

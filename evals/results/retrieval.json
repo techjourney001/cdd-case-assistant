@@ -1,0 +1,576 @@
+{
+  "passages": 840,
+  "development": {
+    "questions": 44,
+    "words": {
+      "found_in_first_1": 14,
+      "found_in_first_3": 23,
+      "found_in_first_5": 28,
+      "found_in_first_8": 30,
+      "mean_reciprocal_rank": 0.451,
+      "not_in_first_8": [
+        {
+          "question": "How long do we have to keep the documents after a customer leaves?",
+          "expected": [
+            "40(3)"
+          ],
+          "place": 18
+        },
+        {
+          "question": "Which records must be kept?",
+          "expected": [
+            "40(2)"
+          ],
+          "place": 10
+        },
+        {
+          "question": "Who has to be checked when somebody else signs for the customer?",
+          "expected": [
+            "28(10)"
+          ],
+          "place": 9
+        },
+        {
+          "question": "What can we do if we cannot find out who owns the company?",
+          "expected": [
+            "28(6)",
+            "28(7)",
+            "28(8)"
+          ],
+          "place": 12
+        },
+        {
+          "question": "Can we simply trust the ownership data at Companies House?",
+          "expected": [
+            "28(9)"
+          ],
+          "place": null
+        },
+        {
+          "question": "May we open the account first and check the identity later?",
+          "expected": [
+            "30(4)",
+            "30(3)"
+          ],
+          "place": null
+        },
+        {
+          "question": "The public register shows other owners than the customer told us. Who must we tell?",
+          "expected": [
+            "30A(2)",
+            "30A(2B)",
+            "30A(3)"
+          ],
+          "place": null
+        },
+        {
+          "question": "What happens if the customer does not send the documents we need?",
+          "expected": [
+            "31(1)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Which extra steps are required for a customer from a country on the FATF call for action list?",
+          "expected": [
+            "33(3A)"
+          ],
+          "place": 17
+        },
+        {
+          "question": "Who must approve a politician as a customer?",
+          "expected": [
+            "35(5)"
+          ],
+          "place": 15
+        },
+        {
+          "question": "Can we use the identity checks that another bank has already made?",
+          "expected": [
+            "39(1)",
+            "39(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "May a customer have an account without a name?",
+          "expected": [
+            "29(6)"
+          ],
+          "place": 27
+        },
+        {
+          "question": "How quickly must we tell the supervisor who the new nominated officer is?",
+          "expected": [
+            "21(4)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Who must approve our anti-money laundering policies?",
+          "expected": [
+            "19(2)"
+          ],
+          "place": 11
+        }
+      ]
+    },
+    "vectors": {
+      "found_in_first_1": 17,
+      "found_in_first_3": 24,
+      "found_in_first_5": 30,
+      "found_in_first_8": 36,
+      "mean_reciprocal_rank": 0.519,
+      "not_in_first_8": [
+        {
+          "question": "Can we simply trust the ownership data at Companies House?",
+          "expected": [
+            "28(9)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Do we have to watch the payments of a customer after the account is open?",
+          "expected": [
+            "28(11)"
+          ],
+          "place": 23
+        },
+        {
+          "question": "Which extra steps are required for a customer from a country on the FATF call for action list?",
+          "expected": [
+            "33(3A)"
+          ],
+          "place": 19
+        },
+        {
+          "question": "Are British politicians treated as less risky than foreign ones?",
+          "expected": [
+            "35(3A)"
+          ],
+          "place": null
+        },
+        {
+          "question": "When are simplified checks allowed?",
+          "expected": [
+            "37(1)"
+          ],
+          "place": 9
+        },
+        {
+          "question": "Can we use the identity checks that another bank has already made?",
+          "expected": [
+            "39(1)",
+            "39(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Who must approve our anti-money laundering policies?",
+          "expected": [
+            "19(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "May marketing use the data that we collected for the checks?",
+          "expected": [
+            "41(3)",
+            "41(1)"
+          ],
+          "place": 30
+        }
+      ]
+    },
+    "hybrid": {
+      "found_in_first_1": 20,
+      "found_in_first_3": 26,
+      "found_in_first_5": 33,
+      "found_in_first_8": 36,
+      "mean_reciprocal_rank": 0.574,
+      "not_in_first_8": [
+        {
+          "question": "Can we simply trust the ownership data at Companies House?",
+          "expected": [
+            "28(9)"
+          ],
+          "place": null
+        },
+        {
+          "question": "May we open the account first and check the identity later?",
+          "expected": [
+            "30(4)",
+            "30(3)"
+          ],
+          "place": 9
+        },
+        {
+          "question": "The public register shows other owners than the customer told us. Who must we tell?",
+          "expected": [
+            "30A(2)",
+            "30A(2B)",
+            "30A(3)"
+          ],
+          "place": 15
+        },
+        {
+          "question": "What happens if the customer does not send the documents we need?",
+          "expected": [
+            "31(1)"
+          ],
+          "place": 16
+        },
+        {
+          "question": "Are British politicians treated as less risky than foreign ones?",
+          "expected": [
+            "35(3A)"
+          ],
+          "place": 10
+        },
+        {
+          "question": "Can we use the identity checks that another bank has already made?",
+          "expected": [
+            "39(1)",
+            "39(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "How quickly must we tell the supervisor who the new nominated officer is?",
+          "expected": [
+            "21(4)"
+          ],
+          "place": 9
+        },
+        {
+          "question": "Who must approve our anti-money laundering policies?",
+          "expected": [
+            "19(2)"
+          ],
+          "place": 18
+        }
+      ]
+    }
+  },
+  "test": {
+    "questions": 30,
+    "words": {
+      "found_in_first_1": 8,
+      "found_in_first_3": 14,
+      "found_in_first_5": 15,
+      "found_in_first_8": 16,
+      "mean_reciprocal_rank": 0.368,
+      "not_in_first_8": [
+        {
+          "question": "Can the checks be stricter for one customer than for another?",
+          "expected": [
+            "28(12)"
+          ],
+          "place": 28
+        },
+        {
+          "question": "Does somebody who uses a Bitcoin ATM have to be identified?",
+          "expected": [
+            "27(7D)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Can we give the money back if the customer fails our checks?",
+          "expected": [
+            "31(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "How much research is needed to find the close associates of a PEP?",
+          "expected": [
+            "35(15)"
+          ],
+          "place": 10
+        },
+        {
+          "question": "Do we still have to monitor a low-risk customer?",
+          "expected": [
+            "37(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Who supervises banks under these regulations?",
+          "expected": [
+            "7(1)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Can the supervisor make public that a bank broke the rules?",
+          "expected": [
+            "76(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Can the regulator demand documents from us?",
+          "expected": [
+            "66(1)"
+          ],
+          "place": 13
+        },
+        {
+          "question": "Can a manager be banned from the industry?",
+          "expected": [
+            "78(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Can a crypto exchange operate without registration?",
+          "expected": [
+            "56(1)",
+            "56A(1)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Do our rules also apply to our offices abroad?",
+          "expected": [
+            "20(1)",
+            "20(3)",
+            "19(6)"
+          ],
+          "place": null
+        },
+        {
+          "question": "How fast must we be able to tell investigators whether somebody is our customer?",
+          "expected": [
+            "21(8)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Do small companies that rarely offer financial services have to follow these rules?",
+          "expected": [
+            "15(2)",
+            "15(3)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Which businesses do these regulations apply to?",
+          "expected": [
+            "8(1)",
+            "8(2)"
+          ],
+          "place": null
+        }
+      ]
+    },
+    "vectors": {
+      "found_in_first_1": 13,
+      "found_in_first_3": 16,
+      "found_in_first_5": 19,
+      "found_in_first_8": 21,
+      "mean_reciprocal_rank": 0.514,
+      "not_in_first_8": [
+        {
+          "question": "Can the checks be stricter for one customer than for another?",
+          "expected": [
+            "28(12)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Does somebody who uses a Bitcoin ATM have to be identified?",
+          "expected": [
+            "27(7D)"
+          ],
+          "place": null
+        },
+        {
+          "question": "How much research is needed to find the close associates of a PEP?",
+          "expected": [
+            "35(15)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Do we still have to monitor a low-risk customer?",
+          "expected": [
+            "37(2)"
+          ],
+          "place": 17
+        },
+        {
+          "question": "Another bank relied on our checks and asks for the documents. How quickly must we send them?",
+          "expected": [
+            "40(7)"
+          ],
+          "place": 11
+        },
+        {
+          "question": "Can the supervisor make public that a bank broke the rules?",
+          "expected": [
+            "76(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Can the regulator demand documents from us?",
+          "expected": [
+            "66(1)"
+          ],
+          "place": 26
+        },
+        {
+          "question": "How fast must we be able to tell investigators whether somebody is our customer?",
+          "expected": [
+            "21(8)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Which businesses do these regulations apply to?",
+          "expected": [
+            "8(1)",
+            "8(2)"
+          ],
+          "place": 12
+        }
+      ]
+    },
+    "hybrid": {
+      "found_in_first_1": 10,
+      "found_in_first_3": 15,
+      "found_in_first_5": 18,
+      "found_in_first_8": 20,
+      "mean_reciprocal_rank": 0.453,
+      "not_in_first_8": [
+        {
+          "question": "Can the checks be stricter for one customer than for another?",
+          "expected": [
+            "28(12)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Does somebody who uses a Bitcoin ATM have to be identified?",
+          "expected": [
+            "27(7D)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Can we give the money back if the customer fails our checks?",
+          "expected": [
+            "31(2)"
+          ],
+          "place": 14
+        },
+        {
+          "question": "How much research is needed to find the close associates of a PEP?",
+          "expected": [
+            "35(15)"
+          ],
+          "place": 16
+        },
+        {
+          "question": "Do we still have to monitor a low-risk customer?",
+          "expected": [
+            "37(2)"
+          ],
+          "place": 27
+        },
+        {
+          "question": "Can the supervisor make public that a bank broke the rules?",
+          "expected": [
+            "76(2)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Can a crypto exchange operate without registration?",
+          "expected": [
+            "56(1)",
+            "56A(1)"
+          ],
+          "place": 9
+        },
+        {
+          "question": "How fast must we be able to tell investigators whether somebody is our customer?",
+          "expected": [
+            "21(8)"
+          ],
+          "place": null
+        },
+        {
+          "question": "Do small companies that rarely offer financial services have to follow these rules?",
+          "expected": [
+            "15(2)",
+            "15(3)"
+          ],
+          "place": 10
+        },
+        {
+          "question": "Which businesses do these regulations apply to?",
+          "expected": [
+            "8(1)",
+            "8(2)"
+          ],
+          "place": 22
+        }
+      ]
+    }
+  },
+  "by_number": {
+    "questions": 82,
+    "words": {
+      "found_in_first_1": 81,
+      "found_in_first_3": 81,
+      "found_in_first_5": 81,
+      "found_in_first_8": 81,
+      "mean_reciprocal_rank": 0.989,
+      "not_in_first_8": [
+        {
+          "question": "What does regulation 11 say?",
+          "expected": [
+            "11"
+          ],
+          "place": 10
+        }
+      ]
+    },
+    "vectors": {
+      "found_in_first_1": 81,
+      "found_in_first_3": 81,
+      "found_in_first_5": 81,
+      "found_in_first_8": 81,
+      "mean_reciprocal_rank": 0.988,
+      "not_in_first_8": [
+        {
+          "question": "What does regulation 11 say?",
+          "expected": [
+            "11"
+          ],
+          "place": null
+        }
+      ]
+    },
+    "hybrid": {
+      "found_in_first_1": 81,
+      "found_in_first_3": 81,
+      "found_in_first_5": 81,
+      "found_in_first_8": 81,
+      "mean_reciprocal_rank": 0.988,
+      "not_in_first_8": [
+        {
+          "question": "What does regulation 11 say?",
+          "expected": [
+            "11"
+          ],
+          "place": 22
+        }
+      ]
+    }
+  }
+}

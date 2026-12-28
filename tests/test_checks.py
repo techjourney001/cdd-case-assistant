@@ -64,3 +64,10 @@ def test_tipping_off_words(text):
 def test_a_denial_of_proof_is_allowed(case):
     text = "A name match does not prove that they are the same person."
     assert problems(case, lambda r: r.findings.append(Statement(text=text, evidence=["E1"]))) == []
+
+
+def test_a_defence_in_the_law_is_no_accusation(case):
+    evidence = build_evidence(case)
+    for text, allowed in (("A person who took all reasonable steps is not guilty.", True), ("They are guilty.", False)):
+        answer = Answer(answered=True, statements=[Statement(text=text, evidence=["E1"])])
+        assert (check_answer(answer, evidence) == []) is allowed

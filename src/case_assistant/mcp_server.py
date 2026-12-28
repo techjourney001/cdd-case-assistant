@@ -14,9 +14,11 @@ from mcp.types import ToolAnnotations
 
 from case_assistant import config
 from case_assistant.data import load_cases
+from case_assistant.knowledge import load_knowledge
 from case_assistant.policy import minimum_action
 from case_assistant.store import Store
-from case_assistant.tools import LinkedCustomers, PaymentTotals, SearchPayments, Toolbox
+from case_assistant.telemetry import start
+from case_assistant.tools import LinkedCustomers, PaymentTotals, SearchPayments, Toolbox, law_text
 
 server = MCPServer("cdd-case-assistant", instructions="Simulated customer due diligence cases. Cite the evidence ids. "
                    "Describe what the records show and leave conclusions about the customer to a person.")
@@ -73,5 +75,14 @@ def linked_customers(customer_id: str) -> str:
     return run(customer_id, "linked_customers", {})
 
 
+@server.tool(annotations=READ_ONLY)
+def search_regulations(query: str) -> str:
+    """Search the UK Money Laundering Regulations 2017. Gives the paragraphs that fit best, which may not hold the answer."""
+    found = load_knowledge().search(query[:300])
+    record("", {"tool": "search_regulations", "arguments": {"query": query[:300]}, "found": [p.id for p in found]})
+    return json.dumps([{"regulation": p.paragraph, "text": law_text(p), "url": p.url} for p in found], ensure_ascii=False)
+
+
 if __name__ == "__main__":
+    start()
     server.run()

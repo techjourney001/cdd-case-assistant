@@ -4,6 +4,8 @@ RUN useradd --create-home analyst && mkdir local && chown analyst local
 COPY pyproject.toml ./
 COPY src src
 RUN pip install --no-cache-dir -e .
+ENV EMBEDDING_DIR=/opt/embedding
+RUN python -m case_assistant.embedding
 COPY . .
 USER analyst
 EXPOSE 8501

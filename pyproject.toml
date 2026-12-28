@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Drafts cited case reports for customer due diligence reviews and leaves the decision to a person"
 requires-python = ">=3.11"
 dependencies = ["pydantic==2.14.4", "streamlit==1.69.0", "openai==3.76.1", "anthropic==2.25.0",
-                "fastapi==0.169.0", "uvicorn==0.58.0", "mcp==2.4.1"]
+                "fastapi==0.169.0", "uvicorn==0.58.0", "mcp==2.4.1",
+                "numpy==2.4.6", "onnxruntime==1.32.0", "tokenizers==1.0.1", "psycopg[binary]==3.3.11", "pgvector==0.5.1",
+                "opentelemetry-sdk==1.46.2", "opentelemetry-exporter-otlp-proto-http==1.46.2"]
 
 [project.optional-dependencies]
 dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.8"]

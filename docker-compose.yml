@@ -10,7 +10,16 @@ services:
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6.1-terra}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-6}
+      LLM_FALLBACK: ${LLM_FALLBACK:-}
+      LOCAL_MODEL: ${LOCAL_MODEL:-}
+      LOCAL_URL: ${LOCAL_URL:-http://host.docker.internal:11434/v1}
       DAILY_LIMIT_USD: ${DAILY_LIMIT_USD:-1.00}
+      KNOWLEDGE_DATABASE_URL: postgresql://postgres@knowledge/postgres
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+    depends_on:
+      knowledge:
+        condition: service_healthy
 
   api:
     image: cdd-case-assistant
@@ -29,6 +38,21 @@ services:
       interval: 10s
       timeout: 5s
       start_period: 20s
+
+  knowledge:                            # the vectors of the public text of the law, and no case data
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust  # no port is open: only the services above reach it
+    healthcheck:
+      test: pg_isready -U postgres
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  traces:                               # docker compose --profile traces up, then http://localhost:16686
+    image: jaegertracing/jaeger:2.23.0
+    profiles: [traces]
+    ports: ["127.0.0.1:16686:16686"]
 
 volumes:
   cases:

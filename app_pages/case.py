@@ -102,7 +102,7 @@ with evidence_tab:
 with question_tab:
     with st.form("question"):
         question = st.text_input("Question", max_chars=500, key="question_text",
-                                 placeholder="How many payments were just below £10,000?")
+                                 placeholder="How many payments were just below £10,000? Or: how long must we keep the records?")
         ask = st.form_submit_button("Ask", icon=":material/search:")
     if ask:
         try:
@@ -115,8 +115,8 @@ with question_tab:
                 show(answer.statements)
             else:
                 st.info("The evidence does not answer this question.")
-            searches = [e for e in tools.evidence if e.id.startswith("T")]
+            searches = [e for e in tools.evidence if e.id[0] in "TR"]
             if searches:
-                with st.expander(f"Searches made for this answer: {len(searches)}", expanded=True):
+                with st.expander(f"Search results for this answer: {len(searches)}", expanded=True):
                     st.table(pd.DataFrame([{"Id": e.id, "Result": plain(e.text)} for e in searches]), hide_index=True,
                              border="horizontal", alt="Results of the searches")

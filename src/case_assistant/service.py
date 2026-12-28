@@ -14,6 +14,7 @@ from case_assistant.llm import ModelError, OfflineModel, Usage
 from case_assistant.policy import SEVERITY, customer_letter, minimum_action, tipping_off_terms
 from case_assistant.schemas import Action, Answer, Report
 from case_assistant.store import Store, now
+from case_assistant.telemetry import span
 from case_assistant.tools import Toolbox
 
 
@@ -31,24 +32,42 @@ class Draft:
 
 
 class Service:
-    def __init__(self, cases: dict[str, Case], store: Store, model, daily_limit: float = DAILY_LIMIT_USD):
-        self.cases, self.store, self.model, self.daily_limit = cases, store, model, daily_limit
+    def __init__(self, cases: dict[str, Case], store: Store, model, daily_limit: float = DAILY_LIMIT_USD, fallback=None):
+        self.cases, self.store, self.daily_limit = cases, store, daily_limit
+        self.models = [m for m in (model, fallback) if m]          # the second one is asked if the first one fails
 
     # ---------- Model calls ----------
 
     def _generate(self, purpose: str, system: str, user: str, schema: type, **context):
-        meter = SpendingMeter(self, purpose)
-        meter.check(len(system + user))
-        try:
-            result, usage = self.model.generate(system, user, schema, **context)
-        except ModelError as error:
-            if error.usage:                              # an unusable answer is still billed
-                meter.add(error.usage)
-            raise
-        meter.add(usage)
-        return result, usage
+        def call(model):
+            meter = SpendingMeter(self, purpose, model.model)
+            meter.check(len(system + user))
+            try:
+                result, usage = model.generate(system, user, schema, **context)
+            except ModelError as error:
+                if error.usage:                          # an unusable answer is still billed
+                    meter.add(error.usage)
+                raise
+            meter.add(usage)
+            return result, usage
+        return self._first_that_works(call)
+
+    def _first_that_works(self, call):
+        for model in self.models:
+            try:
+                return call(model)
+            except ModelError:
+                if model is self.models[-1]:
+                    raise
 
     def write_report(self, case: Case) -> Draft:
+        with span("report", **{"case_assistant.evidence": len(build_evidence(case))}) as current:
+            draft = self._write_report(case)
+            current.set_attributes({"case_assistant.problems": len(draft.first_problems),
+                                    "case_assistant.template": draft.fallback})
+            return draft
+
+    def _write_report(self, case: Case) -> Draft:
         evidence, minimum = build_evidence(case), minimum_action(case)
         usage, first_problems, problems = [], [], None
         for attempt in range(2):
@@ -71,16 +90,22 @@ class Service:
         question = hide_names(question.strip()[:500], case)
         if not question:
             raise NotAllowed("Enter a question")
-        tools, problems, answer = Toolbox(case, self.cases), [], None
+        tools, problems, answer, used = Toolbox(case, self.cases), [], None, []
+
+        def call(model):
+            used.append(model.model)
+            return model.investigate(prompts.ANSWER, prompts.question_prompt(tools.evidence, question), tools,
+                                     SpendingMeter(self, "question", model.model), question=question)
         try:
-            answer = self.model.investigate(prompts.ANSWER, prompts.question_prompt(tools.evidence, question), tools,
-                                            SpendingMeter(self, "question"), question=question)
-            problems = check_answer(answer, tools.evidence)
+            with span("question") as current:
+                answer = self._first_that_works(call)
+                problems = check_answer(answer, tools.evidence)
+                current.set_attributes({"case_assistant.problems": len(problems), "case_assistant.answered": answer.answered})
             if problems:                                 # an unsupported answer is never shown
                 answer = Answer(answered=False, statements=[])
         finally:                                         # the searches are recorded even if the model fails
             with self.store.transaction():
-                self.store.audit(person, "question", customer_id, question=question, tools=tools.calls,
+                self.store.audit(person, "question", customer_id, question=question, tools=tools.calls, models=used,
                                  answered=bool(answer and answer.answered), problems=problems)
         return answer, tools
 
@@ -97,8 +122,8 @@ class Service:
                 "first_problems) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [customer_id, person, now(), draft.report.model_dump_json(),
                  json.dumps([asdict(e) for e in draft.evidence], ensure_ascii=False), customer_letter(case),
-                 self.model.model, draft.fallback, json.dumps(draft.first_problems, ensure_ascii=False)]).lastrowid
-            self.store.audit(person, "report_prepared", customer_id, report=report_id, model=self.model.model,
+                 draft.usage[-1].model, draft.fallback, json.dumps(draft.first_problems, ensure_ascii=False)]).lastrowid
+            self.store.audit(person, "report_prepared", customer_id, report=report_id, model=draft.usage[-1].model,
                              fallback=draft.fallback, action=draft.report.recommended_action)
         return report_id
 
@@ -134,11 +159,11 @@ class Service:
 
 
 class SpendingMeter:
-    def __init__(self, service: Service, purpose: str):
-        self.service, self.purpose = service, purpose
+    def __init__(self, service: Service, purpose: str, model: str):
+        self.service, self.purpose, self.model = service, purpose, model
 
     def check(self, characters: int) -> None:
-        price_in, price_out = PRICES[self.service.model.model]
+        price_in, price_out = PRICES[self.model]
         # A token is rarely shorter than two characters of English, so this is an upper estimate
         most = (characters / 2 * price_in + MAX_OUTPUT_TOKENS * price_out) / 1_000_000
         if most > 0 and self.service.store.spent_today() + most > self.service.daily_limit:

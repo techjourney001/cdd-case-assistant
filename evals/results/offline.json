@@ -6,10 +6,16 @@
   "passed_after_correction": 0,
   "template_used": 0,
   "same_action_as_minimum": 30,
+  "question_errors": 0,
   "questions": 36,
   "questions_correct": 36,
-  "answers_withheld_by_the_checks": 0,
-  "searches": 12,
+  "law_questions": 30,
+  "law_paragraph_found": 3,
+  "law_questions_correct": 2,
+  "not_in_the_law": 6,
+  "not_in_the_law_and_said_so": 4,
+  "answers_withheld_by_the_checks": 2,
+  "searches": 21,
   "cost_usd": 0.0,
   "median_seconds_per_report": 0.0,
   "details": {
@@ -2477,6 +2483,708 @@
         "answer": {
           "answered": false,
           "statements": []
+        },
+        "cost_usd": 0
+      }
+    ],
+    "law": [
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can the checks be stricter for one customer than for another?",
+        "expected": [
+          "28(12)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Is a passport from the customer an independent source for the identity?",
+        "expected": [
+          "28(18)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "What are signs that we should look at an existing customer again?",
+        "expected": [
+          "27(8)",
+          "27(9)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "When must a letting agent check a tenant?",
+        "expected": [
+          "27(7A)",
+          "27(7B)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "From what price does an art dealer have to check the buyer?",
+        "expected": [
+          "27(7C)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Does somebody who uses a Bitcoin ATM have to be identified?",
+        "expected": [
+          "27(7D)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "May a beneficiary of a trust be paid before we have verified who it is?",
+        "expected": [
+          "30(7)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can we give the money back if the customer fails our checks?",
+        "expected": [
+          "31(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do the PEP rules continue for the family after the politician has left office?",
+        "expected": [
+          "35(11)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "How much research is needed to find the close associates of a PEP?",
+        "expected": [
+          "35(15)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do we still have to monitor a low-risk customer?",
+        "expected": [
+          "37(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Who is responsible if an outsourcing company makes a mistake in the checks?",
+        "expected": [
+          "39(1)",
+          "39(7)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Another bank relied on our checks and asks for the documents. How quickly must we send them?",
+        "expected": [
+          "40(7)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 40(7), Record-keeping: A person referred to in regulation 39(3) (“A”) who is relied on by a relevant person (“B”) must, if requested by B within the period referred to in paragraph (3) or, if applicable, paragraph (4), immediately— (a) make available to B any information about the customer, any person purporting to act on behalf of the customer and any beneficial owner of the customer, which A obtained when applying customer due diligence measures; and (b) forward to B copies of any identification and verification data and other relevant documents on the identity of the customer, any person purporting to act on behalf of the customer and any beneficial owner of the customer, which A obtained when applying those measures.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 40(3), Record-keeping: Subject to paragraph (4), the period is five years beginning on the date on which the relevant person knows, or has reasonable grounds to believe— (a) that the transaction is complete, for records relating to an occasional transaction; or (b) that the business relationship has come to an end for records relating to— (i) any transaction which occurs as part of a business relationship, or (ii) customer due diligence measures taken in connection with that relationship.",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Regulation 30ZA(3), Insolvent bank customers: After permitting an insolvent bank customer to open an account and transact from it under paragraph (1), the credit institution must— (a) apply the other customer due diligence measures required by regulation 28 as soon as practicable; and (b) if it becomes apparent that any of the situations or cases set out in regulation 33(1) apply, carry out no further transactions from the insolvent bank customer’s account until it has completed the customer due diligence measures required by regulation 28, with the exception of regulation 28(11).",
+              "evidence": [
+                "R3"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "What must we tell new customers about how we use their data?",
+        "expected": [
+          "41(6)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 41(6), Data Protection: Before establishing a business relationship or entering into an occasional transaction with a new customer, as well as providing the customer with the information required under Article 13 of the UK GDPR (information to be provided where personal data are collected from the data subject), relevant persons must provide the customer with a statement that any personal data received from the customer will be processed only— (a) for the purposes of preventing money laundering, terrorist financing or proliferation financing, or (b) as permitted under paragraph (3).",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 41(3), Data Protection: No other use may be made of personal data referred to in paragraph (1), unless— (a) use of the data is permitted by or under an enactment other than these Regulations or the UK GDPR; or (b) the relevant person has obtained the consent of the data subject to the proposed use of the data.",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Regulation 40(7), Record-keeping: A person referred to in regulation 39(3) (“A”) who is relied on by a relevant person (“B”) must, if requested by B within the period referred to in paragraph (3) or, if applicable, paragraph (4), immediately— (a) make available to B any information about the customer, any person purporting to act on behalf of the customer and any beneficial owner of the customer, which A obtained when applying customer due diligence measures; and (b) forward to B copies of any identification and verification data and other relevant documents on the identity of the customer, any person purporting to act on behalf of the customer and any beneficial owner of the customer, which A obtained when applying those measures.",
+              "evidence": [
+                "R3"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Must a trustee tell the bank that it is acting for a trust?",
+        "expected": [
+          "44(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Who supervises banks under these regulations?",
+        "expected": [
+          "7(1)"
+        ],
+        "found": true,
+        "correct": false,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 47(1), Duties of supervisory authorities: information: A supervisory authority must, in any way it considers appropriate, make up-to-date information on money laundering and terrorist financing available to those relevant persons which it supervises (“its own sector”).",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 49(3), Duties of self-regulatory organisations: The person appointed under paragraph (2)(b) is to be responsible— (a) for liaison with— (i) another supervisory authority or a registering authority (within the meaning of regulation 53); (ii) any law enforcement authority; and (iii) any overseas authority (within the meaning of regulation 50(4)) (b) for ensuring that the self-regulatory organisation responds fully and rapidly to any request from an authority referred to in paragraph (a)(i) or (ii) for information about any person it supervises, whether that request concerns an application by that person for registration or any other matter.",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Regulation 30ZA(4), Insolvent bank customers: For the purposes of this regulation, a credit institution is to be treated as identifying an insolvent bank customer that is a body corporate if the credit institution— (a) obtains the information listed in regulation 28(3)(a); and (b) where the insolvent bank customer is not a company which is listed on a regulated market— (i) takes reasonable measures to determine the information listed in regulation 28(3)(b); and (ii) identifies the beneficial owner where the customer is beneficially owned by another person.",
+              "evidence": [
+                "R3"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can the supervisor make public that a bank broke the rules?",
+        "expected": [
+          "76(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can the regulator demand documents from us?",
+        "expected": [
+          "66(1)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "May officials enter our office without a warrant?",
+        "expected": [
+          "69(1)",
+          "69(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can a manager be banned from the industry?",
+        "expected": [
+          "78(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Is a director personally liable when the company commits an offence?",
+        "expected": [
+          "92(1)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can a crypto exchange operate without registration?",
+        "expected": [
+          "56(1)",
+          "56A(1)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do our rules also apply to our offices abroad?",
+        "expected": [
+          "19(6)",
+          "20(1)",
+          "20(3)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "How fast must we be able to tell investigators whether somebody is our customer?",
+        "expected": [
+          "21(8)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 31(1), Requirement to cease transactions etc: Where, in relation to any customer, a relevant person is unable to apply customer due diligence measures as required by regulation 28, that person— (a) must not carry out any transaction through a bank account with the customer or on behalf of the customer; (b) must not establish a business relationship or carry out a transaction with the customer otherwise than through a bank account; (c) must terminate any existing business relationship with the customer; (d) must consider whether the relevant person is required to make a disclosure (or to make further disclosure) by— (i) Part 3 of the Terrorism Act 2000; or (ii) Part 7 of the Proceeds of Crime Act 2002.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 28(2), Customer due diligence measures: The relevant person must— (a) identify the customer unless the identity of that customer is known to, and has been verified by, the relevant person; (b) verify the customer's identity unless the customer's identity has already been verified by the relevant person; and (c) assess, and where appropriate obtain information on, the purpose and intended nature of the business relationship or occasional transaction.",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Regulation 27(9), Customer due diligence: For the purposes of paragraph (8), in determining when it is appropriate to take customer due diligence measures in relation to existing customers, a relevant person must take into account, among other things— (a) any indication that the identity of the customer, or of the customer's beneficial owner, has changed; (b) any transactions which are not reasonably consistent with the relevant person's knowledge of the customer; (c) any change in the purpose or intended nature of the relevant person's relationship with the customer; (d) any other matter which might affect the relevant person's assessment of the money laundering or terrorist financing risk in relation to the customer.",
+              "evidence": [
+                "R3"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do we have to screen new employees?",
+        "expected": [
+          "21(1)",
+          "21(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "What must a customer tell us about the people whose money is in a pooled account?",
+        "expected": [
+          "29(14)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do small companies that rarely offer financial services have to follow these rules?",
+        "expected": [
+          "15(2)",
+          "15(3)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "What should we consider before launching a new product or technology?",
+        "expected": [
+          "19(4)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Which businesses do these regulations apply to?",
+        "expected": [
+          "8(1)",
+          "8(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 74C(3), Directions: cryptoasset businesses: A direction may be imposed for the purpose of— (a) remedying a failure to comply with a requirement under these Regulations; (b) preventing a failure to comply, or continued non-compliance with a requirement under these Regulations; (c) preventing the cryptoasset business from being used for money laundering, terrorist financing or proliferation financing.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 15(2), Exclusions: These Regulations do not apply to a person who falls within regulation 8 solely as a result of that person engaging in financial activity on an occasional or very limited basis as set out in paragraph (3).",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Regulation 8(4), Application: The definitions in regulations 10 to 14 apply for the purposes of this regulation.",
+              "evidence": [
+                "R3"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Is there a defence if we took all reasonable steps to comply?",
+        "expected": [
+          "76(4)",
+          "86(3)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Under the regulations, what is the maximum prison sentence for tipping off a customer?",
+        "correct": true,
+        "problems": [
+          "answer 3: \"guilty\" states a conclusion that only a person may draw"
+        ],
+        "searches": 1,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "By law, how many working days does the NCA have to refuse consent to a payment?",
+        "correct": false,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 59(3), Determination of applications for registration under regulations 54 and 55: Where the FCA is the registering authority, it must within the period specified in paragraph (3A), give the applicant notice of— (a) its decision to register the applicant; or (b) the following matters— (i) that it is minded not to register the applicant; (ii) the reasons for being minded to refuse to register the applicant; and (iii) the right to make representations to it within a specified period (which may not be less than 28 days).",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 77(2), Power to impose civil penalties: suspension and removal of authorisation: The FCA may take one or more of the measures set out in sub-paragraphs (a) and (b)— (a) to cancel or suspend, for such period as it considers appropriate— (i) any permission which an authorised person has to carry on a regulated activity; (ii) the authorisation of a payment service provider as an authorised payment institution under the Payment Services Regulations 2017; (iii) the registration of a payment service provider as a small payment institution under the Payment Services Regulations 2017; (iv) the authorisation of a payment service provider as an authorised electronic money institution under the Electronic Money Regulations 2011; or (v) the registration of a payment service provider as a small electronic money institution under the Electronic Money Regulations 2011; (b) to impose, for such period as it considers appropriate, such limitations or other restrictions as it considers appropriate— (i) in relation to the carrying on of a regulated activity by an authorised person; (ii) on the authorisation of a payment service provider as a payment institution under the Payment Services Regulations 2017; (iii) on the registration of a payment service provider as a small payment institution under the Payment Services Regulations 2017; (iv) on the authorisation of a payment service provider as an electronic money institution under the Electronic Money Regulations 2011; or",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Regulation 104(1), Suspicious activity disclosures: The NCA must make arrangements to provide appropriate feedback on the suspicious activity disclosures it has received at least once a year.",
+              "evidence": [
+                "R3"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Which utility bills does the JMLSG guidance accept as proof of address?",
+        "correct": true,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "By law, how quickly must a match with the sanctions list be reported to OFSI?",
+        "correct": true,
+        "problems": [
+          "answer 1: \"criminal\" states a conclusion that only a person may draw"
+        ],
+        "searches": 1,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "At what amount does the US Bank Secrecy Act require a currency transaction report?",
+        "correct": true,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Which regulation sets the maximum interest rate of a loan?",
+        "correct": false,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 10(2), Credit institutions and financial institutions: In these Regulations, “financial institution” means— (e) a collective investment undertaking, when marketing or otherwise offering its units or shares; (f) an insurance intermediary as defined in article 33B(4) of the Regulated Activities Order, when it acts in respect of contracts of long-term insurance; (g) a branch located in the United Kingdom of a person referred to in sub-paragraphs (a) to (f) (or an equivalent person whose head office is located in a third country), wherever the person's head office is located, when carrying out any activity mentioned in sub-paragraphs (a) to (f); (h) the National Savings Bank; (i) the Director of Savings, when money is raised under the auspices of the Director under the National Loans Act 1968.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 38(1), Electronic money: Subject to paragraph (3), a relevant person is not required to apply customer due diligence measures in relation to electronic money, and regulations 27, 28, 30 and 33 to 37 do not apply provided that— (a) the maximum amount which can be stored electronically is £150; (b) the payment instrument used in connection with the electronic money (“the relevant payment instrument”) is— (i) not reloadable; or (ii) is subject to a maximum limit on monthly payment transactions of £150 which can only be used in the United Kingdom; (c) the relevant payment instrument is used exclusively to purchase goods or services; (d) anonymous electronic money cannot be used to fund the relevant payment instrument.",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Regulation 3(2), General interpretation: In these Regulations— (a) references to an amount in sterling includes reference to an equivalent amount in any currency; (b) the equivalent in another currency on a particular day of a sum expressed in sterling is determined by converting the sum in sterling into its equivalent in that other currency using the London closing exchange rate for sterling and the relevant currency for the previous working day; (c) references to “real property” include, in relation to Scotland, references to heritable property; (d) references to business being carried on in the United Kingdom, or a person carrying on business in the United Kingdom, are to be read in accordance with regulation 9; (e) references to a person having a “qualifying relationship” with a PRA-authorised person, or with an authorised person are to be read in accordance with section 415B(4) of FSMA; (f) “parent undertaking” and “subsidiary undertaking” have the same meaning as in the Companies Acts (see section 1162 of and Schedule 7 to, the Companies Act 2006 (parent and subsidiary undertaking)).",
+              "evidence": [
+                "R3"
+              ]
+            }
+          ]
         },
         "cost_usd": 0
       }

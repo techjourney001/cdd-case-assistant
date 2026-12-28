@@ -27,10 +27,17 @@ def test_tools_are_read_only_and_audited(tmp_path, monkeypatch):
         server, ("list_cases", {"limit": 2}), ("case_evidence", {"customer_id": CASE}),
         ("search_payments", {"customer_id": CASE, "country": "Country C"}),
         ("search_payments", {"customer_id": CASE, "direction": "SIDEWAYS"}), ("linked_customers", {"customer_id": "CUS-0"}))
-    assert len(tools) == 5 and all(t.annotations.read_only_hint for t in tools)
+    assert len(tools) == 6 and all(t.annotations.read_only_hint for t in tools)
     assert cases[0]["customer_id"] == CASE and evidence[0]["id"] == "E1"
     assert "£315.85" in found["fact"] and "direction" in wrong["error"] and missing["error"] == "no such case"
     assert len(Store(config.DATABASE).rows("SELECT * FROM audit WHERE event = 'mcp_search'")) == 3
+
+
+def test_the_law_is_searched_and_recorded(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "DATABASE", tmp_path / "cases.db")
+    _, (found,) = talk(server, ("search_regulations", {"query": "What does regulation 40(3) say?"}))
+    assert found[0]["regulation"] == "40(3)" and "five years" in found[0]["text"]
+    assert "40(3)" in Store(config.DATABASE).rows("SELECT detail FROM audit")[0]["detail"]
 
 
 def test_it_starts_as_a_program(tmp_path):

@@ -5,7 +5,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from case_assistant.llm import ClaudeModel, ModelError, OpenAIModel, get_model
+from case_assistant import llm
+from case_assistant.llm import ClaudeModel, LocalModel, ModelError, OpenAIModel, get_model
 from case_assistant.schemas import Answer
 
 ANSWER = {"answered": True, "statements": [{"text": "It is missing.", "evidence": ["E1"]}]}
@@ -36,6 +37,8 @@ def server(monkeypatch):
     for name, value in {"OPENAI_API_KEY": "test", "OPENAI_BASE_URL": url, "ANTHROPIC_API_KEY": "test",
                         "ANTHROPIC_BASE_URL": url}.items():
         monkeypatch.setenv(name, value)
+    monkeypatch.setattr(llm, "LOCAL_URL", url)
+    monkeypatch.setitem(llm.PRICES, "small-model", (0.0, 0.0))
     yield Handler
     http.shutdown()
 
@@ -152,7 +155,7 @@ def test_openai_agent(server, cases):
     answer, tools, meter = investigate(OpenAIModel("gpt-6.1-terra"), cases)
     assert answer.answered and tools.calls[0]["id"] == "T1" and meter.cost == pytest.approx(0.0004)
     first, second = server.requests
-    assert len(first["tools"]) == 4 and all(t["strict"] for t in first["tools"]) and first["store"] is False
+    assert len(first["tools"]) == 5 and all(t["strict"] for t in first["tools"]) and first["store"] is False
     kinds = [i.get("type", i.get("role")) for i in second["input"]]
     assert kinds == ["user", "reasoning", "function_call", "function_call_output"]
     assert second["input"][1]["encrypted_content"] == "abc" and "£315.85" in second["input"][3]["output"]
@@ -164,7 +167,7 @@ def test_claude_agent(server, cases):
     answer, tools, _ = investigate(ClaudeModel("claude-opus-5-6"), cases)
     assert answer.answered and tools.calls[0]["id"] == "T1"
     first, second = server.requests
-    assert len(first["tools"]) == 4 and all(t["strict"] for t in first["tools"])
+    assert len(first["tools"]) == 5 and all(t["strict"] for t in first["tools"])
     assert [b["type"] for b in second["messages"][1]["content"]] == ["thinking", "tool_use"]
     assert second["messages"][1]["content"][0]["signature"] == "sig"
     assert "£315.85" in second["messages"][2]["content"][0]["content"]
@@ -188,3 +191,51 @@ def test_calls_of_a_refused_answer_do_not_run(server, cases):
     with pytest.raises(ModelError):
         ClaudeModel("claude-opus-5-6").investigate("rules", "question", tools, Meter(), question="")
     assert not tools.calls
+
+
+# ---------- A model on your own server ----------
+
+def local_reply(text=None, calls=None, finish="stop"):
+    return {"id": "c", "object": "chat.completion", "created": 0, "model": "m", "choices": [
+        {"index": 0, "finish_reason": finish, "message": {"role": "assistant", "content": text, "tool_calls": calls}}],
+        "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120}}
+
+
+def local_call():
+    return local_reply(calls=[{"id": "c1", "type": "function", "function": {
+        "name": "search_payments", "arguments": json.dumps(SEARCH)}}], finish="tool_calls")
+
+
+def test_local(server):
+    server.reply = local_reply(json.dumps(ANSWER))
+    answer, usage = LocalModel("small-model").generate("rules", "question", Answer)
+    assert answer.answered and usage.input_tokens == 100 and usage.cost_usd == 0
+    assert server.request["path"] == "/chat/completions"
+    assert server.request["body"]["response_format"]["type"] == "json_schema"
+
+
+def test_local_agent(server, cases):
+    server.replies = [local_call(), local_reply(json.dumps(FOUND))]
+    answer, tools, _ = investigate(LocalModel("small-model"), cases)
+    assert answer.answered and tools.calls[0]["id"] == "T1"
+    second = server.requests[1]["messages"]
+    assert [m["role"] for m in second] == ["system", "user", "assistant", "tool"] and "£315.85" in second[3]["content"]
+
+
+@pytest.mark.parametrize("reply", [local_reply("not json"), local_reply("{", finish="length"), local_reply(None)])
+def test_a_local_model_that_ignores_the_format_is_an_error(server, reply):
+    server.reply = reply
+    with pytest.raises(ModelError):
+        LocalModel("small-model").generate("rules", "question", Answer)
+
+
+def test_a_local_agent_that_never_stops_is_stopped(server, cases):
+    server.reply = local_call()
+    with pytest.raises(ModelError):
+        investigate(LocalModel("small-model"), cases)
+    assert len(server.requests) == 5 and server.requests[-1]["tool_choice"] == "none"
+
+
+def test_a_local_model_needs_a_name():
+    with pytest.raises(ValueError, match="LOCAL_MODEL"):
+        get_model("local")

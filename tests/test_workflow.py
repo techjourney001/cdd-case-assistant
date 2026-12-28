@@ -156,3 +156,39 @@ def test_two_people_decide_at_the_same_time(cases, tmp_path):
 def test_the_offline_model_admits_what_it_does_not_know(service):
     answer, tools = service.ask(CASE, "What is the customer's job?", "Ana")
     assert not answer.answered and not tools.calls
+
+
+# ---------- The second provider ----------
+
+def test_the_second_provider_takes_over_and_both_are_billed(cases):
+    store = Store(":memory:")
+    broken = FakeModel(ModelError("no usable answer", Usage("gpt-6.1-terra", 1000, 0)))
+    service = Service(cases, store, broken, fallback=FakeModel(good, model="claude-opus-5-6"))
+    service.prepare(CASE, "Ana")
+    assert store.rows("SELECT model FROM reports")[0]["model"] == "claude-opus-5-6"
+    assert store.spent_today() == pytest.approx(0.001 + 0.014)
+
+
+def test_a_question_records_every_provider_that_saw_it(cases):
+    class Down:
+        model = "gpt-6.1-terra"
+
+        def investigate(self, *_, **__):
+            raise ModelError("down")
+
+    store = Store(":memory:")
+    answer, _ = Service(cases, store, Down(), fallback=OfflineModel()).ask(CASE, "What was sent to Country C?", "Ana")
+    assert answer.answered
+    assert json.loads(store.rows("SELECT detail FROM audit")[0]["detail"])["models"] == ["gpt-6.1-terra", "offline-template"]
+
+
+def test_without_a_second_provider_the_error_is_shown(cases):
+    with pytest.raises(ModelError):
+        Service(cases, Store(":memory:"), FakeModel(ModelError("down"))).write_report(cases[CASE])
+
+
+def test_the_daily_limit_also_stops_the_second_provider(cases):
+    second = FakeModel(good, model="claude-opus-5-6")
+    with pytest.raises(ModelError, match="daily limit"):
+        Service(cases, Store(":memory:"), FakeModel(good), daily_limit=0.001, fallback=second).write_report(cases[CASE])
+    assert not second.prompts

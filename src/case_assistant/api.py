@@ -19,19 +19,24 @@ from pydantic import BaseModel, ConfigDict, Field
 from case_assistant import config
 from case_assistant.data import load_cases
 from case_assistant.evidence import build_evidence
+from case_assistant.knowledge import load_knowledge
 from case_assistant.llm import ModelError, get_model
 from case_assistant.policy import minimum_action
 from case_assistant.schemas import Action
 from case_assistant.service import NotAllowed, Service, letter_status
 from case_assistant.store import Store
+from case_assistant.telemetry import start
+from case_assistant.tools import law_text
 
+start()
 app = FastAPI(title="CDD Case Assistant", description="Drafts cited case reports. A second person decides.")
 cases = lru_cache(1)(load_cases)
 model = lru_cache(1)(get_model)
 
 
 def service() -> Service:
-    return Service(cases(), Store(config.DATABASE), model(config.PROVIDER))
+    return Service(cases(), Store(config.DATABASE), model(config.PROVIDER),
+                   fallback=model(config.FALLBACK) if config.FALLBACK else None)
 
 
 def person(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(HTTPBearer(auto_error=False))]) -> str:
@@ -111,6 +116,13 @@ def ask(customer_id: str, body: Question, person: Person, app: App) -> dict:
     cited = {i for s in answer.statements for i in s.evidence}
     return {**answer.model_dump(), "evidence": [{"id": e.id, "source": e.source, "fact": e.text} for e in tools.evidence
                                                 if e.id in cited], "searches": tools.calls}
+
+
+@app.get("/regulations")
+def search_regulations(query: Annotated[str, Field(min_length=3, max_length=300)], _: Person,
+                       limit: Annotated[int, Field(ge=1, le=20)] = 8) -> list[dict]:
+    """Paragraphs of the Money Laundering Regulations 2017 that fit a question. No language model is used."""
+    return [{"regulation": p.paragraph, "text": law_text(p), "url": p.url} for p in load_knowledge().search(query, limit)]
 
 
 @app.get("/reports/{report_id}")

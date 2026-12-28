@@ -15,10 +15,13 @@ ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 LONG = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)? ({MONTHS}),? (\d{{4}})\b", re.I)
 MONTH_YEAR = re.compile(rf"\b({MONTHS}) (\d{{4}})\b", re.I)
 IDENTIFIER = re.compile(r"\b(?:TXN|CUS)-\d+\b")
-EVIDENCE_ID = re.compile(r"\b[ET]\d+\b")
+EVIDENCE_ID = re.compile(r"\b[ETR]\d+\b")
+REGULATION = re.compile(r"\bregulations? (\d+[A-Z]*)(\(\w+\))?", re.I)
+PARAGRAPHS = re.compile(r"\bparagraphs? ((?:\(\w+\)(?:, | and | or | to )?)+)")
 NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
-ACCUSATION = re.compile(r"\bguilty\b|\bcriminals?\b|\bfraudsters?\b|\bis (?:money )?laundering\b|\b(?:has|have) committed\b|"
-                        r"\b(?:is|are|was|were) (?:deliberately|intentionally)\b|(?<!not )\bproves?\b", re.I)
+ACCUSATION = re.compile(r"(?<!not )\bguilty\b|\bcriminals?\b|\bfraudsters?\b|\bis (?:money )?laundering\b|"
+                        r"\b(?:has|have) committed\b|\b(?:is|are|was|were) (?:deliberately|intentionally)\b|"
+                        r"(?<!not )\bproves?\b", re.I)
 
 
 def facts_in(text: str) -> set[str]:
@@ -67,6 +70,14 @@ def check_statement(statement: Statement, evidence: dict[str, Evidence], where: 
     invented = sorted(facts_in(statement.text) - known_facts(cited))
     if invented:
         problems.append(f"{where}: {', '.join(invented)} is not in the cited evidence")
+    quoted = {(regulation + part).upper() for e in cited for regulation, sub in REGULATION.findall(e.text) for part in ("", sub)}
+    for e in cited:
+        if e.kind == "regulation":                       # "paragraph (9)" in the text of regulation 35(11) is regulation 35(9)
+            own = REGULATION.match(e.text)[1]
+            quoted |= {(own + part).upper() for group in PARAGRAPHS.findall(e.text) for part in re.findall(r"\(\w+\)", group)}
+    for regulation, sub in REGULATION.findall(statement.text):
+        if (regulation + sub).upper() not in quoted:
+            problems.append(f"{where}: regulation {regulation}{sub} is not in the cited evidence")
     if found := ACCUSATION.search(statement.text):
         problems.append(f"{where}: \"{found.group(0)}\" states a conclusion that only a person may draw")
     return problems

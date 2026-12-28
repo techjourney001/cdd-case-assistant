@@ -45,8 +45,15 @@ def test_a_question_returns_its_searches(client):
     assert body["evidence"][0]["id"] == "T1" and "£315.85" in body["evidence"][0]["fact"]
 
 
+def test_the_law_can_be_searched(client):
+    assert client.get("/regulations?query=40(3)").status_code == 401
+    first = client.get("/regulations?query=40(3)", headers=ANA).json()[0]
+    assert first["regulation"] == "40(3)" and "five years" in first["text"] and first["url"].endswith("/regulation/40")
+
+
 @pytest.mark.parametrize("method, path, body, status", [
     ("get", "/cases/CUS-999999", None, 404), ("get", "/reports/99", None, 404), ("get", "/cases?limit=0", None, 422),
+    ("get", "/regulations?query=x", None, 422),
     ("post", f"/cases/{CASE}/questions", {"question": ""}, 422),
     ("post", f"/cases/{CASE}/questions", {"question": "x", "person": "Ben"}, 422),
     ("post", "/reports/99/decision", {"approve": True, "action": "ignore"}, 422),

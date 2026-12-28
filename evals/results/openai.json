@@ -6,12 +6,18 @@
   "passed_after_correction": 0,
   "template_used": 0,
   "same_action_as_minimum": 30,
+  "question_errors": 0,
   "questions": 36,
-  "questions_correct": 36,
-  "answers_withheld_by_the_checks": 0,
-  "searches": 20,
-  "cost_usd": 0.2231,
-  "median_seconds_per_report": 8.6,
+  "questions_correct": 34,
+  "law_questions": 30,
+  "law_paragraph_found": 27,
+  "law_questions_correct": 27,
+  "not_in_the_law": 6,
+  "not_in_the_law_and_said_so": 6,
+  "answers_withheld_by_the_checks": 2,
+  "searches": 63,
+  "cost_usd": 0.4528,
+  "median_seconds_per_report": 9.0,
   "details": {
     "reports": [
       {
@@ -20,8 +26,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.004942,
-        "seconds": 10.1,
+        "cost_usd": 0.004167,
+        "seconds": 9.0,
         "report": {
           "summary": [
             {
@@ -32,7 +38,7 @@
               ]
             },
             {
-              "text": "The review is overdue, required information is missing, and the records show payments involving countries on the high-risk list.",
+              "text": "The review is overdue, required information is missing and the records show payments involving high-risk countries.",
               "evidence": [
                 "E2",
                 "E3",
@@ -44,43 +50,38 @@
           ],
           "findings": [
             {
-              "text": "One payment of £26,570.84 was sent to Country B, which is on the high-risk list.",
+              "text": "A payment of £26,570.84 was sent to Country B, which is on the high-risk list, on 2024-04-30.",
               "evidence": [
                 "E5"
               ]
             },
             {
-              "text": "One payment of £14,768.38 was received from Country C, which is on the high-risk list.",
+              "text": "A payment of £14,768.38 was received from Country C, which is on the high-risk list, on 2024-08-11.",
               "evidence": [
                 "E6"
               ]
             },
             {
-              "text": "From 2024-03-16 to 2024-12-06, the records show five payments received totalling £187,542.05 and four sent totalling £74,364.21.",
+              "text": "Between 2024-03-16 and 2024-12-06, the records show 5 payments received totalling £187,542.05 and 4 payments sent totalling £74,364.21.",
               "evidence": [
                 "E7"
               ]
             },
             {
-              "text": "The review was due on 2023-02-13 and was overdue at 2024-12-31.",
+              "text": "The review was due on 2023-02-13 and remained overdue at 2024-12-31.",
               "evidence": [
                 "E2"
               ]
             },
             {
-              "text": "The required postcode is missing.",
+              "text": "The required postcode and company registration number are missing.",
               "evidence": [
-                "E3"
-              ]
-            },
-            {
-              "text": "The required company registration number is missing.",
-              "evidence": [
+                "E3",
                 "E4"
               ]
             },
             {
-              "text": "A beneficial owner has the same name as three individual customers, but a name match does not prove they are the same person.",
+              "text": "A beneficial owner has the same name as 3 individual customers, but a name match does not show that they are the same person.",
               "evidence": [
                 "E9"
               ]
@@ -88,7 +89,7 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "An enhanced review is appropriate given the overdue review, missing information and payments involving countries on the high-risk list.",
+            "text": "Enhanced review is appropriate because the review is overdue, required information is missing and payments involve high-risk countries.",
             "evidence": [
               "E2",
               "E3",
@@ -98,11 +99,10 @@
             ]
           },
           "next_steps": [
-            "Complete the overdue customer review. [E2]",
-            "Request the missing postcode and company registration number. [E3, E4]",
-            "Review the payments involving countries on the high-risk list. [E5, E6]",
-            "Review the payment pattern. [E7]",
-            "Check the beneficial owner name matches without treating them as proof of identity. [E9]"
+            "Complete the overdue review.",
+            "Obtain the missing postcode and company registration number.",
+            "Review the purpose and context of the payments, including those involving high-risk countries.",
+            "Check whether the beneficial owner and the name-matched customers are the same person."
           ]
         }
       },
@@ -112,8 +112,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.005456,
-        "seconds": 11.3,
+        "cost_usd": 0.005096,
+        "seconds": 11.6,
         "report": {
           "summary": [
             {
@@ -123,7 +123,7 @@
               ]
             },
             {
-              "text": "The case matters because the review is overdue, required information is missing and the records show a payment involving a high-risk country and an unusually large payment.",
+              "text": "Its review is overdue, required information is missing, and the records show payments that need further review.",
               "evidence": [
                 "E2",
                 "E3",
@@ -135,21 +135,15 @@
           ],
           "findings": [
             {
-              "text": "The customer received £33,885.24 from Country A, which is on the high-risk list, on 2024-09-03.",
+              "text": "A payment of £33,885.24 was received from Country A, which is on the high-risk list, on 2024-09-03.",
               "evidence": [
                 "E5"
               ]
             },
             {
-              "text": "The customer received an unusually large payment of £230,300.22 on 2024-11-23, compared with an average payment of £43,742.38.",
+              "text": "An unusually large payment of £230,300.22 was received on 2024-11-23, compared with the customer's average payment of £43,742.38.",
               "evidence": [
                 "E6"
-              ]
-            },
-            {
-              "text": "The records show 19 payments from 2024-01-03 to 2024-11-23: 10 received, totalling £477,785.41, and 9 sent, totalling £353,319.87.",
-              "evidence": [
-                "E7"
               ]
             },
             {
@@ -159,15 +153,16 @@
               ]
             },
             {
-              "text": "The required postcode is missing.",
+              "text": "The required postcode and company registration number are missing.",
               "evidence": [
-                "E3"
+                "E3",
+                "E4"
               ]
             },
             {
-              "text": "The required company registration number is missing.",
+              "text": "From 2024-01-03 to 2024-11-23, the records show 10 payments received totalling £477,785.41 and 9 payments sent totalling £353,319.87.",
               "evidence": [
-                "E4"
+                "E7"
               ]
             },
             {
@@ -185,7 +180,7 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "An enhanced review is appropriate because the review is overdue, required information is missing and the records show a payment involving a high-risk country and an unusually large payment.",
+            "text": "An enhanced review is appropriate because the review is overdue, required information is missing, and the records show a high-risk country payment and an unusually large payment.",
             "evidence": [
               "E2",
               "E3",
@@ -195,11 +190,11 @@
             ]
           },
           "next_steps": [
-            "Complete the overdue customer review. [E2]",
-            "Obtain the missing postcode and company registration number. [E3, E4]",
-            "Review the payment involving the high-risk country, the unusually large payment and the wider payment pattern. [E5, E6, E7]",
-            "Check the recorded beneficial ownership details. [E8]",
-            "Review the name matches and establish whether they relate to the same person. [E9]"
+            "Complete the overdue review (E2).",
+            "Obtain the missing postcode and company registration number (E3, E4).",
+            "Review the payment activity, including the high-risk country and unusually large payments (E5, E6, E7).",
+            "Check the recorded beneficial ownership details (E8).",
+            "Investigate the name matches using reliable identity information (E9)."
           ]
         }
       },
@@ -209,19 +204,18 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.004668,
-        "seconds": 9.5,
+        "cost_usd": 0.005398,
+        "seconds": 12.0,
         "report": {
           "summary": [
             {
-              "text": "The customer is a company with a Low risk rating and one recorded beneficial owner with 30% ownership.",
+              "text": "The customer is a company with a Low risk rating.",
               "evidence": [
-                "E1",
-                "E7"
+                "E1"
               ]
             },
             {
-              "text": "The case includes missing company information, a pattern of incoming payments and an unusually large outgoing payment.",
+              "text": "The records show an unusually large payment, a pattern of incoming payments and missing required information.",
               "evidence": [
                 "E3",
                 "E4",
@@ -249,19 +243,19 @@
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 5 individual customers, but a name match does not show that they are the same person.",
-              "evidence": [
-                "E8"
-              ]
-            },
-            {
               "text": "From 2024-01-01 to 2024-12-07, the records show 20 payments received totalling £460,833.04 and 9 payments sent totalling £316,061.39.",
               "evidence": [
                 "E6"
               ]
             },
             {
-              "text": "The review was due on 2025-05-07 and was not overdue at 2024-12-31.",
+              "text": "A beneficial owner has the same name as 5 individual customers, but a name match does not show that they are the same person.",
+              "evidence": [
+                "E8"
+              ]
+            },
+            {
+              "text": "The next review was due on 2025-05-07 and was not overdue at 2024-12-31.",
               "evidence": [
                 "E2"
               ]
@@ -269,7 +263,7 @@
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is appropriate given the missing information and the recorded payment activity.",
+            "text": "Escalation is recommended for review of the unusually large payment, incoming payment pattern and missing company registration number.",
             "evidence": [
               "E3",
               "E4",
@@ -277,10 +271,10 @@
             ]
           },
           "next_steps": [
-            "Obtain and verify the company registration number.",
-            "Review the incoming payment pattern and the unusually large outgoing payment.",
-            "Check whether the name matches relate to the beneficial owner.",
-            "Refer the case for escalation."
+            "Review the large payment and its supporting records. [E5]",
+            "Review the incoming payments and their supporting records. [E4]",
+            "Request the company registration number. [E3]",
+            "Check the beneficial owner's identity before drawing conclusions from the name matches. [E8]"
           ]
         }
       },
@@ -290,8 +284,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.004242,
-        "seconds": 9.5,
+        "cost_usd": 0.004142,
+        "seconds": 9.2,
         "report": {
           "summary": [
             {
@@ -312,15 +306,9 @@
           ],
           "findings": [
             {
-              "text": "One payment of £360.76 was received from Country C, which is on the high-risk list.",
+              "text": "The records show a payment of £360.76 received from Country C, which is on the high-risk list.",
               "evidence": [
                 "E5"
-              ]
-            },
-            {
-              "text": "The records show 18 payments from 2024-01-09 to 2024-12-23: 11 received, totalling £6,307.78, and 7 sent, totalling £6,642.87.",
-              "evidence": [
-                "E6"
               ]
             },
             {
@@ -330,15 +318,16 @@
               ]
             },
             {
-              "text": "The required postcode is missing.",
+              "text": "The postcode and date of birth are missing.",
               "evidence": [
-                "E3"
+                "E3",
+                "E4"
               ]
             },
             {
-              "text": "The required date of birth is missing.",
+              "text": "From 2024-01-09 to 2024-12-23, the records show 11 payments received totalling £6,307.78 and 7 payments sent totalling £6,642.87.",
               "evidence": [
-                "E4"
+                "E6"
               ]
             },
             {
@@ -350,7 +339,7 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "An enhanced review is appropriate given the overdue review, missing information and recorded payment involving a high-risk country.",
+            "text": "An enhanced review is appropriate because the review is overdue, required information is missing and the records show a payment involving a high-risk country.",
             "evidence": [
               "E2",
               "E3",
@@ -360,9 +349,9 @@
           },
           "next_steps": [
             "Complete the overdue review",
-            "Request the missing postcode and date of birth",
-            "Review the payment activity and the payment involving the high-risk country",
-            "Check the shared address"
+            "Request the missing customer information",
+            "Review the payment involving the high-risk country",
+            "Review the payment pattern and shared address"
           ]
         }
       },
@@ -372,8 +361,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.003931,
-        "seconds": 7.3,
+        "cost_usd": 0.004681,
+        "seconds": 9.2,
         "report": {
           "summary": [
             {
@@ -383,9 +372,8 @@
               ]
             },
             {
-              "text": "The review was not overdue at 2024-12-31, but required information is missing and the records show a pattern of incoming payments and an unusually large payment.",
+              "text": "The case matters because required information is missing and the records show a payment pattern and an unusually large payment.",
               "evidence": [
-                "E2",
                 "E3",
                 "E4",
                 "E5",
@@ -423,11 +411,17 @@
               "evidence": [
                 "E7"
               ]
+            },
+            {
+              "text": "The customer review was not overdue at 2024-12-31.",
+              "evidence": [
+                "E2"
+              ]
             }
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is recommended because required information is missing and the records show a pattern of incoming payments and an unusually large payment.",
+            "text": "Escalation is appropriate in view of the missing required information, the incoming payment pattern and the unusually large payment.",
             "evidence": [
               "E3",
               "E4",
@@ -436,10 +430,10 @@
             ]
           },
           "next_steps": [
-            "Escalate the case for review.",
-            "Obtain the missing postcode and beneficial owner information.",
-            "Review the incoming payment pattern and the unusually large payment.",
-            "Check the payments against the customer's available information."
+            "Escalate the case for review",
+            "Obtain the missing postcode and beneficial owner information",
+            "Review the incoming payment pattern and the unusually large payment",
+            "Check the customer's payment activity against the information held"
           ]
         }
       },
@@ -449,8 +443,8 @@
         "fallback": false,
         "action": "request_information",
         "minimum": "request_information",
-        "cost_usd": 0.00389,
-        "seconds": 7.4,
+        "cost_usd": 0.003625,
+        "seconds": 6.9,
         "report": {
           "summary": [
             {
@@ -476,26 +470,31 @@
               ]
             },
             {
-              "text": "The required postcode and company registration number are missing.",
+              "text": "The required postcode is missing.",
               "evidence": [
-                "E3",
+                "E3"
+              ]
+            },
+            {
+              "text": "The required company registration number is missing.",
+              "evidence": [
                 "E4"
               ]
             },
             {
-              "text": "The records show 11 payments from 2024-01-03 to 2024-12-13: 4 received, totalling £54,490.47, and 7 sent, totalling £288,712.30.",
+              "text": "From 2024-01-03 to 2024-12-13, the records show 4 payments received totalling £54,490.47 and 7 payments sent totalling £288,712.30.",
               "evidence": [
                 "E5"
               ]
             },
             {
-              "text": "The records show 2 beneficial owners, with ownership recorded as 50% and 100%.",
+              "text": "The records list 2 beneficial owners, with ownership of 50% and 100%.",
               "evidence": [
                 "E6"
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 4 individual customers, but the name match alone does not show that they are the same person.",
+              "text": "A beneficial owner has the same name as 4 individual customers, but the name match does not show that they are the same person.",
               "evidence": [
                 "E7"
               ]
@@ -511,11 +510,10 @@
             ]
           },
           "next_steps": [
-            "Request the missing postcode and company registration number (E3, E4).",
-            "Complete the overdue review (E2).",
-            "Check the recorded beneficial ownership details (E6).",
-            "Check whether the name matches relate to the beneficial owner (E7).",
-            "Review the payment activity as part of the customer review (E2, E5)."
+            "Request the missing postcode and company registration number.",
+            "Complete the overdue customer review.",
+            "Confirm the beneficial ownership details.",
+            "Check the name match using reliable identification information."
           ]
         }
       },
@@ -525,8 +523,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.004355,
-        "seconds": 8.1,
+        "cost_usd": 0.00354,
+        "seconds": 6.6,
         "report": {
           "summary": [
             {
@@ -536,7 +534,7 @@
               ]
             },
             {
-              "text": "The case includes missing required information and a pattern of incoming payments.",
+              "text": "The case matters because required information is missing and the records show a pattern of incoming payments.",
               "evidence": [
                 "E3",
                 "E4",
@@ -546,26 +544,31 @@
           ],
           "findings": [
             {
-              "text": "Four incoming payments of between £9,000 and £9,999.99 were received from 2024-04-08 to 2024-04-11, totalling £38,531.39.",
+              "text": "The records show 4 incoming payments of between £9,000 and £9,999.99 from 2024-04-08 to 2024-04-11, totalling £38,531.39.",
               "evidence": [
                 "E5"
               ]
             },
             {
-              "text": "From 2024-01-19 to 2024-11-18, 11 payments totalling £44,279.67 were received and 3 payments totalling £1,773.60 were sent.",
+              "text": "The customer's postcode is missing.",
+              "evidence": [
+                "E3"
+              ]
+            },
+            {
+              "text": "The customer's date of birth is missing.",
+              "evidence": [
+                "E4"
+              ]
+            },
+            {
+              "text": "The records show 11 payments received totalling £44,279.67 and 3 payments sent totalling £1,773.60 from 2024-01-19 to 2024-11-18.",
               "evidence": [
                 "E6"
               ]
             },
             {
-              "text": "The customer's postcode and date of birth are missing.",
-              "evidence": [
-                "E3",
-                "E4"
-              ]
-            },
-            {
-              "text": "The next review was due on 2025-08-15 and was not overdue at 2024-12-31.",
+              "text": "The review was due on 2025-08-15 and was not overdue at 2024-12-31.",
               "evidence": [
                 "E2"
               ]
@@ -573,20 +576,18 @@
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is recommended for assessment of the payment pattern and missing required information for this High risk customer.",
+            "text": "Escalation is appropriate for consideration of the payment pattern and missing required information.",
             "evidence": [
-              "E1",
               "E3",
               "E4",
-              "E5",
-              "E6"
+              "E5"
             ]
           },
           "next_steps": [
-            "Escalate the case for assessment. [E1, E5]",
-            "Review the payment pattern and supporting records. [E5, E6]",
-            "Obtain the missing postcode and date of birth. [E3, E4]",
-            "Check the current review status. [E2]"
+            "Escalate the case for review.",
+            "Obtain the missing customer information.",
+            "Review the incoming payments and their stated purpose.",
+            "Check the current review status."
           ]
         }
       },
@@ -596,8 +597,8 @@
         "fallback": false,
         "action": "request_information",
         "minimum": "request_information",
-        "cost_usd": 0.003586,
-        "seconds": 6.9,
+        "cost_usd": 0.004011,
+        "seconds": 8.9,
         "report": {
           "summary": [
             {
@@ -607,7 +608,7 @@
               ]
             },
             {
-              "text": "The customer's review is overdue and required information is missing.",
+              "text": "The customer’s review is overdue and required information is missing.",
               "evidence": [
                 "E2",
                 "E3",
@@ -617,7 +618,7 @@
           ],
           "findings": [
             {
-              "text": "The review was due on 2023-08-26 and was overdue at 2024-12-31.",
+              "text": "The customer’s review was due on 2023-08-26 and was overdue at 2024-12-31.",
               "evidence": [
                 "E2"
               ]
@@ -641,7 +642,7 @@
               ]
             },
             {
-              "text": "The address is shared with another customer, CUS-001695.",
+              "text": "The customer’s address is shared with another customer, CUS-001695.",
               "evidence": [
                 "E6"
               ]
@@ -649,7 +650,7 @@
           ],
           "recommended_action": "request_information",
           "reason": {
-            "text": "Information is needed to address the missing required details and complete the overdue review.",
+            "text": "Required customer information is missing and the review is overdue.",
             "evidence": [
               "E2",
               "E3",
@@ -657,9 +658,10 @@
             ]
           },
           "next_steps": [
-            "Request the missing postcode and date of birth.",
-            "Complete the overdue customer review.",
-            "Review the recorded payments and shared address as part of the review."
+            "Request the customer’s postcode and date of birth (E3, E4).",
+            "Complete the overdue customer review (E2).",
+            "Review the payment activity as part of the customer review (E2, E5).",
+            "Check the shared address as part of the customer review (E2, E6)."
           ]
         }
       },
@@ -669,8 +671,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.004207,
-        "seconds": 8.1,
+        "cost_usd": 0.003642,
+        "seconds": 7.4,
         "report": {
           "summary": [
             {
@@ -680,7 +682,7 @@
               ]
             },
             {
-              "text": "The records show a pattern of incoming payments and a payment involving a country on the high-risk list.",
+              "text": "The records show a series of incoming payments and a payment involving a high-risk country.",
               "evidence": [
                 "E3",
                 "E4"
@@ -689,15 +691,15 @@
           ],
           "findings": [
             {
-              "text": "A payment of £479.94 was received from Country C, which is on the high-risk list.",
+              "text": "Seven incoming payments of between £9,000 and £9,999.99 were received from 2024-09-21 to 2024-09-27, totalling £66,981.80.",
               "evidence": [
-                "E4"
+                "E3"
               ]
             },
             {
-              "text": "Seven incoming payments of between £9,000 and £9,999.99, totalling £66,981.80, were received from 2024-09-21 to 2024-09-27.",
+              "text": "One payment of £479.94 was received from Country C, which is on the high-risk list.",
               "evidence": [
-                "E3"
+                "E4"
               ]
             },
             {
@@ -707,7 +709,7 @@
               ]
             },
             {
-              "text": "The customer’s review was not overdue at 2024-12-31; the next review was due on 2027-04-25.",
+              "text": "The review was not overdue at 2024-12-31; the next review was due on 2027-04-25.",
               "evidence": [
                 "E2"
               ]
@@ -715,15 +717,15 @@
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is appropriate for review of the incoming payment pattern and the payment involving a country on the high-risk list.",
+            "text": "Escalation is recommended for consideration of the incoming payment pattern and the payment involving a high-risk country.",
             "evidence": [
               "E3",
               "E4"
             ]
           },
           "next_steps": [
-            "Review the purpose and source of the incoming payments",
-            "Check the purpose and background of the payment involving the high-risk country",
+            "Review the incoming payment pattern and supporting records",
+            "Check the purpose of the payment involving Country C",
             "Refer the case for escalation"
           ]
         }
@@ -734,8 +736,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.003098,
-        "seconds": 6.2,
+        "cost_usd": 0.002873,
+        "seconds": 5.6,
         "report": {
           "summary": [
             {
@@ -745,11 +747,12 @@
               ]
             },
             {
-              "text": "The case matters because the review is overdue and required information is missing.",
+              "text": "The review is overdue, required information is missing and the records show payments received and sent.",
               "evidence": [
                 "E2",
                 "E3",
-                "E4"
+                "E4",
+                "E5"
               ]
             }
           ],
@@ -761,19 +764,14 @@
               ]
             },
             {
-              "text": "The required date of birth is missing.",
+              "text": "The required postcode and date of birth are missing.",
               "evidence": [
+                "E3",
                 "E4"
               ]
             },
             {
-              "text": "The required postcode is missing.",
-              "evidence": [
-                "E3"
-              ]
-            },
-            {
-              "text": "From 2024-01-10 to 2024-12-27, the records show 14 payments received totalling £15,825.51 and 9 sent totalling £6,663.50.",
+              "text": "From 2024-01-10 to 2024-12-27, the records show 14 payments received totalling £15,825.51 and 9 payments sent totalling £6,663.50.",
               "evidence": [
                 "E5"
               ]
@@ -781,7 +779,7 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "An enhanced review is appropriate because the customer has a High risk rating, the review is overdue and required information is missing.",
+            "text": "An enhanced review is appropriate given the High risk rating, overdue review and missing required information.",
             "evidence": [
               "E1",
               "E2",
@@ -791,8 +789,8 @@
           },
           "next_steps": [
             "Complete the overdue review.",
-            "Obtain and verify the missing information.",
-            "Review the payment activity as part of the assessment."
+            "Request the missing information.",
+            "Review the payment activity."
           ]
         }
       },
@@ -802,8 +800,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.005202,
-        "seconds": 9.8,
+        "cost_usd": 0.005152,
+        "seconds": 11.0,
         "report": {
           "summary": [
             {
@@ -813,7 +811,7 @@
               ]
             },
             {
-              "text": "The records show a payment involving a high-risk country, an unusually large payment and missing required information.",
+              "text": "The records show missing required information and payments that merit further review.",
               "evidence": [
                 "E3",
                 "E4",
@@ -824,15 +822,27 @@
           ],
           "findings": [
             {
-              "text": "A payment of £66,421.79 was sent to Country C, which is on the high-risk list, on 2024-11-04.",
+              "text": "The customer sent £66,421.79 to Country C, which is on the high-risk list, on 2024-11-04.",
               "evidence": [
                 "E5"
               ]
             },
             {
-              "text": "An unusually large payment of £315,594.30 was received on 2024-05-28, compared with the customer's average payment of £54,398.55.",
+              "text": "The customer received an unusually large payment of £315,594.30 on 2024-05-28, compared with its average payment of £54,398.55.",
               "evidence": [
                 "E6"
+              ]
+            },
+            {
+              "text": "The records list 3 beneficial owners with ownership of 25%, 30% and 100%.",
+              "evidence": [
+                "E8"
+              ]
+            },
+            {
+              "text": "A beneficial owner has the same name as 14 individual customers, but a name match does not show that they are the same person.",
+              "evidence": [
+                "E9"
               ]
             },
             {
@@ -848,25 +858,13 @@
               ]
             },
             {
-              "text": "The records show 3 beneficial owners with ownership of 25%, 30% and 100%.",
-              "evidence": [
-                "E8"
-              ]
-            },
-            {
-              "text": "A beneficial owner has the same name as 14 individual customers, but a name match does not show that they are the same person.",
-              "evidence": [
-                "E9"
-              ]
-            },
-            {
-              "text": "The records show 25 payments from 2024-01-13 to 2024-12-04, comprising 12 received and 13 sent.",
+              "text": "From 2024-01-13 to 2024-12-04, the records show 12 payments received totalling £877,492.72 and 13 payments sent totalling £482,471.03.",
               "evidence": [
                 "E7"
               ]
             },
             {
-              "text": "The customer's review was not overdue at 2024-12-31.",
+              "text": "The customer review was not overdue at 2024-12-31.",
               "evidence": [
                 "E2"
               ]
@@ -874,7 +872,7 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "Enhanced review is appropriate in light of the payment involving a high-risk country, the unusually large payment and the missing required information.",
+            "text": "Enhanced review is appropriate given the payment involving a high-risk country, the unusually large payment and the missing required information.",
             "evidence": [
               "E3",
               "E4",
@@ -883,10 +881,10 @@
             ]
           },
           "next_steps": [
-            "Obtain the missing postcode and company registration number",
-            "Review the purpose and supporting information for the payments",
-            "Confirm the beneficial ownership details",
-            "Check the name matches without treating them as proof of identity"
+            "Obtain the missing postcode and company registration number [E3, E4]",
+            "Review the purpose and supporting information for the payments [E5, E6, E7]",
+            "Confirm the beneficial ownership records [E8]",
+            "Assess the name matches using appropriate identity information [E9]"
           ]
         }
       },
@@ -896,8 +894,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.004381,
-        "seconds": 8.8,
+        "cost_usd": 0.004291,
+        "seconds": 8.7,
         "report": {
           "summary": [
             {
@@ -907,24 +905,30 @@
               ]
             },
             {
-              "text": "Its review is overdue, and an unusually large payment has been recorded.",
+              "text": "Its review is overdue and required information is missing.",
               "evidence": [
                 "E2",
-                "E4"
+                "E3"
               ]
             }
           ],
           "findings": [
             {
-              "text": "An unusually large payment of £192,528.29 was received on 2024-06-04 under reference TXN-00013477, compared with the customer's average payment of £34,328.52.",
+              "text": "The last review was on 2021-04-01, and the review due on 2022-04-01 was overdue at 2024-12-31.",
+              "evidence": [
+                "E2"
+              ]
+            },
+            {
+              "text": "An unusually large payment of £192,528.29, identified as TXN-00013477, was received on 2024-06-04, compared with the customer's average payment of £34,328.52.",
               "evidence": [
                 "E4"
               ]
             },
             {
-              "text": "The review was due on 2022-04-01 and was overdue at 2024-12-31.",
+              "text": "Between 2024-01-21 and 2024-12-19, the records show 11 payments: 4 received totalling £268,477.68 and 7 sent totalling £109,136.01.",
               "evidence": [
-                "E2"
+                "E5"
               ]
             },
             {
@@ -934,19 +938,13 @@
               ]
             },
             {
-              "text": "The records show 11 payments from 2024-01-21 to 2024-12-19: 4 received, totalling £268,477.68, and 7 sent, totalling £109,136.01.",
-              "evidence": [
-                "E5"
-              ]
-            },
-            {
-              "text": "The records list 3 beneficial owners with ownership of 25%, 100% and 40%.",
+              "text": "The records show 3 beneficial owners with ownership of 25%, 100% and 40%.",
               "evidence": [
                 "E6"
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 13 individual customers, but a name match alone does not establish that they are the same person.",
+              "text": "A beneficial owner has the same name as 13 individual customers, but a name match does not establish that they are the same person.",
               "evidence": [
                 "E7"
               ]
@@ -954,7 +952,7 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "Enhanced review is appropriate given the overdue review, missing postcode and unusually large payment.",
+            "text": "An enhanced review is appropriate given the overdue review, missing information and unusually large payment.",
             "evidence": [
               "E2",
               "E3",
@@ -962,11 +960,11 @@
             ]
           },
           "next_steps": [
-            "Complete the overdue review (E2).",
-            "Obtain the missing postcode (E3).",
-            "Review the large payment and the wider payment pattern (E4, E5).",
-            "Check the recorded beneficial ownership details (E6).",
-            "Assess whether the name matches relate to the beneficial owner (E7)."
+            "Complete the overdue review. (E2)",
+            "Obtain the missing postcode. (E3)",
+            "Review the payment activity and the unusually large payment. (E4, E5)",
+            "Check the recorded ownership details. (E6)",
+            "Check the name matches without assuming they establish identity. (E7)"
           ]
         }
       },
@@ -976,8 +974,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.00443,
-        "seconds": 8.1,
+        "cost_usd": 0.00484,
+        "seconds": 9.5,
         "report": {
           "summary": [
             {
@@ -987,9 +985,10 @@
               ]
             },
             {
-              "text": "The review was not overdue at 2024-12-31.",
+              "text": "The case includes an unusually large payment and a pattern of incoming payments.",
               "evidence": [
-                "E2"
+                "E4",
+                "E5"
               ]
             }
           ],
@@ -1001,9 +1000,21 @@
               ]
             },
             {
-              "text": "The customer received 5 payments of between £9,000 and £9,999.99 from 2024-07-28 to 2024-08-01, totalling £48,183.57.",
+              "text": "Five incoming payments of between £9,000 and £9,999.99, totalling £48,183.57, were received from 2024-07-28 to 2024-08-01.",
               "evidence": [
                 "E4"
+              ]
+            },
+            {
+              "text": "The records show 19 payments from 2024-01-13 to 2024-10-23: 13 received, totalling £325,486.51, and 6 sent, totalling £374,462.25.",
+              "evidence": [
+                "E6"
+              ]
+            },
+            {
+              "text": "A beneficial owner has the same name as 3 individual customers, but a name match does not prove they are the same person.",
+              "evidence": [
+                "E8"
               ]
             },
             {
@@ -1013,15 +1024,15 @@
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 3 individual customers, but a name match does not establish that they are the same person.",
+              "text": "The next review was due on 2025-05-25 and was not overdue at 2024-12-31.",
               "evidence": [
-                "E8"
+                "E2"
               ]
             }
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is recommended in light of the unusually large payment, the incoming payment pattern and the missing information.",
+            "text": "Escalation is appropriate for consideration of the unusually large payment, the incoming payment pattern and the missing information.",
             "evidence": [
               "E3",
               "E4",
@@ -1029,10 +1040,11 @@
             ]
           },
           "next_steps": [
-            "Refer the case for escalation (E3, E4, E5).",
-            "Review the large payment and incoming payment pattern (E4, E5).",
-            "Obtain the missing information (E3).",
-            "Check whether the name matches relate to the same person (E8)."
+            "Check the purpose and supporting documents for the large payment (E5).",
+            "Review the incoming payment pattern and supporting information (E4).",
+            "Obtain the missing postcode (E3).",
+            "Check whether the name matches relate to the beneficial owner (E8).",
+            "Check the current review status (E2)."
           ]
         }
       },
@@ -1042,8 +1054,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.004859,
-        "seconds": 9.7,
+        "cost_usd": 0.004324,
+        "seconds": 8.6,
         "report": {
           "summary": [
             {
@@ -1053,7 +1065,7 @@
               ]
             },
             {
-              "text": "The case matters because the customer review is overdue and required information is missing.",
+              "text": "The review is overdue and required information is missing.",
               "evidence": [
                 "E2",
                 "E3",
@@ -1063,19 +1075,13 @@
           ],
           "findings": [
             {
-              "text": "One payment of £883.33 was received from Country B, which is on the high-risk list.",
+              "text": "A payment of £883.33 was received on 2024-08-20 involving Country B, which is on the high-risk list.",
               "evidence": [
                 "E5"
               ]
             },
             {
-              "text": "From 2024-01-30 to 2024-12-15, the records show 10 payments received totalling £19,003.29 and 9 payments sent totalling £6,306.67.",
-              "evidence": [
-                "E6"
-              ]
-            },
-            {
-              "text": "The customer review was due on 2022-11-09 and was overdue at 2024-12-31.",
+              "text": "The review was due on 2022-11-09 and was overdue at 2024-12-31.",
               "evidence": [
                 "E2"
               ]
@@ -1086,11 +1092,17 @@
                 "E3",
                 "E4"
               ]
+            },
+            {
+              "text": "From 2024-01-30 to 2024-12-15, the records show 10 payments received totalling £19,003.29 and 9 sent totalling £6,306.67.",
+              "evidence": [
+                "E6"
+              ]
             }
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "Enhanced review is appropriate given the payment involving a high-risk country, the overdue review and the missing required information.",
+            "text": "Enhanced review is recommended because the records show a payment involving a high-risk country, an overdue review and missing required information.",
             "evidence": [
               "E2",
               "E3",
@@ -1099,9 +1111,10 @@
             ]
           },
           "next_steps": [
-            "Complete the customer review (E2)",
-            "Obtain the missing required information (E3, E4)",
-            "Examine the payment activity (E5, E6)"
+            "Complete the overdue review",
+            "Request the missing customer information",
+            "Review the payment involving the high-risk country",
+            "Review the payment pattern"
           ]
         }
       },
@@ -1111,8 +1124,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.006066,
-        "seconds": 12.1,
+        "cost_usd": 0.004686,
+        "seconds": 9.2,
         "report": {
           "summary": [
             {
@@ -1122,31 +1135,23 @@
               ]
             },
             {
-              "text": "Its review is overdue, and the records show an unusually large payment and a series of incoming payments.",
+              "text": "The records show 19 payments from 2024-02-22 to 2024-11-29.",
               "evidence": [
-                "E2",
-                "E3",
-                "E4"
+                "E5"
               ]
             }
           ],
           "findings": [
             {
-              "text": "The customer sent an unusually large payment of £385,874.46 on 2024-11-09, compared with its average payment of £37,568.92.",
+              "text": "An unusually large payment of £385,874.46 was sent on 2024-11-09, compared with the customer's average payment of £37,568.92.",
               "evidence": [
                 "E4"
               ]
             },
             {
-              "text": "The customer received 4 payments of between £9,000 and £9,999.99 from 2024-10-27 to 2024-10-30, totalling £36,990.22.",
+              "text": "The company received 4 payments of between £9,000 and £9,999.99 from 2024-10-27 to 2024-10-30, totalling £36,990.22.",
               "evidence": [
                 "E3"
-              ]
-            },
-            {
-              "text": "The records show 19 payments from 2024-02-22 to 2024-11-29: 13 received, totalling £215,152.14, and 6 sent, totalling £498,657.43.",
-              "evidence": [
-                "E5"
               ]
             },
             {
@@ -1156,13 +1161,13 @@
               ]
             },
             {
-              "text": "The records list 2 beneficial owners, with ownership of 100% and 40%.",
+              "text": "The records list 2 beneficial owners with ownership of 100% and 40%.",
               "evidence": [
                 "E6"
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 8 individual customers, but the name match does not establish that they are the same person.",
+              "text": "A beneficial owner has the same name as 8 individual customers, but a name match does not prove they are the same person.",
               "evidence": [
                 "E7"
               ]
@@ -1170,20 +1175,19 @@
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is recommended for review of the overdue customer review and the recorded payment activity.",
+            "text": "Escalation is appropriate for review of the unusually large payment, the incoming payment pattern, the overdue review and the recorded ownership details.",
             "evidence": [
               "E2",
               "E3",
               "E4",
-              "E5"
+              "E6"
             ]
           },
           "next_steps": [
-            "Escalate the case for review (E2, E3, E4, E5)",
-            "Complete the overdue customer review (E2)",
-            "Review the payment activity and request supporting information as needed (E3, E4, E5)",
-            "Confirm the beneficial ownership details (E6)",
-            "Verify whether the name matches relate to the beneficial owner (E7)"
+            "Review the purpose and supporting information for the large payment (E4).",
+            "Review the incoming payments and their supporting information (E3).",
+            "Complete the overdue customer review (E2).",
+            "Clarify the ownership records and check the name matches without assuming they identify the same person (E6, E7)."
           ]
         }
       },
@@ -1193,8 +1197,8 @@
         "fallback": false,
         "action": "request_information",
         "minimum": "request_information",
-        "cost_usd": 0.003885,
-        "seconds": 7.9,
+        "cost_usd": 0.00458,
+        "seconds": 10.4,
         "report": {
           "summary": [
             {
@@ -1204,7 +1208,7 @@
               ]
             },
             {
-              "text": "Its review is overdue and a required company registration number is missing.",
+              "text": "Its review is overdue and its company registration number is missing.",
               "evidence": [
                 "E2",
                 "E3"
@@ -1225,7 +1229,7 @@
               ]
             },
             {
-              "text": "From 2024-01-01 to 2024-12-30, the company received 11 payments totalling £336,033.92 and sent 11 payments totalling £328,563.06.",
+              "text": "From 2024-01-01 to 2024-12-30, the records show 11 payments received totalling £336,033.92 and 11 payments sent totalling £328,563.06.",
               "evidence": [
                 "E4"
               ]
@@ -1245,19 +1249,18 @@
           ],
           "recommended_action": "request_information",
           "reason": {
-            "text": "Information is needed to complete the overdue review and clarify the recorded ownership details.",
+            "text": "Information is needed to complete the overdue review and address the missing company registration number.",
             "evidence": [
               "E2",
-              "E3",
-              "E5"
+              "E3"
             ]
           },
           "next_steps": [
-            "Complete the overdue review (E2).",
-            "Request the company registration number (E3).",
-            "Clarify the beneficial ownership details (E5).",
-            "Review the payment activity (E4).",
-            "Check the name matches without treating them as proof of identity (E6)."
+            "Request the company registration number. (E3)",
+            "Complete the overdue review. (E2)",
+            "Check the recorded beneficial ownership details. (E5)",
+            "Review the payment activity. (E4)",
+            "Check whether the name matches relate to the beneficial owner. (E6)"
           ]
         }
       },
@@ -1267,8 +1270,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.004626,
-        "seconds": 8.8,
+        "cost_usd": 0.003731,
+        "seconds": 7.0,
         "report": {
           "summary": [
             {
@@ -1278,7 +1281,7 @@
               ]
             },
             {
-              "text": "The case matters because the review is overdue, required information is missing, and the records show a series of incoming payments and a payment involving a high-risk country.",
+              "text": "The case includes an overdue review, missing information and payment activity requiring consideration.",
               "evidence": [
                 "E2",
                 "E3",
@@ -1289,13 +1292,13 @@
           ],
           "findings": [
             {
-              "text": "The records show 7 incoming payments of between £9,000 and £9,999.99, totalling £67,010.37, from 2024-04-25 to 2024-05-01.",
+              "text": "Seven incoming payments of between £9,000 and £9,999.99 were received from 2024-04-25 to 2024-05-01, totalling £67,010.37.",
               "evidence": [
                 "E4"
               ]
             },
             {
-              "text": "A payment of £315.85 was sent on 2024-11-13 involving Country C, which is on the high-risk list.",
+              "text": "A payment of £315.85 was sent to Country C, which is on the high-risk list, on 2024-11-13.",
               "evidence": [
                 "E5"
               ]
@@ -1321,20 +1324,20 @@
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is appropriate because the review is overdue, required information is missing, and the payment records merit further examination.",
+            "text": "Escalation is appropriate for consideration of the payment activity alongside the overdue review and missing information.",
             "evidence": [
               "E2",
               "E3",
               "E4",
-              "E5"
+              "E5",
+              "E6"
             ]
           },
           "next_steps": [
-            "Escalate the case for review",
-            "Obtain the missing date of birth",
-            "Complete the overdue customer review",
-            "Examine the purpose and context of the incoming payments",
-            "Review the payment involving the high-risk country"
+            "Escalate the case for review.",
+            "Obtain and verify the customer's date of birth.",
+            "Complete the overdue customer review.",
+            "Review the payment activity and seek an explanation where needed."
           ]
         }
       },
@@ -1344,8 +1347,8 @@
         "fallback": false,
         "action": "request_information",
         "minimum": "request_information",
-        "cost_usd": 0.004378,
-        "seconds": 8.6,
+        "cost_usd": 0.003638,
+        "seconds": 7.1,
         "report": {
           "summary": [
             {
@@ -1355,7 +1358,7 @@
               ]
             },
             {
-              "text": "The customer’s review is overdue and required information is missing.",
+              "text": "The review is overdue and required information is missing.",
               "evidence": [
                 "E2",
                 "E3",
@@ -1371,13 +1374,13 @@
               ]
             },
             {
-              "text": "The required postcode is missing.",
+              "text": "The postcode is missing.",
               "evidence": [
                 "E3"
               ]
             },
             {
-              "text": "The required date of birth is missing.",
+              "text": "The date of birth is missing.",
               "evidence": [
                 "E4"
               ]
@@ -1391,7 +1394,7 @@
           ],
           "recommended_action": "request_information",
           "reason": {
-            "text": "Required information is missing and the customer’s review is overdue.",
+            "text": "Required customer information is missing and the review is overdue.",
             "evidence": [
               "E2",
               "E3",
@@ -1399,9 +1402,8 @@
             ]
           },
           "next_steps": [
-            "Request the customer’s postcode (E3)",
-            "Request the customer’s date of birth (E4)",
-            "Complete the customer review (E2)",
+            "Complete the overdue review (E2)",
+            "Request the missing postcode and date of birth (E3, E4)",
             "Review the payment activity (E5)"
           ]
         }
@@ -1412,8 +1414,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.003908,
-        "seconds": 7.4,
+        "cost_usd": 0.004723,
+        "seconds": 9.6,
         "report": {
           "summary": [
             {
@@ -1423,7 +1425,7 @@
               ]
             },
             {
-              "text": "The case includes a series of incoming payments and a payment involving a high-risk country.",
+              "text": "The records show a cluster of incoming payments and a payment involving a high-risk country.",
               "evidence": [
                 "E3",
                 "E4"
@@ -1432,7 +1434,7 @@
           ],
           "findings": [
             {
-              "text": "Four incoming payments of between £9,000 and £9,999.99, totalling £38,529.17, were received from 2024-04-11 to 2024-04-14.",
+              "text": "Four incoming payments of between £9,000 and £9,999.99 were received from 2024-04-11 to 2024-04-14, totalling £38,529.17.",
               "evidence": [
                 "E3"
               ]
@@ -1450,7 +1452,7 @@
               ]
             },
             {
-              "text": "The customer review was not overdue at 2024-12-31 and the next review was due on 2026-09-20.",
+              "text": "The review was due on 2026-09-20 and was not overdue at 2024-12-31.",
               "evidence": [
                 "E2"
               ]
@@ -1458,16 +1460,17 @@
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is recommended for review of the incoming payment pattern and the payment involving a high-risk country.",
+            "text": "Escalation allows further consideration of the incoming payment pattern and the payment involving a high-risk country.",
             "evidence": [
               "E3",
               "E4"
             ]
           },
           "next_steps": [
-            "Review the source and purpose of the incoming payments",
-            "Review the circumstances of the payment involving the high-risk country",
-            "Refer the case to the appropriate escalation team"
+            "Review the incoming payment pattern (E3)",
+            "Review the payment involving the high-risk country (E4)",
+            "Confirm the current review status (E2)",
+            "Obtain any information needed to understand the payments (E3, E4)"
           ]
         }
       },
@@ -1477,8 +1480,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.003689,
-        "seconds": 7.2,
+        "cost_usd": 0.003749,
+        "seconds": 9.8,
         "report": {
           "summary": [
             {
@@ -1488,15 +1491,16 @@
               ]
             },
             {
-              "text": "The review was overdue at 2024-12-31.",
+              "text": "The review is overdue and required information is missing.",
               "evidence": [
-                "E2"
+                "E2",
+                "E3"
               ]
             }
           ],
           "findings": [
             {
-              "text": "The records show a payment of £252.12 received from Country A, which is on the high-risk list.",
+              "text": "The customer received £252.12 in one payment involving Country A, which is on the high-risk list.",
               "evidence": [
                 "E4"
               ]
@@ -1514,7 +1518,7 @@
               ]
             },
             {
-              "text": "From 2024-02-12 to 2024-12-16, the records show 11 payments received totalling £9,142.49 and 13 payments sent totalling £7,224.76.",
+              "text": "From 2024-02-12 to 2024-12-16, the records show 24 payments: 11 received totalling £9,142.49 and 13 sent totalling £7,224.76.",
               "evidence": [
                 "E5"
               ]
@@ -1522,18 +1526,18 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "An enhanced review is appropriate given the High risk rating, overdue review and payment involving a country on the high-risk list.",
+            "text": "Enhanced review is appropriate because the review is overdue, required information is missing and a payment involved a country on the high-risk list.",
             "evidence": [
-              "E1",
               "E2",
+              "E3",
               "E4"
             ]
           },
           "next_steps": [
-            "Check the review status (E2).",
-            "Obtain the missing postcode (E3).",
+            "Complete the overdue review (E2).",
+            "Obtain the missing information (E3).",
             "Review the payment involving the high-risk country (E4).",
-            "Review the payment pattern (E5)."
+            "Review the recorded payment activity (E5)."
           ]
         }
       },
@@ -1543,8 +1547,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.005303,
-        "seconds": 10.2,
+        "cost_usd": 0.004668,
+        "seconds": 9.1,
         "report": {
           "summary": [
             {
@@ -1554,7 +1558,7 @@
               ]
             },
             {
-              "text": "Its review is overdue, required information is missing and the records show payments requiring further review.",
+              "text": "The review is overdue, required information is missing and the records show payments that merit review.",
               "evidence": [
                 "E2",
                 "E3",
@@ -1565,129 +1569,45 @@
           ],
           "findings": [
             {
-              "text": "The records show a payment of £15,524.46 sent to Country C, which is on the high-risk list.",
+              "text": "One payment totalling £15,524.46 was sent to Country C, which is on the high-risk list.",
               "evidence": [
                 "E4"
               ]
             },
             {
-              "text": "An unusually large payment of £165,163.80 was received, compared with the customer's average payment of £31,999.79.",
+              "text": "An unusually large payment of £165,163.80 was received on 2024-11-23, compared with the customer's average payment of £31,999.79.",
               "evidence": [
                 "E5"
               ]
             },
             {
-              "text": "The review due on 2023-08-27 was overdue at 2024-12-31.",
-              "evidence": [
-                "E2"
-              ]
-            },
-            {
-              "text": "The company registration number is missing.",
-              "evidence": [
-                "E3"
-              ]
-            },
-            {
-              "text": "The records show 17 payments from 2024-01-18 to 2024-11-23: 14 received, totalling £509,117.40, and 3 sent, totalling £34,879.05.",
+              "text": "The records show 17 payments from 2024-01-18 to 2024-11-23: 14 received totalling £509,117.40 and 3 sent totalling £34,879.05.",
               "evidence": [
                 "E6"
               ]
             },
             {
-              "text": "The records show 3 beneficial owners with ownership recorded as 50%, 30% and 50%.",
+              "text": "The review was due on 2023-08-27 and was overdue at 2024-12-31.",
+              "evidence": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The required company registration number is missing.",
+              "evidence": [
+                "E3"
+              ]
+            },
+            {
+              "text": "Three beneficial owners are recorded with ownership of 50%, 30% and 50%.",
               "evidence": [
                 "E7"
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 11 individual customers, but a name match alone does not show that they are the same person.",
+              "text": "A beneficial owner shares a name with 11 individual customers, but a name match does not establish that they are the same person.",
               "evidence": [
                 "E8"
-              ]
-            }
-          ],
-          "recommended_action": "enhanced_review",
-          "reason": {
-            "text": "An enhanced review is warranted in light of the overdue review, missing information and payment records.",
-            "evidence": [
-              "E2",
-              "E3",
-              "E4",
-              "E5",
-              "E6"
-            ]
-          },
-          "next_steps": [
-            "Complete the overdue review (E2).",
-            "Obtain the company registration number (E3).",
-            "Review the payment pattern and seek an explanation for the large payment and the payment involving the high-risk country (E4, E5, E6).",
-            "Verify the beneficial ownership details and assess the name match without treating it as proof of identity (E7, E8)."
-          ]
-        }
-      },
-      {
-        "customer_id": "CUS-001587",
-        "first_problems": [],
-        "fallback": false,
-        "action": "enhanced_review",
-        "minimum": "enhanced_review",
-        "cost_usd": 0.005545,
-        "seconds": 10.9,
-        "report": {
-          "summary": [
-            {
-              "text": "The customer is a company with a Low risk rating.",
-              "evidence": [
-                "E1"
-              ]
-            },
-            {
-              "text": "Its review is overdue, required information is missing and the records include a high-risk country payment and an unusually large payment.",
-              "evidence": [
-                "E2",
-                "E3",
-                "E4",
-                "E5",
-                "E6"
-              ]
-            }
-          ],
-          "findings": [
-            {
-              "text": "The customer received £22,367.90 from Country B, which is on the high-risk list.",
-              "evidence": [
-                "E5"
-              ]
-            },
-            {
-              "text": "An unusually large payment of £273,535.91 was sent, compared with the customer's average payment of £43,641.15.",
-              "evidence": [
-                "E6"
-              ]
-            },
-            {
-              "text": "The required beneficial owner information is missing.",
-              "evidence": [
-                "E4"
-              ]
-            },
-            {
-              "text": "The customer review was due on 2023-12-03 and was overdue at 2024-12-31.",
-              "evidence": [
-                "E2"
-              ]
-            },
-            {
-              "text": "The required postcode is missing.",
-              "evidence": [
-                "E3"
-              ]
-            },
-            {
-              "text": "The records show 22 payments from 2024-01-03 to 2024-12-18, comprising 13 received and 9 sent.",
-              "evidence": [
-                "E7"
               ]
             }
           ],
@@ -1703,21 +1623,22 @@
             ]
           },
           "next_steps": [
-            "Complete the overdue customer review (E2)",
-            "Obtain the missing postcode and beneficial owner information (E3, E4)",
-            "Review the high-risk country payment and its supporting documents (E5)",
-            "Review the unusually large payment and the wider payment pattern (E6, E7)"
+            "Complete the overdue review and obtain the company registration number. (E2, E3)",
+            "Review the high-risk country payment and the unusually large payment. (E4, E5)",
+            "Review the customer's payment activity. (E6)",
+            "Verify the beneficial ownership records. (E7)",
+            "Check whether the name matches relate to the same person. (E8)"
           ]
         }
       },
       {
-        "customer_id": "CUS-000331",
+        "customer_id": "CUS-001587",
         "first_problems": [],
         "fallback": false,
-        "action": "escalate",
-        "minimum": "escalate",
-        "cost_usd": 0.004907,
-        "seconds": 9.5,
+        "action": "enhanced_review",
+        "minimum": "enhanced_review",
+        "cost_usd": 0.00435,
+        "seconds": 8.5,
         "report": {
           "summary": [
             {
@@ -1727,7 +1648,91 @@
               ]
             },
             {
-              "text": "The case includes a pattern of incoming payments and a payment involving a high-risk country.",
+              "text": "The case needs review because the customer review is overdue, required information is missing and the records show payments requiring further examination.",
+              "evidence": [
+                "E2",
+                "E3",
+                "E4",
+                "E5",
+                "E6"
+              ]
+            }
+          ],
+          "findings": [
+            {
+              "text": "The customer received £22,367.90 from Country B, which is on the high-risk list, in payment TXN-00022193 on 2024-11-30.",
+              "evidence": [
+                "E5"
+              ]
+            },
+            {
+              "text": "An unusually large payment of £273,535.91 was sent on 2024-12-04 as TXN-00022190, compared with the customer's average payment of £43,641.15.",
+              "evidence": [
+                "E6"
+              ]
+            },
+            {
+              "text": "The customer review was due on 2023-12-03 and was overdue at 2024-12-31.",
+              "evidence": [
+                "E2"
+              ]
+            },
+            {
+              "text": "Required beneficial owner information is missing.",
+              "evidence": [
+                "E4"
+              ]
+            },
+            {
+              "text": "The required postcode is missing.",
+              "evidence": [
+                "E3"
+              ]
+            },
+            {
+              "text": "From 2024-01-03 to 2024-12-18, the records show 13 payments received totalling £504,648.72 and 9 payments sent totalling £455,456.51.",
+              "evidence": [
+                "E7"
+              ]
+            }
+          ],
+          "recommended_action": "enhanced_review",
+          "reason": {
+            "text": "Enhanced review is appropriate because the review is overdue, required information is missing and the payment records include a high-risk country payment and an unusually large payment.",
+            "evidence": [
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ]
+          },
+          "next_steps": [
+            "Complete the overdue customer review",
+            "Obtain the missing postcode and beneficial owner information",
+            "Examine the purpose and supporting records for the high-risk country payment",
+            "Examine the unusually large payment and the wider payment pattern"
+          ]
+        }
+      },
+      {
+        "customer_id": "CUS-000331",
+        "first_problems": [],
+        "fallback": false,
+        "action": "escalate",
+        "minimum": "escalate",
+        "cost_usd": 0.005347,
+        "seconds": 11.5,
+        "report": {
+          "summary": [
+            {
+              "text": "The customer is a company with a Low risk rating.",
+              "evidence": [
+                "E1"
+              ]
+            },
+            {
+              "text": "The records show a cluster of incoming payments and a payment involving a high-risk country.",
               "evidence": [
                 "E3",
                 "E4"
@@ -1736,15 +1741,15 @@
           ],
           "findings": [
             {
-              "text": "One payment of £36,604.91 was sent involving Country B, which is on the high-risk list.",
-              "evidence": [
-                "E4"
-              ]
-            },
-            {
               "text": "Five incoming payments of between £9,000 and £9,999.99, totalling £46,244.36, were received from 2024-10-29 to 2024-11-02.",
               "evidence": [
                 "E3"
+              ]
+            },
+            {
+              "text": "A payment of £36,604.91 was sent on 2024-02-08 involving Country B, which is on the high-risk list.",
+              "evidence": [
+                "E4"
               ]
             },
             {
@@ -1754,19 +1759,19 @@
               ]
             },
             {
-              "text": "The records list 2 beneficial owners with ownership of 25% and 100%, so the ownership details need clarification.",
+              "text": "The records list 2 beneficial owners, with ownership of 25% and 100%.",
               "evidence": [
                 "E6"
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 6 individual customers, but a name match alone does not show they are the same person.",
+              "text": "A beneficial owner has the same name as 6 individual customers, but a name match does not show that they are the same person.",
               "evidence": [
                 "E7"
               ]
             },
             {
-              "text": "The customer's review was not overdue at 2024-12-31 and the next review was due on 2027-03-02.",
+              "text": "The review was not overdue at 2024-12-31, with the next review due on 2027-03-02.",
               "evidence": [
                 "E2"
               ]
@@ -1774,7 +1779,7 @@
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is appropriate for review of the payment pattern, the payment involving a high-risk country and the ownership records.",
+            "text": "Escalation allows further review of the payment pattern, the payment involving a high-risk country and the recorded ownership.",
             "evidence": [
               "E3",
               "E4",
@@ -1782,10 +1787,11 @@
             ]
           },
           "next_steps": [
-            "Review the incoming payment pattern and supporting information. [E3, E5]",
-            "Review the purpose and supporting information for the payment involving the high-risk country. [E4]",
-            "Clarify the beneficial ownership records. [E6]",
-            "Check the name matches without treating them as proof of identity. [E7]"
+            "Review the incoming payment pattern and seek an explanation of its purpose (E3, E5).",
+            "Review the payment involving the high-risk country (E4).",
+            "Clarify the recorded beneficial ownership (E6).",
+            "Check the name matches without assuming they identify the same person (E7).",
+            "Escalate the case for further review (E3, E4, E6)."
           ]
         }
       },
@@ -1795,8 +1801,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.003811,
-        "seconds": 7.6,
+        "cost_usd": 0.003901,
+        "seconds": 7.9,
         "report": {
           "summary": [
             {
@@ -1816,25 +1822,25 @@
           ],
           "findings": [
             {
-              "text": "An unusually large payment of £15,197.46 was received on 2024-07-11 under reference TXN-00002336, compared with the customer's average payment of £1,966.17.",
+              "text": "The records show an unusually large payment of £15,197.46 received on 2024-07-11, compared with the customer's average payment of £1,966.17.",
               "evidence": [
                 "E4"
               ]
             },
             {
-              "text": "The review due on 2024-11-18 was overdue at 2024-12-31.",
+              "text": "The review was due on 2024-11-18 and was overdue at 2024-12-31.",
               "evidence": [
                 "E2"
               ]
             },
             {
-              "text": "The customer's postcode is missing from the required information.",
+              "text": "The required postcode is missing.",
               "evidence": [
                 "E3"
               ]
             },
             {
-              "text": "From 2024-01-02 to 2024-12-16, the records show 16 payments: 8 received totalling £18,310.07 and 8 sent totalling £13,148.72.",
+              "text": "From 2024-01-02 to 2024-12-16, the records show 8 payments received totalling £18,310.07 and 8 payments sent totalling £13,148.72.",
               "evidence": [
                 "E5"
               ]
@@ -1842,7 +1848,7 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "An enhanced review is appropriate because the review is overdue, required information is missing and an unusually large payment was received.",
+            "text": "Enhanced review is appropriate given the overdue review, missing postcode and unusually large payment.",
             "evidence": [
               "E2",
               "E3",
@@ -1850,10 +1856,10 @@
             ]
           },
           "next_steps": [
-            "Complete the overdue review (E2).",
-            "Obtain the missing postcode (E3).",
-            "Review the unusually large payment and its context (E4).",
-            "Review the overall payment activity (E5)."
+            "Complete the overdue review [E2]",
+            "Obtain the missing postcode [E3]",
+            "Review the unusually large payment and its context [E4]",
+            "Review the payment pattern [E5]"
           ]
         }
       },
@@ -1863,8 +1869,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.004655,
-        "seconds": 8.6,
+        "cost_usd": 0.00569,
+        "seconds": 11.9,
         "report": {
           "summary": [
             {
@@ -1874,7 +1880,7 @@
               ]
             },
             {
-              "text": "Its review is overdue and the records show a payment involving a high-risk country and a pattern of incoming payments.",
+              "text": "Its review is overdue and the records show payments involving a high-risk country and a series of incoming payments.",
               "evidence": [
                 "E2",
                 "E3",
@@ -1890,7 +1896,7 @@
               ]
             },
             {
-              "text": "The company received 8 payments of between £9,000 and £9,999.99 from 2024-01-10 to 2024-01-17, totalling £76,583.43.",
+              "text": "The records show 8 incoming payments of between £9,000 and £9,999.99, totalling £76,583.43, from 2024-01-10 to 2024-01-17.",
               "evidence": [
                 "E3"
               ]
@@ -1902,7 +1908,7 @@
               ]
             },
             {
-              "text": "From 2024-01-10 to 2024-11-27, the records show 10 payments received totalling £97,073.19 and 3 payments sent totalling £93,492.06.",
+              "text": "The records show 13 payments from 2024-01-10 to 2024-11-27: 10 received, totalling £97,073.19, and 3 sent, totalling £93,492.06.",
               "evidence": [
                 "E5"
               ]
@@ -1914,7 +1920,7 @@
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 6 individual customers, but this name match does not show that they are the same person.",
+              "text": "A beneficial owner has the same name as 6 individual customers, but the name match does not establish that they are the same person.",
               "evidence": [
                 "E7"
               ]
@@ -1922,7 +1928,7 @@
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is warranted for the overdue review, the pattern of incoming payments and the payment involving a high-risk country.",
+            "text": "Escalation is appropriate in view of the overdue review, the payment involving a high-risk country and the incoming payment pattern.",
             "evidence": [
               "E2",
               "E3",
@@ -1930,11 +1936,10 @@
             ]
           },
           "next_steps": [
-            "Complete the overdue customer review",
-            "Review the purpose and background of the payments",
-            "Confirm the beneficial ownership information",
-            "Check the name match using reliable identity information",
-            "Refer the case through the bank's escalation process"
+            "Escalate the case for review (E2, E3, E4).",
+            "Complete the overdue customer review (E2).",
+            "Check the purpose and background of the payments (E3, E4, E5).",
+            "Verify the beneficial ownership records and assess the name match (E6, E7)."
           ]
         }
       },
@@ -1944,8 +1949,8 @@
         "fallback": false,
         "action": "request_information",
         "minimum": "request_information",
-        "cost_usd": 0.004442,
-        "seconds": 8.8,
+        "cost_usd": 0.003877,
+        "seconds": 8.4,
         "report": {
           "summary": [
             {
@@ -1955,7 +1960,7 @@
               ]
             },
             {
-              "text": "Its review is overdue and its company registration number is missing.",
+              "text": "Its review is overdue and a required company registration number is missing.",
               "evidence": [
                 "E2",
                 "E3"
@@ -1964,25 +1969,25 @@
           ],
           "findings": [
             {
-              "text": "The review was due on 2024-08-19 and was overdue at 2024-12-31.",
-              "evidence": [
-                "E2"
-              ]
-            },
-            {
               "text": "The required company registration number is missing.",
               "evidence": [
                 "E3"
               ]
             },
             {
-              "text": "From 2024-01-03 to 2024-12-10, the records show 11 payments received totalling £804,774.58 and 12 payments sent totalling £415,486.53.",
+              "text": "The review was due on 2024-08-19 and was overdue at 2024-12-31.",
+              "evidence": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The records show 11 payments received totalling £804,774.58 and 12 payments sent totalling £415,486.53 between 2024-01-03 and 2024-12-10.",
               "evidence": [
                 "E4"
               ]
             },
             {
-              "text": "A beneficial owner has the same name as 4 individual customers, but a name match does not prove they are the same person.",
+              "text": "A beneficial owner has the same name as 4 individual customers, but the name match does not show that they are the same person.",
               "evidence": [
                 "E6"
               ]
@@ -1990,17 +1995,17 @@
           ],
           "recommended_action": "request_information",
           "reason": {
-            "text": "Information is needed to address the missing registration number and support the overdue review.",
+            "text": "Information is needed to address the missing registration number and complete the overdue review.",
             "evidence": [
               "E2",
               "E3"
             ]
           },
           "next_steps": [
-            "Request the company registration number (E3)",
-            "Complete the overdue review (E2)",
-            "Review the payment activity (E4)",
-            "Check the identities associated with the name matches (E6)"
+            "Obtain and verify the company registration number.",
+            "Complete the customer review.",
+            "Review the payment activity against the customer's expected activity.",
+            "Check whether the name matches relate to the same person."
           ]
         }
       },
@@ -2010,8 +2015,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.004768,
-        "seconds": 9.1,
+        "cost_usd": 0.004483,
+        "seconds": 8.5,
         "report": {
           "summary": [
             {
@@ -2021,16 +2026,23 @@
               ]
             },
             {
-              "text": "The case includes an overdue review and a pattern of incoming payments.",
+              "text": "The review is overdue, and the records show a pattern of incoming payments and a payment involving a high-risk country.",
               "evidence": [
                 "E2",
-                "E3"
+                "E3",
+                "E4"
               ]
             }
           ],
           "findings": [
             {
-              "text": "The records show 8 incoming payments of between £9,000 and £9,999.99 from 2024-11-15 to 2024-11-22, totalling £76,313.07.",
+              "text": "The review was due on 2024-01-16 and was overdue at 2024-12-31.",
+              "evidence": [
+                "E2"
+              ]
+            },
+            {
+              "text": "The customer received 8 payments of between £9,000 and £9,999.99 from 2024-11-15 to 2024-11-22, totalling £76,313.07, with at least 4 falling within 7 days.",
               "evidence": [
                 "E3"
               ]
@@ -2042,21 +2054,15 @@
               ]
             },
             {
-              "text": "The records show 26 payments from 2024-01-23 to 2024-12-11: 16 received, totalling £85,827.00, and 10 sent, totalling £11,459.47.",
+              "text": "The records show 26 payments from 2024-01-23 to 2024-12-11: 16 received totalling £85,827.00 and 10 sent totalling £11,459.47.",
               "evidence": [
                 "E5"
-              ]
-            },
-            {
-              "text": "The customer's review was due on 2024-01-16 and was overdue at 2024-12-31.",
-              "evidence": [
-                "E2"
               ]
             }
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "Escalation is appropriate for consideration of the overdue review, incoming payment pattern and payment involving a high-risk country.",
+            "text": "Escalation is recommended in light of the overdue review, the incoming payment pattern and the payment involving a high-risk country.",
             "evidence": [
               "E2",
               "E3",
@@ -2064,10 +2070,10 @@
             ]
           },
           "next_steps": [
-            "Review the incoming payment pattern (E3)",
-            "Review the payment involving Country B (E4)",
-            "Review the wider transaction history (E5)",
-            "Arrange the overdue customer review (E2)"
+            "Complete the overdue customer review (E2).",
+            "Review the purpose and source of the incoming payments (E3, E5).",
+            "Review the purpose and details of the payment involving the high-risk country (E4).",
+            "Refer the case for escalation (E2, E3, E4)."
           ]
         }
       },
@@ -2077,8 +2083,8 @@
         "fallback": false,
         "action": "request_information",
         "minimum": "request_information",
-        "cost_usd": 0.003003,
-        "seconds": 5.9,
+        "cost_usd": 0.002873,
+        "seconds": 5.6,
         "report": {
           "summary": [
             {
@@ -2088,7 +2094,7 @@
               ]
             },
             {
-              "text": "The review is overdue and required customer information is missing.",
+              "text": "The customer's review is overdue and required information is missing.",
               "evidence": [
                 "E2",
                 "E3",
@@ -2104,15 +2110,15 @@
               ]
             },
             {
-              "text": "The customer's date of birth is missing.",
+              "text": "The required postcode is missing.",
               "evidence": [
-                "E4"
+                "E3"
               ]
             },
             {
-              "text": "The customer's postcode is missing.",
+              "text": "The required date of birth is missing.",
               "evidence": [
-                "E3"
+                "E4"
               ]
             },
             {
@@ -2124,7 +2130,7 @@
           ],
           "recommended_action": "request_information",
           "reason": {
-            "text": "Required customer information is missing and the review is overdue.",
+            "text": "Request the missing information and complete the overdue review.",
             "evidence": [
               "E2",
               "E3",
@@ -2132,9 +2138,9 @@
             ]
           },
           "next_steps": [
-            "Request the missing customer information.",
-            "Complete the overdue review.",
-            "Check the payment activity as part of the review."
+            "Request the missing postcode and date of birth.",
+            "Complete the overdue customer review.",
+            "Review the payment activity."
           ]
         }
       },
@@ -2144,8 +2150,8 @@
         "fallback": false,
         "action": "escalate",
         "minimum": "escalate",
-        "cost_usd": 0.003865,
-        "seconds": 7.3,
+        "cost_usd": 0.00464,
+        "seconds": 10.1,
         "report": {
           "summary": [
             {
@@ -2155,22 +2161,22 @@
               ]
             },
             {
-              "text": "The review was not overdue at 2024-12-31, but required information is missing.",
+              "text": "The case matters because required information is missing and the records show a group of incoming payments over a short period.",
               "evidence": [
-                "E2",
-                "E3"
+                "E3",
+                "E4"
               ]
             }
           ],
           "findings": [
             {
-              "text": "Five incoming payments of between £9,000 and £9,999.99 were received from 2024-11-15 to 2024-11-19, totalling £48,190.76.",
+              "text": "The customer received 5 incoming payments totalling £48,190.76 between 2024-11-15 and 2024-11-19, each between £9,000 and £9,999.99.",
               "evidence": [
                 "E4"
               ]
             },
             {
-              "text": "The customer's date of birth is missing.",
+              "text": "The customer's date of birth is missing from the required information.",
               "evidence": [
                 "E3"
               ]
@@ -2180,21 +2186,27 @@
               "evidence": [
                 "E5"
               ]
+            },
+            {
+              "text": "The review was due on 2025-07-29 and was not overdue at 2024-12-31.",
+              "evidence": [
+                "E2"
+              ]
             }
           ],
           "recommended_action": "escalate",
           "reason": {
-            "text": "The missing required information and recorded payment patterns warrant escalation for assessment.",
+            "text": "Escalation is appropriate for consideration of the incoming payment pattern alongside the missing required information.",
             "evidence": [
               "E3",
-              "E4",
-              "E5"
+              "E4"
             ]
           },
           "next_steps": [
+            "Refer the case for escalation (E3, E4).",
             "Obtain the missing date of birth (E3).",
-            "Review the payments and their context (E4, E5).",
-            "Refer the case for escalation (E3, E4, E5)."
+            "Review the incoming payment pattern and overall payment activity (E4, E5).",
+            "Check the customer's review status (E2)."
           ]
         }
       },
@@ -2204,8 +2216,8 @@
         "fallback": false,
         "action": "enhanced_review",
         "minimum": "enhanced_review",
-        "cost_usd": 0.003328,
-        "seconds": 6.3,
+        "cost_usd": 0.002808,
+        "seconds": 5.3,
         "report": {
           "summary": [
             {
@@ -2215,7 +2227,7 @@
               ]
             },
             {
-              "text": "The customer's review is overdue and required information is missing.",
+              "text": "The review is overdue and required customer information is missing.",
               "evidence": [
                 "E2",
                 "E3",
@@ -2251,7 +2263,7 @@
           ],
           "recommended_action": "enhanced_review",
           "reason": {
-            "text": "An enhanced review is appropriate because the customer has a High risk rating, the review is overdue and required information is missing.",
+            "text": "Enhanced review is appropriate given the High risk rating, overdue review and missing required information.",
             "evidence": [
               "E1",
               "E2",
@@ -2260,9 +2272,9 @@
             ]
           },
           "next_steps": [
-            "Complete the overdue review (E2).",
-            "Request the missing postcode and date of birth (E3, E4).",
-            "Review the payment pattern (E5)."
+            "Complete the overdue customer review.",
+            "Request the missing customer information.",
+            "Review the payment activity against the customer profile."
           ]
         }
       }
@@ -2271,21 +2283,16 @@
       {
         "customer_id": "CUS-000068",
         "question": "What was the total received?",
-        "correct": true,
-        "problems": [],
+        "correct": false,
+        "problems": [
+          "answer 1: 16 is not in the cited evidence"
+        ],
         "searches": 0,
         "answer": {
-          "answered": true,
-          "statements": [
-            {
-              "text": "The total received was £187,542.05.",
-              "evidence": [
-                "E7"
-              ]
-            }
-          ]
+          "answered": false,
+          "statements": []
         },
-        "cost_usd": 0.001558
+        "cost_usd": 0.002498
       },
       {
         "customer_id": "CUS-000068",
@@ -2304,7 +2311,7 @@
             }
           ]
         },
-        "cost_usd": 0.003254
+        "cost_usd": 0.003764
       },
       {
         "customer_id": "CUS-000068",
@@ -2323,19 +2330,19 @@
             }
           ]
         },
-        "cost_usd": 0.003155
+        "cost_usd": 0.003665
       },
       {
         "customer_id": "CUS-000068",
         "question": "What is the customer's occupation?",
         "correct": true,
         "problems": [],
-        "searches": 2,
+        "searches": 0,
         "answer": {
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.004791
+        "cost_usd": 0.001903
       },
       {
         "customer_id": "CUS-000068",
@@ -2347,7 +2354,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001589
+        "cost_usd": 0.001844
       },
       {
         "customer_id": "CUS-000068",
@@ -2359,7 +2366,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001497
+        "cost_usd": 0.001777
       },
       {
         "customer_id": "CUS-000883",
@@ -2378,7 +2385,7 @@
             }
           ]
         },
-        "cost_usd": 0.001452
+        "cost_usd": 0.001817
       },
       {
         "customer_id": "CUS-000883",
@@ -2390,14 +2397,14 @@
           "answered": true,
           "statements": [
             {
-              "text": "The customer received 10 payments of at least £1,000, totalling £477,785.41.",
+              "text": "There were 10 payments received of at least £1,000, totalling £477,785.41.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.003382
+        "cost_usd": 0.0038919999999999996
       },
       {
         "customer_id": "CUS-000883",
@@ -2409,26 +2416,26 @@
           "answered": true,
           "statements": [
             {
-              "text": "October 2024 had the highest total of payments received or sent, at £315,439.29.",
+              "text": "October 2024 had the highest payment total, at £315,439.29.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.003163
+        "cost_usd": 0.003659
       },
       {
         "customer_id": "CUS-000883",
         "question": "What is the customer's occupation?",
         "correct": true,
         "problems": [],
-        "searches": 1,
+        "searches": 0,
         "answer": {
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.0039109999999999995
+        "cost_usd": 0.001987
       },
       {
         "customer_id": "CUS-000883",
@@ -2440,7 +2447,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001633
+        "cost_usd": 0.001893
       },
       {
         "customer_id": "CUS-000883",
@@ -2452,26 +2459,21 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001526
+        "cost_usd": 0.001756
       },
       {
         "customer_id": "CUS-000298",
         "question": "What was the total received?",
-        "correct": true,
-        "problems": [],
+        "correct": false,
+        "problems": [
+          "answer 1: 1 is not in the cited evidence"
+        ],
         "searches": 0,
         "answer": {
-          "answered": true,
-          "statements": [
-            {
-              "text": "The total received was £460,833.04 across 20 payments from 2024-01-01 to 2024-12-07.",
-              "evidence": [
-                "E6"
-              ]
-            }
-          ]
+          "answered": false,
+          "statements": []
         },
-        "cost_usd": 0.001805
+        "cost_usd": 0.00206
       },
       {
         "customer_id": "CUS-000298",
@@ -2490,7 +2492,7 @@
             }
           ]
         },
-        "cost_usd": 0.004026
+        "cost_usd": 0.004416
       },
       {
         "customer_id": "CUS-000298",
@@ -2502,14 +2504,14 @@
           "answered": true,
           "statements": [
             {
-              "text": "June 2024 had the highest total of payments received and sent, at £270,225.87.",
+              "text": "June 2024 had the highest total of payments received or sent, at £270,225.87.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.003489
+        "cost_usd": 0.004005
       },
       {
         "customer_id": "CUS-000298",
@@ -2521,7 +2523,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.00176
+        "cost_usd": 0.002075
       },
       {
         "customer_id": "CUS-000298",
@@ -2533,7 +2535,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.004013
+        "cost_usd": 0.004727
       },
       {
         "customer_id": "CUS-000298",
@@ -2545,7 +2547,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001749
+        "cost_usd": 0.001999
       },
       {
         "customer_id": "CUS-000142",
@@ -2564,7 +2566,7 @@
             }
           ]
         },
-        "cost_usd": 0.001443
+        "cost_usd": 0.001578
       },
       {
         "customer_id": "CUS-000142",
@@ -2576,14 +2578,14 @@
           "answered": true,
           "statements": [
             {
-              "text": "The customer received 2 payments of at least £1,000, totalling £3,671.01.",
+              "text": "2 payments of at least £1,000 were received, totalling £3,671.01.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.002916
+        "cost_usd": 0.0034159999999999998
       },
       {
         "customer_id": "CUS-000142",
@@ -2595,26 +2597,26 @@
           "answered": true,
           "statements": [
             {
-              "text": "December 2024 had the highest total, at £3,475.57.",
+              "text": "December 2024 had the highest total of payments, at £3,475.57.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.0028840000000000003
+        "cost_usd": 0.003404
       },
       {
         "customer_id": "CUS-000142",
         "question": "What is the customer's occupation?",
         "correct": true,
         "problems": [],
-        "searches": 1,
+        "searches": 0,
         "answer": {
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.004224
+        "cost_usd": 0.001983
       },
       {
         "customer_id": "CUS-000142",
@@ -2626,7 +2628,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001479
+        "cost_usd": 0.001679
       },
       {
         "customer_id": "CUS-000142",
@@ -2638,7 +2640,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001412
+        "cost_usd": 0.001712
       },
       {
         "customer_id": "CUS-000580",
@@ -2650,14 +2652,14 @@
           "answered": true,
           "statements": [
             {
-              "text": "The total received was £171,250.87.",
+              "text": "The total received was £171,250.87 across 9 payments from 2024-02-19 to 2024-09-14.",
               "evidence": [
                 "E7"
               ]
             }
           ]
         },
-        "cost_usd": 0.001618
+        "cost_usd": 0.002088
       },
       {
         "customer_id": "CUS-000580",
@@ -2669,14 +2671,14 @@
           "answered": true,
           "statements": [
             {
-              "text": "The customer received 9 payments of at least £1,000, totalling £171,250.87.",
+              "text": "The customer received 9 payments of at least £1,000.00, totalling £171,250.87.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.0035989999999999998
+        "cost_usd": 0.004017
       },
       {
         "customer_id": "CUS-000580",
@@ -2688,26 +2690,26 @@
           "answered": true,
           "statements": [
             {
-              "text": "July 2024 had the highest total of payments received or sent, at £109,134.70.",
+              "text": "July 2024 had the highest total, at £109,134.70.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.003287
+        "cost_usd": 0.0037600000000000003
       },
       {
         "customer_id": "CUS-000580",
         "question": "What is the customer's occupation?",
         "correct": true,
         "problems": [],
-        "searches": 2,
+        "searches": 0,
         "answer": {
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.004344000000000001
+        "cost_usd": 0.001908
       },
       {
         "customer_id": "CUS-000580",
@@ -2719,7 +2721,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.003657
+        "cost_usd": 0.004431
       },
       {
         "customer_id": "CUS-000580",
@@ -2731,7 +2733,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001702
+        "cost_usd": 0.001862
       },
       {
         "customer_id": "CUS-001705",
@@ -2750,7 +2752,7 @@
             }
           ]
         },
-        "cost_usd": 0.001316
+        "cost_usd": 0.001571
       },
       {
         "customer_id": "CUS-001705",
@@ -2762,14 +2764,14 @@
           "answered": true,
           "statements": [
             {
-              "text": "4 payments of at least £1,000 were received, totalling £54,490.47.",
+              "text": "There were 4 payments received of at least £1,000, totalling £54,490.47.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.002942
+        "cost_usd": 0.003462
       },
       {
         "customer_id": "CUS-001705",
@@ -2781,14 +2783,14 @@
           "answered": true,
           "statements": [
             {
-              "text": "June 2024 had the highest total of payments received or sent, at £142,288.41.",
+              "text": "June 2024 had the highest total of payments, at £142,288.41.",
               "evidence": [
                 "T1"
               ]
             }
           ]
         },
-        "cost_usd": 0.0028989999999999997
+        "cost_usd": 0.0033699999999999997
       },
       {
         "customer_id": "CUS-001705",
@@ -2800,7 +2802,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001486
+        "cost_usd": 0.001906
       },
       {
         "customer_id": "CUS-001705",
@@ -2812,7 +2814,7 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.001357
+        "cost_usd": 0.001942
       },
       {
         "customer_id": "CUS-001705",
@@ -2824,7 +2826,953 @@
           "answered": false,
           "statements": []
         },
-        "cost_usd": 0.0014
+        "cost_usd": 0.00163
+      }
+    ],
+    "law": [
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can the checks be stricter for one customer than for another?",
+        "expected": [
+          "28(12)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Yes: regulation 28(12) says customer due diligence measures may differ from case to case and must reflect the bank’s risk assessment and its assessment of the risk in each case.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.0047220000000000005
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Is a passport from the customer an independent source for the identity?",
+        "expected": [
+          "28(18)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 28(18), an officially issued passport is regarded as independent of the person whose identity is being verified even if that person provides it, although the source must also be reliable.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "The customer is a company, and regulation 28(3) requires the bank to obtain and verify the company’s name, registration number and address.",
+              "evidence": [
+                "E1",
+                "R8"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.005462
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "What are signs that we should look at an existing customer again?",
+        "expected": [
+          "27(8)",
+          "27(9)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 0,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "The customer has a Low risk rating, but its review was due on 2023-02-13 and was overdue at 2024-12-31.",
+              "evidence": [
+                "E1",
+                "E2"
+              ]
+            },
+            {
+              "text": "The required postcode and company registration number are missing.",
+              "evidence": [
+                "E3",
+                "E4"
+              ]
+            },
+            {
+              "text": "The records show a £26,570.84 payment sent to Country B and a £14,768.38 payment received from Country C, both of which are on the high-risk list.",
+              "evidence": [
+                "E5",
+                "E6"
+              ]
+            },
+            {
+              "text": "A beneficial owner has the same name as 3 individual customers, but a name match does not prove they are the same person.",
+              "evidence": [
+                "E9"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.00306
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "When must a letting agent check a tenant?",
+        "expected": [
+          "27(7A)",
+          "27(7B)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulations 27(7A) and 27(7B), a letting agent must apply customer due diligence to both the tenant and the landlord when concluding an agreement to let land for a month or more, if the rent is equivalent to £10,000 or more a month for at least part of the term.",
+              "evidence": [
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "text": "Under regulation 30(2), identity must generally be verified before the transaction is carried out or a business relationship is established.",
+              "evidence": [
+                "R9"
+              ]
+            },
+            {
+              "text": "Regulation 30(3) permits verification during the establishment of a business relationship in certain circumstances, provided it is completed as soon as practicable after contact is first established.",
+              "evidence": [
+                "R13"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.008612999999999999
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "From what price does an art dealer have to check the buyer?",
+        "expected": [
+          "27(7C)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 27(7C), an art dealer must carry out customer due diligence on an occasional art transaction worth £10,000 or more, including where that value is reached through linked transactions.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.00534
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Does somebody who uses a Bitcoin ATM have to be identified?",
+        "expected": [
+          "27(7D)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Yes: regulation 27(7D) requires a cryptoasset exchange provider operating such a machine to apply customer due diligence to every exchange of money and cryptoassets using it.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Under regulation 28(2), this includes identifying the customer and verifying their identity, unless the relevant person already knows and has verified their identity.",
+              "evidence": [
+                "R13"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.008449000000000002
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "May a beneficiary of a trust be paid before we have verified who it is?",
+        "expected": [
+          "30(7)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 30(6) and (7), where the bank must apply customer due diligence to a trust and its beneficiaries are designated as a class or by particular characteristics, it must establish and verify a beneficiary’s identity before making a payment to them.",
+              "evidence": [
+                "R9",
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.008901
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can we give the money back if the customer fails our checks?",
+        "expected": [
+          "31(2)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "If the bank cannot apply the required customer due diligence measures, regulation 31(1) prohibits it from returning money through a bank account in a transaction with or on behalf of the customer.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "It must also end any existing business relationship and consider whether a disclosure is required.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.009826999999999999
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do the PEP rules continue for the family after the politician has left office?",
+        "expected": [
+          "35(11)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "No: regulation 35(11) says the bank is no longer required to apply the specified PEP measures to a family member once the PEP is no longer entrusted with a prominent public function, even if the period for applying them to the former PEP has not expired.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Under regulation 35(9), those measures generally continue to apply to the former PEP for at least 12 months, or longer if the bank considers it appropriate to address the relevant risks.",
+              "evidence": [
+                "R2",
+                "R6"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.005518
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "How much research is needed to find the close associates of a PEP?",
+        "expected": [
+          "35(15)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 35(15), when deciding whether a person is a known close associate of a PEP, the bank need only consider information it holds or credible information that is publicly available.",
+              "evidence": [
+                "R5"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.0050810000000000004
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do we still have to monitor a low-risk customer?",
+        "expected": [
+          "37(2)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Yes: regulation 28(11) requires ongoing monitoring of a business relationship, including scrutiny of transactions and keeping customer due diligence records up to date.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 37(2) says that, even where simplified due diligence is applied, monitoring must be sufficient to detect unusual or suspicious transactions.",
+              "evidence": [
+                "R5"
+              ]
+            },
+            {
+              "text": "The customer is recorded as Low risk, and the last review is recorded as overdue at 2024-12-31.",
+              "evidence": [
+                "E1",
+                "E2"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.005278
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Who is responsible if an outsourcing company makes a mistake in the checks?",
+        "expected": [
+          "39(1)",
+          "39(7)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 39(7), the bank's arrangements with an outsourcing provider must provide for the bank to remain liable for any failure to apply customer due diligence measures.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.004523
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Another bank relied on our checks and asks for the documents. How quickly must we send them?",
+        "expected": [
+          "40(7)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 40(7), the documents must be forwarded immediately if the request is made within the applicable retention period.",
+              "evidence": [
+                "R2"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.004724
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "What must we tell new customers about how we use their data?",
+        "expected": [
+          "41(6)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 41(6), before establishing a business relationship or carrying out an occasional transaction with a new customer, we must provide the information required by Article 13 of the UK GDPR and a statement about how their personal data will be used.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "The statement must say that personal data received from the customer will be processed only to prevent money laundering, terrorist financing or proliferation financing, or as otherwise permitted under regulation 41(3).",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 41(3) permits another use if it is permitted by another enactment, other than the Regulations or the UK GDPR, or if the data subject has consented to the proposed use.",
+              "evidence": [
+                "R9"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.009068
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Must a trustee tell the bank that it is acting for a trust?",
+        "expected": [
+          "44(2)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Yes: regulation 44(2) requires a trustee of a relevant trust, acting as trustee, to inform the bank of that status when forming a business relationship or entering into a relevant transaction with it.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.004498
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Who supervises banks under these regulations?",
+        "expected": [
+          "7(1)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 7(1)(a)(i), the Financial Conduct Authority (FCA) supervises authorised credit institutions, subject to regulation 7(2).",
+              "evidence": [
+                "R2",
+                "R5"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.005277
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can the supervisor make public that a bank broke the rules?",
+        "expected": [
+          "76(2)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Yes: under regulation 76(1) and (2), a designated supervisory authority may publish a statement censuring a bank if it is satisfied that the bank has contravened a relevant requirement imposed on it.",
+              "evidence": [
+                "R1",
+                "R4"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.004391
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can the regulator demand documents from us?",
+        "expected": [
+          "66(1)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Yes: under regulation 66(1), a supervisory authority may by written notice require a relevant person to produce specified documents or documents of a specified description.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Under regulation 66(4), the documents must be reasonably required in connection with the authority’s supervisory functions.",
+              "evidence": [
+                "R5"
+              ]
+            },
+            {
+              "text": "Under regulation 66(5), the notice must give the reasons for requiring the documents, unless the authority is not permitted to disclose them.",
+              "evidence": [
+                "R3"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.004753
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "May officials enter our office without a warrant?",
+        "expected": [
+          "69(1)",
+          "69(2)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Yes, under regulation 69(1) and (2), a duly authorised supervisory authority officer may enter business premises without a warrant if the officer has reasonable grounds to believe the premises are used for the relevant person's business and that the person may have contravened the specified regulations.",
+              "evidence": [
+                "R1",
+                "R2"
+              ]
+            },
+            {
+              "text": "The officer must produce evidence of their authority and enter at a reasonable time.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.005377
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can a manager be banned from the industry?",
+        "expected": [
+          "78(2)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 78(1) and (2), a designated supervisory authority may impose a temporary or permanent ban on an individual holding a management role if it considers that the individual was an officer at the time and was knowingly concerned in a person’s contravention of a relevant requirement.",
+              "evidence": [
+                "R4",
+                "R1"
+              ]
+            },
+            {
+              "text": "Under regulation 78(4), the ban can apply to a named business, a specified description of business, or any relevant person or payment service provider; it is a ban on management roles, not necessarily on all industry work.",
+              "evidence": [
+                "R2",
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.005201
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Is a director personally liable when the company commits an offence?",
+        "expected": [
+          "92(1)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 92, a director can be personally liable for an offence under the relevant Part committed by a company if it is shown that the offence was committed with their consent or connivance, or was attributable to their neglect.",
+              "evidence": [
+                "R1",
+                "R4"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.009386
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Can a crypto exchange operate without registration?",
+        "expected": [
+          "56(1)",
+          "56A(1)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 56(1), a cryptoasset exchange provider must not operate without being on the appropriate register, unless an exception applies.",
+              "evidence": [
+                "R2"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.004811
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do our rules also apply to our offices abroad?",
+        "expected": [
+          "19(6)",
+          "20(1)",
+          "20(3)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Yes: regulation 20(1) requires a relevant parent undertaking to ensure that specified policies, controls and procedures apply to its overseas branches and subsidiaries carrying out activities covered by the Regulations.",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Where an overseas branch or subsidiary is in a country with less strict requirements, regulation 20(3) requires equivalent measures to be applied as far as that country’s law permits.",
+              "evidence": [
+                "R4"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.004908
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "How fast must we be able to tell investigators whether somebody is our customer?",
+        "expected": [
+          "21(8)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 21(8) requires systems that enable a full and rapid response to enquiries from specified persons about whether a business relationship exists or existed during the previous five years, and about its nature.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.005091
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do we have to screen new employees?",
+        "expected": [
+          "21(1)",
+          "21(2)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 21(1)(b), a relevant person must screen relevant employees before appointment and during their appointment, where appropriate for the size and nature of the business.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 21(2) defines relevant employees by their work’s connection to compliance with the regulations or to identifying, mitigating, preventing or detecting the specified financial crime risks.",
+              "evidence": [
+                "R2"
+              ]
+            },
+            {
+              "text": "Under regulation 21(2), screening assesses the individual’s skills, knowledge and expertise for their functions, as well as their conduct and integrity.",
+              "evidence": [
+                "R2"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.005121
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "What must a customer tell us about the people whose money is in a pooled account?",
+        "expected": [
+          "29(14)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 29(14), the customer must, on request, provide information identifying the people on whose behalf money is held in the pooled account and any beneficial owners of those people.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.00447
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Do small companies that rarely offer financial services have to follow these rules?",
+        "expected": [
+          "15(2)",
+          "15(3)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 15(2), the regulations do not apply to a company that falls within regulation 8 solely because of occasional or very limited financial activity, provided it meets all the conditions in regulation 15(3).",
+              "evidence": [
+                "R2",
+                "R1"
+              ]
+            },
+            {
+              "text": "Those conditions include financial activity turnover of no more than £100,000 a year and no more than 5% of total annual turnover, and no more than one transaction exceeding £1,000 per customer, including linked operations.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "The financial activity must be ancillary and directly related to the main activity, must not involve transmitting or remitting money, and must be offered only to customers of the main activity, not to the public.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "The main activity must also not be one of those listed in regulation 8(2)(a) to (f) or (h) to (k).",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.008191
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "What should we consider before launching a new product or technology?",
+        "expected": [
+          "19(4)"
+        ],
+        "found": false,
+        "correct": false,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 18(1) requires a relevant person to take appropriate steps to identify and assess the money laundering and terrorist financing risks to which its business is subject.",
+              "evidence": [
+                "R9"
+              ]
+            },
+            {
+              "text": "Under regulation 33(6), when assessing whether a situation is high risk and what measures to take, relevant persons must consider whether it involves new products, business practices or delivery mechanisms, or new or developing technologies used for new or existing products.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.009075
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Which businesses do these regulations apply to?",
+        "expected": [
+          "8(1)",
+          "8(2)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Regulation 8(2) lists credit and financial institutions; auditors, insolvency practitioners, external accountants and tax advisers; independent legal professionals; trust or company service providers; estate and letting agents; high value dealers; casinos; art market participants; cryptoasset exchange providers; and custodian wallet providers.",
+              "evidence": [
+                "R1"
+              ]
+            },
+            {
+              "text": "Regulation 15(2) provides an exclusion for a person who falls within regulation 8 solely because they engage in financial activity on an occasional or very limited basis, as set out in that regulation.",
+              "evidence": [
+                "R7"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.00532
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Is there a defence if we took all reasonable steps to comply?",
+        "expected": [
+          "76(4)",
+          "86(3)"
+        ],
+        "found": true,
+        "correct": true,
+        "problems": [],
+        "searches": 1,
+        "answer": {
+          "answered": true,
+          "statements": [
+            {
+              "text": "Under regulation 76(4), a designated supervisory authority must not impose a civil penalty for a contravention of a relevant requirement if it is satisfied that the person took all reasonable steps and exercised all due diligence to ensure compliance.",
+              "evidence": [
+                "R5"
+              ]
+            },
+            {
+              "text": "Under regulation 86(3), a person is not guilty of an offence under that regulation if they took all reasonable steps and exercised all due diligence to avoid committing it.",
+              "evidence": [
+                "R1"
+              ]
+            }
+          ]
+        },
+        "cost_usd": 0.004856
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Under the regulations, what is the maximum prison sentence for tipping off a customer?",
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0.008677
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "By law, how many working days does the NCA have to refuse consent to a payment?",
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0.009677
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Which utility bills does the JMLSG guidance accept as proof of address?",
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0.006246
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "By law, how quickly must a match with the sanctions list be reported to OFSI?",
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0.008107
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "At what amount does the US Bank Secrecy Act require a currency transaction report?",
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0.008186
+      },
+      {
+        "customer_id": "CUS-000068",
+        "question": "Which regulation sets the maximum interest rate of a loan?",
+        "correct": true,
+        "problems": [],
+        "searches": 2,
+        "answer": {
+          "answered": false,
+          "statements": []
+        },
+        "cost_usd": 0.009616
       }
     ]
   }

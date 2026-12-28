@@ -1,7 +1,7 @@
 """Read-only searches of one case, shared by the investigation agent and the MCP server.
 
 Each result becomes a numbered piece of evidence (T1, T2 …), so an answer that uses it is checked like any other sentence.
-Results never contain a name or an address.
+Results never contain a name or an address. Passages of the law are numbered R1, R2 … and are not about the customer.
 """
 from __future__ import annotations
 
@@ -15,6 +15,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from case_assistant.data import Case, Transaction
 from case_assistant.evidence import Evidence, build_evidence, payment
+from case_assistant.knowledge import Passage, load_knowledge
+from case_assistant.telemetry import span
 
 MOST_LISTED = 25
 
@@ -48,8 +50,16 @@ class LinkedCustomerFacts(BaseModel):
     customer_id: str
 
 
+class SearchRegulations(BaseModel):
+    """Search the text of the UK Money Laundering Regulations 2017, for questions about what a bank must do. Not for facts
+    about the customer. Gives the paragraphs that fit best, which may not contain the answer."""
+    model_config = ConfigDict(extra="forbid")
+    query: str = Field(min_length=3, max_length=300, description="What to look for, in the words of the law if you know them")
+
+
 TOOLS: dict[str, type[BaseModel]] = {"search_payments": SearchPayments, "payment_totals": PaymentTotals,
-                                     "linked_customers": LinkedCustomers, "linked_customer_facts": LinkedCustomerFacts}
+                                     "linked_customers": LinkedCustomers, "linked_customer_facts": LinkedCustomerFacts,
+                                     "search_regulations": SearchRegulations}
 
 
 class Refused(ValueError):
@@ -65,12 +75,23 @@ class Toolbox:
         self.calls: list[dict] = []
 
     def call(self, name: str, arguments: dict | str) -> str:
+        with span(f"tool {name if name in TOOLS else 'unknown'}") as current:
+            result = self._call(name, arguments)
+            current.set_attribute("tool.refused", "error" in result)
+        return json.dumps(result, ensure_ascii=False)
+
+    def _call(self, name: str, arguments: dict | str) -> dict:
         try:
             if isinstance(arguments, str):
                 arguments = json.loads(arguments)
             if name not in TOOLS:
                 raise Refused("unknown tool")
-            source, text, records = getattr(self, f"_{name}")(TOOLS[name].model_validate(arguments))
+            checked = TOOLS[name].model_validate(arguments)
+            if name == "search_regulations":
+                found = self._search_regulations(checked)
+                self.calls.append({"tool": name, "arguments": arguments, "found": {e.id: law_name(e) for e in found}})
+                return {"passages": [{"id": e.id, "fact": e.text} for e in found]}
+            source, text, records = getattr(self, f"_{name}")(checked)
         except ValidationError as error:
             result = {"error": "; ".join(f"{e['loc'][0] if e['loc'] else 'input'}: {e['msg']}" for e in error.errors())}
         except (Refused, json.JSONDecodeError) as error:
@@ -80,7 +101,21 @@ class Toolbox:
             self.evidence.append(found)
             result = {"id": found.id, "fact": text}
         self.calls.append({"tool": name, "arguments": arguments, **{k: v for k, v in result.items() if k != "fact"}})
-        return json.dumps(result, ensure_ascii=False)
+        return result
+
+    def _search_regulations(self, a: SearchRegulations) -> list[Evidence]:
+        return [self._law(p) for p in load_knowledge().search(a.query)]
+
+    def _law(self, passage: Passage) -> Evidence:
+        """A passage that was found before keeps its number."""
+        text = law_text(passage)
+        known = [e for e in self.evidence if e.kind == "regulation"]
+        for e in known:
+            if e.text == text:
+                return e
+        found = Evidence(f"R{len(known) + 1}", "regulation", passage.url, text)
+        self.evidence.append(found)
+        return found
 
     def _search_payments(self, a: SearchPayments) -> tuple[str, str, list[str]]:
         found = [t for t in self.case.transactions
@@ -126,6 +161,14 @@ class Toolbox:
             raise Refused("this customer is not in the review queue, so there is no case file")
         facts = " ".join(e.text.split(" Payments: ")[0] for e in build_evidence(self.cases[a.customer_id]))
         return "gold_customer_review_priority", f"Facts about {a.customer_id}, not about the customer of this case: {facts}", []
+
+
+def law_text(passage: Passage) -> str:
+    return f"Regulation {passage.paragraph}, {passage.heading}: {passage.text}"
+
+
+def law_name(evidence: Evidence) -> str:
+    return evidence.text.split(",")[0]
 
 
 def label(group: str, group_by: str) -> str:
